@@ -1,8 +1,12 @@
 # English manuscript and reproducible finite computation
 
-**[Read the current 36-page PDF](481-phase/output/pdf/no_three_in_line_481_en.pdf)** · **[Download the complete ZIP (3.6 MB)](releases/no_three_line_481_complete_en_20261110.zip)** · **[Reproduce reverse rank 205](../REPRODUCING.md#reproduce-reverse-rank-205)**
+## December 2026 supplement for the 1.512 bound
+
+The [715-phase proof supplement](715-phase/README.md) uses the analytic reduction in the [November manuscript](481-phase/output/pdf/no_three_in_line_481_en.pdf). The supplementary construction has mass 1.5120167097… and gives a coefficient above 1.5120077 after the fixed losses. Its finite angular replay covers 60,968 symmetry representatives. The manuscript and supplement are unrefereed. [Complete supplement ZIP](releases/no_three_line_15120_proof_supplement_20261204.zip) · [Reproduction instructions](../REPRODUCING.md#the-715-phase-supplement) · [Exact results](715-phase/result.json)
 
 ## Version 0.2: the 481-phase construction
+
+**[Read the 36-page PDF](481-phase/output/pdf/no_three_in_line_481_en.pdf)** · **[Download the 481-phase ZIP (3.6 MB)](releases/no_three_line_481_complete_en_20261110.zip)** · **[Reproduce reverse rank 205](../REPRODUCING.md#reproduce-reverse-rank-205)**
 
 **A computer-assisted lower bound for the no-three-in-line problem**, 10 November 2026.
 

@@ -1,6 +1,6 @@
 {
-  "edition": "2026-11-13-public-13-repository-guide",
-  "prepared_utc": "2026-11-13T04:40:15.032569+00:00",
+  "edition": "2026-12-04-public-14-715-phase-supplement",
+  "prepared_utc": "2026-12-03T20:38:28.433692+00:00",
   "repository": "agolkjaoi/no-three-in-line-lean",
   "repository_url": "https://github.com/agolkjaoi/no-three-in-line-lean",
   "visibility": "public",
@@ -12,7 +12,7 @@
   "original_lean_source_files_unchanged": true,
   "publication_authorized_by_maintainer": true,
   "note": "See docs/FORMALIZATION_481.md for incremental Lean results and their explicit premises. The frozen source snapshot and the 481-phase manuscript bundle retain their own versioned records.",
-  "previous_edition": "2026-11-11-public-12-lean481-farey-geometry",
+  "previous_edition": "2026-11-13-public-13-repository-guide",
   "git_history": "The privacy-corrected history is retained. Author and committer use the approved GitHub noreply identity.",
   "final_target_proved_scope": "Lean proof of NoThreeLine.Target; not the status of the ordinary mathematical manuscript.",
   "manuscript": {
@@ -21,6 +21,15 @@
     "claimed_result": "For every sufficiently large n, a no-three-in-line subset of the n by n grid has at least ceil(1.501 n) points.",
     "proof_kind": "Ordinary mathematical arguments with exact finite geometric computation",
     "finite_input_replay": "PASS: 481 phases, 242176 type-cells",
+    "complete_lean_formalization": false,
+    "independent_human_peer_review": false
+  },
+  "supplement": {
+    "directory": "docs/paper/715-phase",
+    "release": "docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip",
+    "claimed_coefficient": "189/125",
+    "underlying_reduction": "Theorem 1.1, 481-phase manuscript",
+    "fresh_angular_replay": "715 phases, 60968 symmetry representatives, 242176 reference cells, 242172 retained",
     "complete_lean_formalization": false,
     "independent_human_peer_review": false
   }

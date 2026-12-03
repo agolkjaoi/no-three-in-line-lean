@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote
+from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 IGNORED = {".git", ".lake", ".build", "__pycache__"}
@@ -214,6 +215,24 @@ def verify(require_manifest=False):
           '481-phase PDF metadata or execution status')
     check(paper_visual['status'] == 'PASS' and paper_visual['pdf_sha256'] == paper_qa['sha256'],
           '481-phase visual review record')
+    supplement = ROOT / 'docs/paper/715-phase'
+    release = ROOT / 'docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip'
+    hashes = json.loads((supplement / 'SHA256.json').read_text(encoding='utf-8'))
+    expected_names = {p.name for p in files if p.parent == supplement}
+    check(expected_names == set(hashes) | {'SHA256.json'}, '715-phase file inventory')
+    with ZipFile(release) as archive:
+        names = archive.namelist()
+        check(len(names) == len(expected_names) and set(names) == expected_names,
+              '715-phase ZIP inventory')
+        for name in sorted(expected_names):
+            raw = (supplement / name).read_bytes()
+            if name != 'SHA256.json':
+                check(digest(raw) == hashes.get(name), f'715-phase file hash: {name}')
+            check(name in names and archive.read(name) == raw, f'715-phase ZIP member: {name}')
+    check(digest((supplement / 'analytic_reduction_481_en.pdf').read_bytes()) == paper_qa['sha256'],
+          '715-phase analytic manuscript identity')
+    check((supplement / 'full_rank.bin').stat().st_size == 4 * 4 * 256 * 256, '715-phase rank table size')
+    supplement_binaries = {supplement / 'analytic_reduction_481_en.pdf', supplement / 'full_rank.bin', release}
     for path in files:
         rel = path.relative_to(ROOT).as_posix()
         if path.suffix in {'.olean', '.ilean', '.ir', '.pyc'}:
@@ -240,6 +259,8 @@ def verify(require_manifest=False):
                 check(raw.startswith(b'PK\x03\x04'), '481-phase release ZIP signature')
             elif path.suffix == '.bin':
                 check(len(raw) == 4 * 4 * 256 * 256, '481-phase rank table size')
+            continue
+        if path in supplement_binaries:
             continue
         text = path.read_text(encoding='utf-8')
         check(not private_path.search(text), f'personal machine path: {rel}')
@@ -280,7 +301,7 @@ def main():
     args = parser.parse_args()
     try:
         result = verify(args.require_manifest)
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, BadZipFile) as exc:
         result = {'status': 'FAIL', 'errors': [str(exc)]}
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result['status'] == 'PASS' else 1

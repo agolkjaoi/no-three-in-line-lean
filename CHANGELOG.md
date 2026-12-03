@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-04 — 715-phase supplement
+
+Published the [1.512 proof supplement](docs/paper/715-phase/README.md), exact finite input, checker sources, full-replay record and [standalone ZIP](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip). The supplement uses the analytic reduction in the November 481-phase manuscript.
+
 ## 2026-11-13 — Repository entry points
 
 Added a short reverse-rank 205 replay with exact expected output and a byte-for-byte CSV comparison. Updated the English and Japanese READMEs, status page and contribution guide to point to the current Lean theorem and its angular certificate premise.

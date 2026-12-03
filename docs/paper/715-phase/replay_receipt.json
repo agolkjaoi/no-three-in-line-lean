@@ -1,0 +1,43 @@
+{
+  "date_jst": "2026-12-04",
+  "fresh_replay_all_recorded_upper_units": true,
+  "verified_ranges_half_open": [
+    [
+      0,
+      500
+    ],
+    [
+      500,
+      715
+    ]
+  ],
+  "replay_threads_per_shard": 5,
+  "fresh_concatenation_byte_identical": true,
+  "phases": 715,
+  "orbit_representatives": 60968,
+  "reference_cells": 242176,
+  "retained_cells": 242172,
+  "compiler": "GCC 13.3.0 (Linux, WSL)",
+  "compile_flags": [
+    "-O3",
+    "-std=c++17",
+    "-fopenmp",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all"
+  ],
+  "ubsan": true,
+  "recompiled_executable_binary_identical_at_original_source_path": true,
+  "executed_binary_sha256": "1408438af5feba35c9673493bc2a8d38d7af5939e3956cbba70d81285cbebe33",
+  "final_files_sha256": {
+    "certificate.csv": "f79334806830506119bd9a508fed7aab735fb95f35c398657c74151e98c91c79",
+    "certify.cpp": "505a910f835a40a155868314aa86ae6161abfafe4210c1dcdd8cdbb844451e9a",
+    "field_units.txt": "1d16dd1476dd194f4273914c310163ef5a57b57c69414013406b4ca173e3f27c",
+    "full_rank.bin": "5440ef9bd67c398cd3f06161df5e2f89dc737cd3ffb94d74e89a99fda63903d3",
+    "result.json": "2b9ae1f17364945c7b2b41e713375ec74c33151be102d774dc7c56b1adbc32c2"
+  },
+  "replay_shard_sha256": {
+    "fresh_first500.csv": "14f00f88291a878366f04f0105e159321a564495dd8aadb842d6300ae9a02ab2",
+    "fresh_last215.csv": "a0e25d389dc9fc22d548b3ec24865ad9c2f34f95756175c6e170b44ae5a2e2d8"
+  },
+  "separate_angular_backend_cases_matched": 10
+}

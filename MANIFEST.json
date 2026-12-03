@@ -1,7 +1,7 @@
 {
-  "scope": "All distributed files except this manifest, including the frozen snapshot, the 481-phase manuscript and the separately audited Lean progress. Excludes temporary build products.",
+  "scope": "All distributed files except this manifest, including the frozen snapshot, 481-phase manuscript, 715-phase supplement and separately audited Lean progress. Excludes temporary build products.",
   "snapshot_id": "2026-11-10-audited-2",
-  "publication_edition": "2026-11-13-public-13-repository-guide",
+  "publication_edition": "2026-12-04-public-14-715-phase-supplement",
   "files": [
     {
       "path": ".gitattributes",
@@ -20,8 +20,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 6609,
-      "sha256": "7bffc713b3a3f1675c63315078c9d2dd509cef6261a9c8fc4db5c4dd57a13166"
+      "bytes": 6952,
+      "sha256": "8b9451e0894ecd5719657b6c593a47d8303de1806d1c6426f7cd8e4fbcf3f4ba"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -11349,6 +11349,86 @@
       "sha256": "5f66ca65d28bffa94f6c670fb82f25cec3e33871681e9912ad0cc6697fd258ab"
     },
     {
+      "path": "docs/paper/715-phase/analytic_reduction_481_en.pdf",
+      "bytes": 530602,
+      "sha256": "0830737b1b2ba333ad43425f65a208c1a7cd532552fb2cfde2f3c433f1b48913"
+    },
+    {
+      "path": "docs/paper/715-phase/certificate.csv",
+      "bytes": 2093735,
+      "sha256": "f79334806830506119bd9a508fed7aab735fb95f35c398657c74151e98c91c79"
+    },
+    {
+      "path": "docs/paper/715-phase/certify.cpp",
+      "bytes": 9302,
+      "sha256": "505a910f835a40a155868314aa86ae6161abfafe4210c1dcdd8cdbb844451e9a"
+    },
+    {
+      "path": "docs/paper/715-phase/check_capacity_sweep.py",
+      "bytes": 2683,
+      "sha256": "c294caff46a7582343e2dcad2d761575d9c447e94c65a93f7ff2d89be626724a"
+    },
+    {
+      "path": "docs/paper/715-phase/crosscheck.json",
+      "bytes": 1799,
+      "sha256": "2056486337e4f05d926bca781b88f253f269d421a925d84a417f74e792909219"
+    },
+    {
+      "path": "docs/paper/715-phase/field_units.txt",
+      "bytes": 10310,
+      "sha256": "1d16dd1476dd194f4273914c310163ef5a57b57c69414013406b4ca173e3f27c"
+    },
+    {
+      "path": "docs/paper/715-phase/full_rank.bin",
+      "bytes": 1048576,
+      "sha256": "5440ef9bd67c398cd3f06161df5e2f89dc737cd3ffb94d74e89a99fda63903d3"
+    },
+    {
+      "path": "docs/paper/715-phase/LICENSE",
+      "bytes": 1095,
+      "sha256": "57a262106c07619934af96160ec4e399d7eb4ea26c235bfdc06391cd645e9d17"
+    },
+    {
+      "path": "docs/paper/715-phase/README.md",
+      "bytes": 12036,
+      "sha256": "d0cfa3e87584a0afe4bf775264b77fd55fceb52c930c739562fc81528487984d"
+    },
+    {
+      "path": "docs/paper/715-phase/reference_compare.cpp",
+      "bytes": 1626,
+      "sha256": "538bff91ba1701d056d2e6d35444207d3732010481fff61a4ef1a2d80f458b66"
+    },
+    {
+      "path": "docs/paper/715-phase/replay_receipt.json",
+      "bytes": 1513,
+      "sha256": "95994487eab16c2e384c3675c2ef9215f484c4d9f1e00c33927af42a91e894b2"
+    },
+    {
+      "path": "docs/paper/715-phase/reproduce.py",
+      "bytes": 3158,
+      "sha256": "72f28e04072888e281e5e5cd8f3f9a2217c9ff37ca797df271a7c71ad1c16ed2"
+    },
+    {
+      "path": "docs/paper/715-phase/result.json",
+      "bytes": 1575,
+      "sha256": "2b9ae1f17364945c7b2b41e713375ec74c33151be102d774dc7c56b1adbc32c2"
+    },
+    {
+      "path": "docs/paper/715-phase/SHA256.json",
+      "bytes": 1362,
+      "sha256": "f9959b0bd654f729ff3c319dbb17f6b5f196f8616c8d64dab28a795cb7ad4b83"
+    },
+    {
+      "path": "docs/paper/715-phase/tube_checker.hpp",
+      "bytes": 6305,
+      "sha256": "50bd186dea972c36dc18ed9e42171d6eae86e7e811988a410037d425b014749c"
+    },
+    {
+      "path": "docs/paper/715-phase/verify_result.py",
+      "bytes": 6885,
+      "sha256": "4a25e3a19ea00e90dda2071af09c86807ce885ff53e25416234088362a3b6c58"
+    },
+    {
       "path": "docs/paper/data/parameters.json",
       "bytes": 3105,
       "sha256": "e07e621e045040c194c907403b5784660ce7550c88de548ff12ab5fcf0d615be"
@@ -11385,13 +11465,18 @@
     },
     {
       "path": "docs/paper/README.md",
-      "bytes": 4741,
-      "sha256": "29a7429da1d492972a78c97977dd8467d622d2e7518fa1e7146e2b727d64e192"
+      "bytes": 5381,
+      "sha256": "e912a64ec8eb61b879c348a00523f3b938a9f42edb933dbd053b9223a5a1d1a2"
     },
     {
       "path": "docs/paper/README.txt",
       "bytes": 2934,
       "sha256": "0aefffa37f6ab44512c0171a60fc9084941f4b06ee168f3fe0450fcdee556233"
+    },
+    {
+      "path": "docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip",
+      "bytes": 1327756,
+      "sha256": "39eba1c02cb924ad20066f8141740ef3a9199a73f6e80d7621482476ccc635ca"
     },
     {
       "path": "docs/paper/releases/no_three_line_481_complete_en_20261110.zip",
@@ -11470,8 +11555,8 @@
     },
     {
       "path": "docs/REPRODUCING.md",
-      "bytes": 11150,
-      "sha256": "4ff5dde79d7ee64237c6ffe9899e5f447e2753b82e1761ba10df763ba1cc91ca"
+      "bytes": 11897,
+      "sha256": "8d4e975e41ed3148eceab48aa570eb5018186365865284dacb69c5c96930f301"
     },
     {
       "path": "docs/research-notes/first-followup/FOLLOWUP_FOR_REVIEW_JA.txt",
@@ -44620,18 +44705,18 @@
     },
     {
       "path": "publication.json",
-      "bytes": 1494,
-      "sha256": "30aa283a2108827cdbbdc8dce55deb0a9fe1cc5348cd783eb25a43cc9159cd97"
+      "bytes": 1947,
+      "sha256": "ad756cc838610613a970c392338737cbb321ca9a921dbd14b899f7fc4ad9a3eb"
     },
     {
       "path": "README.md",
-      "bytes": 2403,
-      "sha256": "e502993d8295be61d0d935c348f161b5ede1465943fb37f29583fc9a36d1f5ab"
+      "bytes": 3100,
+      "sha256": "82fed74678a329a22b4947f7a4fd4db8a0f469e54098ef95de6bf2144a53a30e"
     },
     {
       "path": "README_JA.md",
-      "bytes": 2579,
-      "sha256": "4033e04b4b97eef26d28721f6efa09933e29fb8b707d872f66eeb72efa1690ad"
+      "bytes": 3379,
+      "sha256": "70fab812698682e07ff3fe73324d950c6eca660c05cf9fbc1b1e07f0d08783a6"
     },
     {
       "path": "scripts/build_snapshot.py",
@@ -44650,8 +44735,8 @@
     },
     {
       "path": "scripts/verify_snapshot.py",
-      "bytes": 14608,
-      "sha256": "a5c9492e4ad897375e30ce978c500641e3eb88593c524a77458ee4fe6bec2d65"
+      "bytes": 15985,
+      "sha256": "cccb257c66c41e36f3f78dd2afd4317bcdd44783cd7f296bfc554642e93c99fd"
     },
     {
       "path": "snapshot.json",
@@ -44660,8 +44745,8 @@
     },
     {
       "path": "STATUS.md",
-      "bytes": 10850,
-      "sha256": "d9e99dfb14af1165b720468c1fab9efc6ede54993ddeccdab92e02d75b376fcc"
+      "bytes": 11449,
+      "sha256": "c38fa0bf43b95eadeb17264a9ae290406823f6197afcef3ae5b96bf14ebd8b61"
     }
   ]
 }

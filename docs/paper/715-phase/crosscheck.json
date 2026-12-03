@@ -1,0 +1,97 @@
+{
+  "method": "Separate historical radix/deque backend on an explicitly upsampled field; same mathematical tube lemma.",
+  "source_sha256": "50bd186dea972c36dc18ed9e42171d6eae86e7e811988a410037d425b014749c",
+  "cases": [
+    {
+      "phase": 701,
+      "type": 1,
+      "x": 57,
+      "y": 82,
+      "upper_units": 29686481198338,
+      "split": 1,
+      "bins": 512
+    },
+    {
+      "phase": 688,
+      "type": 0,
+      "x": 48,
+      "y": 103,
+      "upper_units": 39362470407938,
+      "split": 1,
+      "bins": 512
+    },
+    {
+      "phase": 630,
+      "type": 1,
+      "x": 59,
+      "y": 164,
+      "upper_units": 39218055300020,
+      "split": 2,
+      "bins": 2048
+    },
+    {
+      "phase": 517,
+      "type": 2,
+      "x": 19,
+      "y": 100,
+      "upper_units": 39363134209293,
+      "split": 2,
+      "bins": 2048
+    },
+    {
+      "phase": 503,
+      "type": 1,
+      "x": 18,
+      "y": 201,
+      "upper_units": 39292220911780,
+      "split": 4,
+      "bins": 4096
+    },
+    {
+      "phase": 398,
+      "type": 2,
+      "x": 3,
+      "y": 189,
+      "upper_units": 39386837681318,
+      "split": 4,
+      "bins": 4096
+    },
+    {
+      "phase": 666,
+      "type": 1,
+      "x": 54,
+      "y": 123,
+      "upper_units": 39319140587023,
+      "split": 8,
+      "bins": 8192
+    },
+    {
+      "phase": 550,
+      "type": 2,
+      "x": 6,
+      "y": 63,
+      "upper_units": 39386692939573,
+      "split": 8,
+      "bins": 8192
+    },
+    {
+      "phase": 523,
+      "type": 2,
+      "x": 63,
+      "y": 125,
+      "upper_units": 39376750136891,
+      "split": 16,
+      "bins": 8192
+    },
+    {
+      "phase": 549,
+      "type": 2,
+      "x": 8,
+      "y": 68,
+      "upper_units": 39393747374451,
+      "split": 16,
+      "bins": 8192
+    }
+  ],
+  "all_exactly_equal": true
+}

@@ -1,8 +1,14 @@
-# no-three-in-line：1.501nの計算機援用証明稿と部分的Lean形式化
+# 正方格子の no-three-in-line 問題
 
-十分大きいすべての整数 `n` について、`n × n` 整数格子から3点共線を含まずに `ceil(1.501 * n)` 点以上を選べる、という計算機援用証明を英語稿で提示しています。AIを大きく利用した趣味の研究で、著者名は付けていません。原稿は未査読です。
+2026年12月の英語追補では、十分大きいすべての整数 `n` について、`n × n` 整数格子から**どの3点も共線でない `ceil(1.512 * n)` 点以上**を選べる、という計算機援用証明を提示しています。11月稿の解析還元定理1.1に、新しい715フェーズの構成を適用しました。原稿と追補はいずれもAIを使用して執筆した未査読稿です。
 
-**[英語PDF](docs/paper/481-phase/output/pdf/no_three_in_line_481_en.pdf)** · **[逆ランク205を再現](docs/REPRODUCING.md#reproduce-reverse-rank-205)** · **[原稿・入力・検証器のZIP](docs/paper/releases/no_three_line_481_complete_en_20261110.zip)** · **[English](README.md)**
+**[1.512の英語追補](docs/paper/715-phase/README.md)** · **[証明・入力・検証器のZIP](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip)** · **[追試手順](docs/REPRODUCING.md#the-715-phase-supplement)** · **[English](README.md)**
+
+角度上界60,968件の全件再計算は、証明書とバイト単位で一致しました。対称性を使うと型付きセル242,176個を覆い、最終構成では242,172個を採用します。損失を差し引いた係数は1.5120077を超えます。[厳密値](docs/paper/715-phase/result.json) · [再計算の記録](docs/paper/715-phase/replay_receipt.json)
+
+## 1.501の原稿
+
+[英語PDF](docs/paper/481-phase/output/pdf/no_three_in_line_481_en.pdf)で追補が用いる解析還元定理を示し、481フェーズの構成から `ceil(1.501 * n)` の下界を導いています。[逆ランク205を再現](docs/REPRODUCING.md#reproduce-reverse-rank-205) · [481フェーズ版ZIP](docs/paper/releases/no_three_line_481_complete_en_20261110.zip)
 
 LinuxまたはWSLで検証器をビルドし、逆ランク205の542セルを再計算できます。481フェーズの中で、記録された角度上界が最大のセルを含むフェーズです。
 

@@ -1,8 +1,14 @@
-# No-three-in-line: a 1.501n proof manuscript and partial Lean formalization
+# No-three-in-line on the square grid
 
-The English manuscript presents a computer-assisted proof that every sufficiently large `n × n` integer grid contains at least `ceil(1.501 * n)` points with no three collinear. This is an AI-assisted hobby research project with no named author. The manuscript is unrefereed.
+The December 2026 supplement claims that every sufficiently large `n × n` integer grid contains at least **`ceil(1.512 * n)` points with no three collinear**. It applies Theorem 1.1 of the November manuscript to a new 715-phase construction. Both texts are unrefereed and were written with substantial AI assistance.
 
-**[Read the English PDF](docs/paper/481-phase/output/pdf/no_three_in_line_481_en.pdf)** · **[Reproduce reverse rank 205](docs/REPRODUCING.md#reproduce-reverse-rank-205)** · **[Download the complete ZIP](docs/paper/releases/no_three_line_481_complete_en_20261110.zip)** · **[日本語](README_JA.md)**
+**[Read the 1.512 supplement](docs/paper/715-phase/README.md)** · **[Download the proof and checkers (ZIP)](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip)** · **[Reproduce the result](docs/REPRODUCING.md#the-715-phase-supplement)** · **[日本語](README_JA.md)**
+
+The full replay reproduced all 60,968 angular bounds byte for byte. They cover 242,176 typed cells by symmetry, of which the construction retains 242,172. After the loss estimates the coefficient exceeds 1.5120077. [Exact values](docs/paper/715-phase/result.json) · [Replay record](docs/paper/715-phase/replay_receipt.json)
+
+## The 1.501 manuscript
+
+The [English PDF](docs/paper/481-phase/output/pdf/no_three_in_line_481_en.pdf) proves the analytic reduction used in the supplement and presents the 481-phase construction for `ceil(1.501 * n)`. [Reproduce reverse rank 205](docs/REPRODUCING.md#reproduce-reverse-rank-205) · [481-phase ZIP](docs/paper/releases/no_three_line_481_complete_en_20261110.zip)
 
 The single-phase replay rebuilds the checker and verifies 542 cells on Linux or WSL. It includes the cell with the largest recorded angular upper bound in the 481-phase construction.
 

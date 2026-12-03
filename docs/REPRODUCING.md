@@ -1,6 +1,6 @@
 # Reproducing this snapshot
 
-The [current English paper](paper/481-phase/output/pdf/no_three_in_line_481_en.pdf) and the partial Lean development have separate verification paths. Reading or reproducing the paper's finite computation does not require a Lean build. The [complete paper ZIP](paper/releases/no_three_line_481_complete_en_20261110.zip) contains the same mathematical sources, input and verification package.
+The [715-phase supplement](paper/715-phase/README.md) gives the 1.512 bound. The [481-phase manuscript](paper/481-phase/output/pdf/no_three_in_line_481_en.pdf) contains the analytic reduction and its first application to the 1.501 bound. Both finite computations run independently of Lean.
 
 Run the distribution check from the repository root first:
 
@@ -9,6 +9,23 @@ python scripts/verify_snapshot.py
 ```
 
 This checks the published files and recorded evidence. It is not a replacement for running the geometric checker or Lean.
+
+## The 715-phase supplement
+
+From the repository root, run the two short checks with Python 3.10 or later. They reconstruct the mass, verify all rational comparisons and check the line capacities by two methods.
+
+```sh
+python docs/paper/715-phase/verify_result.py
+python docs/paper/715-phase/check_capacity_sweep.py
+```
+
+For the full angular replay, use Linux or WSL with GCC and OpenMP. The driver recomputes all 60,968 angular bounds and compares the complete ledger byte for byte. The reference option also compares ten cells across five resolutions with a second checker.
+
+```sh
+python3 docs/paper/715-phase/reproduce.py --threads 4 --reference
+```
+
+[Recorded full replay](paper/715-phase/replay_receipt.json) · [Exact results](paper/715-phase/result.json) · [Standalone ZIP](paper/releases/no_three_line_15120_proof_supplement_20261204.zip)
 
 ## Reproduce reverse rank 205
 

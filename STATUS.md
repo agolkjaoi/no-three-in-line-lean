@@ -1,10 +1,14 @@
 # Mathematical, computational and formalization status
 
+## December 2026 supplement
+
+The [715-phase supplement](docs/paper/715-phase/README.md) applies the November manuscript's analytic reduction to obtain a claimed lower bound of `ceil(1.512 n)` for all sufficiently large integers `n`. A fresh native replay matched all 60,968 angular bounds byte for byte, and an additional capacity checker reproduced the rational bounds. The written analytic reduction is unrefereed. The Lean development described below concerns the 1.501 target. [Exact results](docs/paper/715-phase/result.json) · [Replay record](docs/paper/715-phase/replay_receipt.json)
+
 For the archived 481-phase input, [Lean derives the target](NoThreeLine481/Archived481.lean) conditional on the continuum angular certificate for all positive typed cells. The [481-phase Lean progress page](docs/FORMALIZATION_481.md) documents the checked steps and the remaining angle checker work.
 
 The **10 November 2026 English manuscript** uses the 481-phase input. The historical Lean audit below covers the snapshot taken at **2026-11-09 15:22:46 UTC (2026-11-10 00:22:46 JST)**.
 
-## Current English manuscript
+## November 2026 English manuscript
 
 The [36-page paper](docs/paper/481-phase/output/pdf/no_three_in_line_481_en.pdf) presents an ordinary computer-assisted mathematical proof that, for every sufficiently large integer `n`, there is a set in `{0,...,n-1}²` with no three distinct collinear points and at least `ceil(1501*n/1000)` points. [Sources, input, checkers and reproduction instructions](docs/paper/README.md) and a [complete ZIP](docs/paper/releases/no_three_line_481_complete_en_20261110.zip) accompany it.
 
