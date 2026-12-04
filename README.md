@@ -1,10 +1,12 @@
 # No-three-in-line on the square grid
 
-The unrefereed December corollary claims that every sufficiently large integer grid of side `n` contains at least **`ceil(1.51206 n)` points with no three collinear**. It rescales the published 715-phase construction and applies Theorem 1.1 of the November manuscript. The manuscripts, finite computations and research notes were prepared with substantial AI assistance. [Read the corollary and reproduce its exact arithmetic](docs/paper/715-corollary/README.md) · [日本語](README_JA.md)
+How many points can you choose from an $n\times n$ integer grid with no three on a straight line? In 1975, Hall, Jackson, Sudbery and Wild constructed sets of size at least $(3/2-o(1))n$. This **unrefereed, AI-assisted manuscript** claims that **at least $\lceil 1.51206n\rceil$ points** can be chosen for **every sufficiently large integer $n$**. [1975 paper](https://www.sciencedirect.com/science/article/pii/0097316575900436) · [Read the corollary](docs/paper/715-corollary/README.md) · [日本語](README_JA.md)
+
+The project replayed all 60,968 angular bounds for its 715-phase construction. A short exact-arithmetic check gives the rescaled schedule a mass of about $1.51206207$. The step for which we especially welcome independent review is Theorem 1.1 and its application here. It turns an admissible schedule of mass $A$ into a random set with no three collinear and expected size $(A-o(1))n$. The Lean formalization currently gives a conditional theorem for the earlier coefficient $1.501$. [Arithmetic checker](docs/paper/715-corollary/verify.py) · [Theorem 1.1 and its hypotheses](docs/paper/481-phase/sections/01_overview.tex) · [Lean status](docs/FORMALIZATION_481.md)
 
 **Finite grids above 1.522n.** Three coordinate certificates give 61,104 points for side 40,037, 67,688 for side 44,453 and 73,374 for side 48,149. On each board, a family of disjoint, independently applicable small exchanges also exceeds 1.522n. [English research note, coordinates and verifier](docs/research-notes/finite-exchanges/README.md)
 
-The original 1.512 supplement includes a full replay of all 60,968 angular bounds, covering 242,176 typed cells by symmetry and retaining 242,172. The rescaling reuses that ledger. [Original supplement](docs/paper/715-phase/README.md) · [Original supplement ZIP](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip) · [Replay record](docs/paper/715-phase/replay_receipt.json)
+The angular ledger covers 242,176 typed cells by symmetry. The rescaled schedule retains 242,172 of them. [Original supplement](docs/paper/715-phase/README.md) · [Original supplement ZIP](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip) · [Replay record](docs/paper/715-phase/replay_receipt.json)
 
 ## The 1.501 manuscript
 
