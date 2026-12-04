@@ -1,6 +1,6 @@
 {
-  "edition": "2026-12-04-public-14-715-phase-supplement",
-  "prepared_utc": "2026-12-03T20:38:28.433692+00:00",
+  "edition": "2026-12-04-public-15-rescaling-and-finite-exchanges",
+  "prepared_utc": "2026-12-04T08:15:32.742281+00:00",
   "repository": "agolkjaoi/no-three-in-line-lean",
   "repository_url": "https://github.com/agolkjaoi/no-three-in-line-lean",
   "visibility": "public",
@@ -12,7 +12,7 @@
   "original_lean_source_files_unchanged": true,
   "publication_authorized_by_maintainer": true,
   "note": "See docs/FORMALIZATION_481.md for incremental Lean results and their explicit premises. The frozen source snapshot and the 481-phase manuscript bundle retain their own versioned records.",
-  "previous_edition": "2026-11-13-public-13-repository-guide",
+  "previous_edition": "2026-12-04-public-14-715-phase-supplement",
   "git_history": "The privacy-corrected history is retained. Author and committer use the approved GitHub noreply identity.",
   "final_target_proved_scope": "Lean proof of NoThreeLine.Target; not the status of the ordinary mathematical manuscript.",
   "manuscript": {
@@ -32,5 +32,31 @@
     "fresh_angular_replay": "715 phases, 60968 symmetry representatives, 242176 reference cells, 242172 retained",
     "complete_lean_formalization": false,
     "independent_human_peer_review": false
+  },
+  "rescaling_corollary": {
+    "directory": "docs/paper/715-corollary",
+    "claimed_coefficient": "75603/50000",
+    "scope": "All sufficiently large side lengths under Theorem 1.1 of the unrefereed manuscript",
+    "angular_input": "Published 715-phase ledger",
+    "phase_duration_multiplier": "100003/100000"
+  },
+  "finite_exchanges": {
+    "directory": "docs/research-notes/finite-exchanges",
+    "board_sides": [
+      40037,
+      44453,
+      48149
+    ],
+    "verified_point_counts": [
+      61104,
+      67688,
+      73374
+    ],
+    "disjoint_unit_moves": [
+      478,
+      493,
+      568
+    ],
+    "two_ring_union_bounds": 9
   }
 }

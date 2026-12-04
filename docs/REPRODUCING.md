@@ -10,6 +10,15 @@ python scripts/verify_snapshot.py
 
 This checks the published files and recorded evidence. It is not a replacement for running the geometric checker or Lean.
 
+## The 1.51206 corollary and three finite grids
+
+The first command uses the Python standard library and reads the 715-phase input. The second uses NumPy to check three full coordinate sets, three disjoint exchange families and nine two-ring upper bounds. Run with assertions enabled. [Rescaling argument](paper/715-corollary/README.md) · [Installation, individual checks and data formats](research-notes/finite-exchanges/README.md)
+
+```sh
+python docs/paper/715-corollary/verify.py
+python docs/research-notes/finite-exchanges/verify.py
+```
+
 ## The 715-phase supplement
 
 From the repository root, run the two short checks with Python 3.10 or later. They reconstruct the mass, verify all rational comparisons and check the line capacities by two methods.

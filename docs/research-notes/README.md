@@ -1,4 +1,8 @@
-# Historical mathematical notes
+# Mathematical research notes
+
+The December finite-grid note gives coordinates, independent exchange certificates and sharp bounds for nine two-ring unions. [Read the note and run its verifier](finite-exchanges/README.md)
+
+## Historical notes
 
 These notes describe the proposed construction and the organization preceding the formalization. They supply background for the code. They include statements whose full formal proof or concrete-input instantiation remains unfinished.
 

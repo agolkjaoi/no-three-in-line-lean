@@ -5,6 +5,7 @@ Python 3.11+, standard library only. This command does not modify the snapshot.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -261,6 +262,13 @@ def verify(require_manifest=False):
                 check(len(raw) == 4 * 4 * 256 * 256, '481-phase rank table size')
             continue
         if path in supplement_binaries:
+            continue
+        if path.parent == ROOT / 'docs/research-notes/finite-exchanges/data' and path.name.endswith('.csv.gz'):
+            raw = path.read_bytes()
+            # Published coordinate tables have no archive filename or comment fields.
+            check(raw[:4] == b'\x1f\x8b\x08\x00', f'finite coordinate gzip header: {rel}')
+            check(re.fullmatch(rb'[0-9,\n]+', gzip.decompress(raw)) is not None,
+                  f'finite coordinate payload: {rel}')
             continue
         text = path.read_text(encoding='utf-8')
         check(not private_path.search(text), f'personal machine path: {rel}')

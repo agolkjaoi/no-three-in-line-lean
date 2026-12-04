@@ -11,3 +11,4 @@ docs/paper/** -text
 *.pdf binary
 *.bin binary
 *.zip binary
+*.gz binary

@@ -1,12 +1,12 @@
 {
-  "scope": "All distributed files except this manifest, including the frozen snapshot, 481-phase manuscript, 715-phase supplement and separately audited Lean progress. Excludes temporary build products.",
+  "scope": "All distributed files except this manifest, including the frozen Lean snapshot, the manuscripts and rescaling corollary, and the finite-grid point sets and exchange and upper certificates. Excludes temporary build products.",
   "snapshot_id": "2026-11-10-audited-2",
-  "publication_edition": "2026-12-04-public-14-715-phase-supplement",
+  "publication_edition": "2026-12-04-public-15-rescaling-and-finite-exchanges",
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 314,
-      "sha256": "89adec42e5a77d63988c154312c4d332620afc9f79ed33d59624ada6c59c8664"
+      "bytes": 326,
+      "sha256": "15316fb647d00f6027f18d59f89ce2abe79f876c73f953b93b3c04f91ef9fa3b"
     },
     {
       "path": ".gitignore",
@@ -20,8 +20,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 6952,
-      "sha256": "8b9451e0894ecd5719657b6c593a47d8303de1806d1c6426f7cd8e4fbcf3f4ba"
+      "bytes": 7308,
+      "sha256": "1637cf5b0e3c3180f9e75582bff14da386f33c934d62cd39d618c938d56db362"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -11349,6 +11349,16 @@
       "sha256": "5f66ca65d28bffa94f6c670fb82f25cec3e33871681e9912ad0cc6697fd258ab"
     },
     {
+      "path": "docs/paper/715-corollary/README.md",
+      "bytes": 3040,
+      "sha256": "8a1a35f0b34a6121fb901ca8bccf94e610b0661f1977ba085f28822f3f05d404"
+    },
+    {
+      "path": "docs/paper/715-corollary/verify.py",
+      "bytes": 2254,
+      "sha256": "79bcda9cb66be8850bf231377d51e9d6aae9e1f28b3cbfa8046cc420d42c1770"
+    },
+    {
       "path": "docs/paper/715-phase/analytic_reduction_481_en.pdf",
       "bytes": 530602,
       "sha256": "0830737b1b2ba333ad43425f65a208c1a7cd532552fb2cfde2f3c433f1b48913"
@@ -11465,8 +11475,8 @@
     },
     {
       "path": "docs/paper/README.md",
-      "bytes": 5381,
-      "sha256": "e912a64ec8eb61b879c348a00523f3b938a9f42edb933dbd053b9223a5a1d1a2"
+      "bytes": 5729,
+      "sha256": "bd2b2475b689854419507aea78ecbc5d05c8ce074a711161c1e45afaf06ce49b"
     },
     {
       "path": "docs/paper/README.txt",
@@ -11555,8 +11565,93 @@
     },
     {
       "path": "docs/REPRODUCING.md",
-      "bytes": 11897,
-      "sha256": "8d4e975e41ed3148eceab48aa570eb5018186365865284dacb69c5c96930f301"
+      "bytes": 12438,
+      "sha256": "2c30d0546d220280d1d5197abf8a0054ab45e6f59e621e052ad220eda55b2d89"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/cover-10009-10002.csv.gz",
+      "bytes": 1359206,
+      "sha256": "f5f97ff9d134b2cd559af80c3a40e34bf3f2a4d55a4e8e664e075e483a9b94a6"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/cover-10009-11.csv.gz",
+      "bytes": 2245228,
+      "sha256": "37d9d2fb7e1a49f871d1b608380e7c6a4039471ef18896ad30630569499ee5c4"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/cover-10009-28.csv.gz",
+      "bytes": 2414323,
+      "sha256": "549148d31813f8cbcefb623dec9ebcc4fe50de9a9e2e58502afb021bdc1d35ea"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/cover-11113-10.csv.gz",
+      "bytes": 2565476,
+      "sha256": "625e21cf4c50ac9e88c50296c80714d93d843927bbc789cb35b1ee8aebd64275"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/cover-11113-11108.csv.gz",
+      "bytes": 1573902,
+      "sha256": "a5c3b2aa144b3920ec04b15e47eeaa50c60e6e3c805a73f69cc1c17fabc6cc7d"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/cover-11113-20.csv.gz",
+      "bytes": 2662216,
+      "sha256": "73572671052fa269041d494db1f52fbcaecc498dd5328478c9291b1aac4645ea"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/cover-12037-12035.csv.gz",
+      "bytes": 1665651,
+      "sha256": "83eabc39229dd44e8642d3eaefc666a35bf043ce589f4d2a90842d157dc5f763"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/cover-12037-5.csv.gz",
+      "bytes": 2929459,
+      "sha256": "76b90244f6bf6c5a614b0a48efae1248dd5b90432fcd1dd194ffaf1ba18bdfae"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/cover-12037-8.csv.gz",
+      "bytes": 2966933,
+      "sha256": "f8af5897798bd7b516a9c1f94a98b4b5a783cefa26eaf1ddaeff80dabbbe3403"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/moves-40037.json",
+      "bytes": 28545,
+      "sha256": "d28660c86685be1556cb14f484f244781c38ea4163c2c608e943f6aa481189d2"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/moves-44453.json",
+      "bytes": 28944,
+      "sha256": "6abe373483a645e4d8bf5ec22fc79102b2bb5ae7b5fdec9deac88e8a6f1074b5"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/moves-48149.json",
+      "bytes": 32772,
+      "sha256": "17e252a31e9f55f85327db00d496e5a1db1618b9a24e66689c4c4daae2e21ccc"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/points-40037.csv.gz",
+      "bytes": 282858,
+      "sha256": "8ad804a546a551a67bc1089f6333621eaa2a525532b4cce7006ac84bdb9b9ae7"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/points-44453.csv.gz",
+      "bytes": 314723,
+      "sha256": "681c506c3ca3eecc187caa4c7099cfad6820871c532134ba5d22dde4af4ec75d"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/data/points-48149.csv.gz",
+      "bytes": 341428,
+      "sha256": "856a254bc0a968b8bd27923797e37ede5c0a240dc710377526028a5bda869820"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/README.md",
+      "bytes": 6675,
+      "sha256": "5b5ca5d909253cfc0b1502eaeeefad3e2aa2af529c903fdacdd9b0c3237b0092"
+    },
+    {
+      "path": "docs/research-notes/finite-exchanges/verify.py",
+      "bytes": 6864,
+      "sha256": "f82fe016ac2081aabd777d62d4560ba5cd5c43d4232d2e39aec4afab4682e613"
     },
     {
       "path": "docs/research-notes/first-followup/FOLLOWUP_FOR_REVIEW_JA.txt",
@@ -11595,8 +11690,8 @@
     },
     {
       "path": "docs/research-notes/README.md",
-      "bytes": 840,
-      "sha256": "70804aacfbec8bad1d42b41503e3f8d9d9a9cce30a147f1bb4374101e3e059ab"
+      "bytes": 1051,
+      "sha256": "7f4621f80a1eb3bb69057cb86ba639b34e7e7eb298d8f1f0e43452fabcf1b899"
     },
     {
       "path": "docs/research-notes/second-followup/SECOND_FOLLOWUP_FOR_REVIEW_JA.txt",
@@ -44705,18 +44800,18 @@
     },
     {
       "path": "publication.json",
-      "bytes": 1947,
-      "sha256": "ad756cc838610613a970c392338737cbb321ca9a921dbd14b899f7fc4ad9a3eb"
+      "bytes": 2606,
+      "sha256": "90315fbaa68fe5b75e5d953f2a7b0c56ec1e7a1fcd8149a7da023852c814dd05"
     },
     {
       "path": "README.md",
-      "bytes": 3100,
-      "sha256": "82fed74678a329a22b4947f7a4fd4db8a0f469e54098ef95de6bf2144a53a30e"
+      "bytes": 3399,
+      "sha256": "5e9f49c0db08341f238339f0677ffc742fc0113ca0dc29ff0bed919de46b049e"
     },
     {
       "path": "README_JA.md",
-      "bytes": 3379,
-      "sha256": "70fab812698682e07ff3fe73324d950c6eca660c05cf9fbc1b1e07f0d08783a6"
+      "bytes": 3679,
+      "sha256": "bb4984d8f782e21ce475e29e8a33b499f59976c6bb9bb6f355a7992a66dbf5cb"
     },
     {
       "path": "scripts/build_snapshot.py",
@@ -44735,8 +44830,8 @@
     },
     {
       "path": "scripts/verify_snapshot.py",
-      "bytes": 15985,
-      "sha256": "cccb257c66c41e36f3f78dd2afd4317bcdd44783cd7f296bfc554642e93c99fd"
+      "bytes": 16479,
+      "sha256": "36c8ef64beca135973051a83ad4406687755bb708dd684f1b7a248ccc52aae3d"
     },
     {
       "path": "snapshot.json",
@@ -44745,8 +44840,8 @@
     },
     {
       "path": "STATUS.md",
-      "bytes": 11449,
-      "sha256": "c38fa0bf43b95eadeb17264a9ae290406823f6197afcef3ae5b96bf14ebd8b61"
+      "bytes": 11993,
+      "sha256": "4c85a35926c935734f8a0b712f51613a93519dcc1e9e27c348a12a0f02ba3601"
     }
   ]
 }

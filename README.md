@@ -1,10 +1,10 @@
 # No-three-in-line on the square grid
 
-The December 2026 supplement claims that every sufficiently large `n × n` integer grid contains at least **`ceil(1.512 * n)` points with no three collinear**. It applies Theorem 1.1 of the November manuscript to a new 715-phase construction. Both texts are unrefereed and were written with substantial AI assistance.
+The unrefereed December corollary claims that every sufficiently large integer grid of side `n` contains at least **`ceil(1.51206 n)` points with no three collinear**. It rescales the published 715-phase construction and applies Theorem 1.1 of the November manuscript. The manuscripts, finite computations and research notes were prepared with substantial AI assistance. [Read the corollary and reproduce its exact arithmetic](docs/paper/715-corollary/README.md) · [日本語](README_JA.md)
 
-**[Read the 1.512 supplement](docs/paper/715-phase/README.md)** · **[Download the proof and checkers (ZIP)](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip)** · **[Reproduce the result](docs/REPRODUCING.md#the-715-phase-supplement)** · **[日本語](README_JA.md)**
+**Finite grids above 1.522n.** Three coordinate certificates give 61,104 points for side 40,037, 67,688 for side 44,453 and 73,374 for side 48,149. On each board, a family of disjoint, independently applicable small exchanges also exceeds 1.522n. [English research note, coordinates and verifier](docs/research-notes/finite-exchanges/README.md)
 
-The full replay reproduced all 60,968 angular bounds byte for byte. They cover 242,176 typed cells by symmetry, of which the construction retains 242,172. After the loss estimates the coefficient exceeds 1.5120077. [Exact values](docs/paper/715-phase/result.json) · [Replay record](docs/paper/715-phase/replay_receipt.json)
+The original 1.512 supplement includes a full replay of all 60,968 angular bounds, covering 242,176 typed cells by symmetry and retaining 242,172. The rescaling reuses that ledger. [Original supplement](docs/paper/715-phase/README.md) · [Original supplement ZIP](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip) · [Replay record](docs/paper/715-phase/replay_receipt.json)
 
 ## The 1.501 manuscript
 

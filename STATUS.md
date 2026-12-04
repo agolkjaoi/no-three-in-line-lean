@@ -1,5 +1,9 @@
 # Mathematical, computational and formalization status
 
+## December 2026 corollary and finite grids
+
+The unrefereed rescaling corollary gives the manuscript claim of `ceil(1.51206 n)` for every sufficiently large side, using the existing angular ledger and the stated analytic reduction. The finite-grid note verifies explicit configurations above `1.522 n` for three specified sides. A uniform lower bound on the supply of independent moves remains open. [Corollary and arithmetic check](docs/paper/715-corollary/README.md) · [Finite-grid evidence](docs/research-notes/finite-exchanges/README.md)
+
 ## December 2026 supplement
 
 The [715-phase supplement](docs/paper/715-phase/README.md) applies the November manuscript's analytic reduction to obtain a claimed lower bound of `ceil(1.512 n)` for all sufficiently large integers `n`. A fresh native replay matched all 60,968 angular bounds byte for byte, and an additional capacity checker reproduced the rational bounds. The written analytic reduction is unrefereed. The Lean development described below concerns the 1.501 target. [Exact results](docs/paper/715-phase/result.json) · [Replay record](docs/paper/715-phase/replay_receipt.json)

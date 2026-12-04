@@ -1,5 +1,9 @@
 # English manuscript and reproducible finite computation
 
+## Rescaling corollary for 1.51206
+
+Extending each phase duration of the adopted schedule by a factor of 1.00003 leaves strictly positive angular and line-capacity margins. The resulting mass exceeds 1.51206. Applying Theorem 1.1 gives the unrefereed asymptotic claim for every sufficiently large side. [Proof and replay](715-corollary/README.md)
+
 ## December 2026 supplement for the 1.512 bound
 
 The [715-phase proof supplement](715-phase/README.md) uses the analytic reduction in the [November manuscript](481-phase/output/pdf/no_three_in_line_481_en.pdf). The supplementary construction has mass 1.5120167097… and gives a coefficient above 1.5120077 after the fixed losses. Its finite angular replay covers 60,968 symmetry representatives. The manuscript and supplement are unrefereed. [Complete supplement ZIP](releases/no_three_line_15120_proof_supplement_20261204.zip) · [Reproduction instructions](../REPRODUCING.md#the-715-phase-supplement) · [Exact results](715-phase/result.json)

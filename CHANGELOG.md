@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-04 — Rescaled schedule and finite exchange certificates
+
+Published the [1.51206 corollary and exact checker](docs/paper/715-corollary/README.md). Added [three finite configurations above 1.522n](docs/research-notes/finite-exchanges/README.md), their independent move families, and sharp upper certificates for nine specified two-ring unions.
+
 ## 2026-12-04 — 715-phase supplement
 
 Published the [1.512 proof supplement](docs/paper/715-phase/README.md), exact finite input, checker sources, full-replay record and [standalone ZIP](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip). The supplement uses the analytic reduction in the November 481-phase manuscript.
