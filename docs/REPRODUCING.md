@@ -1,5 +1,9 @@
 # Reproducing this snapshot
 
+## The 1.517 wavefront corollary
+
+Run `python docs/paper/wavefront-1517/verify.py --bounds-only` from the repository root for the finite arithmetic. With the pinned upstream supplement, the full verifier rebuilds the C checker and recomputes all 1,010,121 accepted leaves. [Full commands and expected outputs](paper/wavefront-1517/README.md)
+
 ## The 1.51501 wavefront corollary
 
 From the repository root run `python docs/paper/wavefront/replay.py --bounds-only` to check the published mass, capacities and transfer arithmetic. To recompute the angular bound, download the pinned rStation supplement and run the full Linux or WSL replay. [Commands, expected results and recorded coverage](paper/wavefront/README.md#reproduction)

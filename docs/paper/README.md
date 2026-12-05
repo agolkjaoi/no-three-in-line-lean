@@ -1,5 +1,9 @@
 # English manuscript and reproducible finite computation
 
+## Wavefront corollary for 1.517
+
+The 40 by 40 square-root wavefront input has exact mass 1.517008875 and finite angular risk below 0.99994173 over the full square. [Proof and integer replay](wavefront-1517/README.md)
+
 ## Wavefront corollary for 1.51501
 
 A two-band perturbation of the rStation wavefront density has exact mass 1.5150145. Theorem 1.1 of the 481-phase manuscript gives the claimed asymptotic corollary after a uniform transfer to finite phases. [Proof, attribution, local verification record and replay](wavefront/README.md)

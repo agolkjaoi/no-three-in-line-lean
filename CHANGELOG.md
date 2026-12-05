@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-05 — Wavefront corollary for 1.517
+
+A new 40 by 40 density of exact mass 1.517008875 passed an integer angular enclosure covering the entire square. This yields a conditional coefficient of 1.517 from the manuscript's Theorem 1.1. [Certificate, parameters and verification commands](docs/paper/wavefront-1517/README.md)
+
 ## 2026-12-05 — Wavefront corollary for 1.51501
 
 Published the two-band density, its transfer to Theorem 1.1 and the geometric replay supporting the unrefereed claim for every sufficiently large grid. [Proof and reproducibility instructions](docs/paper/wavefront/README.md)

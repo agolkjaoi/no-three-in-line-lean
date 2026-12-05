@@ -51,23 +51,25 @@ def terminal_loads(field, cutoff=6):
     # For slope r/q, let z=r*x in cell units. Then r*x and q*y
     # differ by an integer at every extremal intercept through a vertex.
     # Sweeping the reflected field handles the opposite sign.
-    assert all(field[i][j] == field[j][i] for i in range(SIZE) for j in range(SIZE))
+    size = len(field)
+    assert size > 0 and all(len(row) == size for row in field)
+    assert all(field[i][j] == field[j][i] for i in range(size) for j in range(size))
     result = {h: F(0) for h in range(1, cutoff + 1)}
-    result[1] = F(max(map(sum, field)), SIZE * DENSITY_SCALE)
+    result[1] = F(max(map(sum, field)), size * DENSITY_SCALE)
     for q in range(1, cutoff + 1):
         for r in range(1, q + 1):
             if gcd(q, r) != 1:
                 continue
             for rows in (field, [row[::-1] for row in field]):
-                for c in range(-SIZE * r, SIZE * q + 1):
-                    left, stop = max(0, -c), min(SIZE*r, SIZE*q-c)
+                for c in range(-size * r, size * q + 1):
+                    left, stop = max(0, -c), min(size*r, size*q-c)
                     mass = 0
                     while left < stop:
                         i, j = left // r, (left+c) // q
                         right = min((i+1)*r, (j+1)*q-c, stop)
                         mass += (right-left) * rows[i][j]
                         left = right
-                    load = F(mass, SIZE*q*r*DENSITY_SCALE)
+                    load = F(mass, size*q*r*DENSITY_SCALE)
                     result[q] = max(result[q], load)
     return result
 
