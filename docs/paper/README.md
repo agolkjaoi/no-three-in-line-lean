@@ -1,5 +1,9 @@
 # English manuscript and reproducible finite computation
 
+## Warped-wavefront corollary
+
+The current coefficient is **1.5317** conditional on Theorem 1.1. A triangular correction changes the square-root order, and an integer polygonal enclosure verifies all root boxes and slope intervals. [Proof, input and complete replay](warped-wavefront/README.md)
+
 ## Wavefront corollary for 1.517
 
 The 40 by 40 square-root wavefront input has exact mass 1.517008875 and finite angular risk below 0.99994173 over the full square. [Proof and integer replay](wavefront-1517/README.md)

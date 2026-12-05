@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-06 — Warped-wavefront corollary for 1.5317
+
+Published an explicit clock correction, rational density and complete angular cover for a schedule of exact mass 1.53170374208. The asymptotic corollary uses the unrefereed manuscript's Theorem 1.1. [Proof and replay](docs/paper/warped-wavefront/README.md)
+
 ## 2026-12-05 — Wavefront corollary for 1.517
 
 A new 40 by 40 density of exact mass 1.517008875 passed an integer angular enclosure covering the entire square. This yields a conditional coefficient of 1.517 from the manuscript's Theorem 1.1. [Certificate, parameters and verification commands](docs/paper/wavefront-1517/README.md)

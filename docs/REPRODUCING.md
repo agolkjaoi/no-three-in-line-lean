@@ -1,5 +1,9 @@
 # Reproducing this snapshot
 
+## The warped-wavefront corollary
+
+Run `python docs/paper/warped-wavefront/verify.py --bounds-only` for the arithmetic, or `python docs/paper/warped-wavefront/verify.py --replay --threads 6` to regenerate and check every angular enclosure with NumPy and Numba. [Geometry, finite transfer and input tables](paper/warped-wavefront/README.md)
+
 ## The 1.517 wavefront corollary
 
 Run `python docs/paper/wavefront-1517/verify.py --bounds-only` from the repository root for the finite arithmetic. With the pinned upstream supplement, the full verifier rebuilds the C checker and recomputes all 1,010,121 accepted leaves. [Full commands and expected outputs](paper/wavefront-1517/README.md)
