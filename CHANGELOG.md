@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-05 — Conditional Lean reduction for the 715-phase parameters
+
+Lean proves convergence of the expected output density for binary schedules under explicit mass, line-capacity and root-deadline bounds. At the published 715-phase mass those hypotheses give `ceil(1.51206 n)` for every sufficiently large `n`. Checking them for the archived 715-phase construction remains open. [Proof and hypotheses](NoThreeLine481/Reduction715.lean) · [Compilation records and remaining work](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters)
+
 ## 2026-12-04 — Rescaled schedule and finite exchange certificates
 
 Published the [1.51206 corollary and exact checker](docs/paper/715-corollary/README.md). Added [three finite configurations above 1.522n](docs/research-notes/finite-exchanges/README.md), their independent move families, and sharp upper certificates for nine specified two-ring unions.

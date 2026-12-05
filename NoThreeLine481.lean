@@ -12,3 +12,5 @@ import NoThreeLine481.AngularBounds
 import NoThreeLine481.AngularPrices
 import NoThreeLine481.FareyPartition
 import NoThreeLine481.FareySecant
+import NoThreeLine481.TerminalFieldReduction
+import NoThreeLine481.Reduction715

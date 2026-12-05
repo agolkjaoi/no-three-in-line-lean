@@ -1,0 +1,33 @@
+{
+  "module": "NoThreeLine481.TerminalFieldReduction",
+  "source": "NoThreeLine481/TerminalFieldReduction.lean",
+  "source_sha256": "ddb4eb662e659afff140424ca78818c8890bb6fe62b8f3acb0ba5a8be195185d",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "saved local compiled imports of the audited public snapshot plus checked progress modules",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481",
+  "log": "evidence/481-progress/NoThreeLine481.TerminalFieldReduction.txt",
+  "log_sha256": "6b11c272094290d3d50583cb8ba5e13fe0fa9b018f8c4dc18edda1df8c49043a",
+  "seconds": 19.26,
+  "olean_sha256": "1fbd82df30532cb66446b9eab53973b3bf01814f02c013c2c569f551568e0d3a",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine.MaskedAreaRiemann",
+      "source_sha256": "79a19d0e1bea5bb9eee8b98c29c4b71a84508de2ef38171da200239eccd02b26",
+      "olean_sha256": "9bce4972af033c3a0fd3858598b286f204ede3da5cc4cc5d723273a66eef788c"
+    },
+    {
+      "module": "NoThreeLine.SpecifiedClockChordInput",
+      "source_sha256": "c731ddd84e2defaf8ff7152ea0ce198e16e569646df4167ab562a854977ea2a7",
+      "olean_sha256": "aab34c81f317c8bde5023c9e87cc9aaa1848bb5b2cc13f973f76d74200e4206f"
+    },
+    {
+      "module": "NoThreeLine481.DiscreteReduction",
+      "source_sha256": "0920bfa257c6a05c64480e5df31ac3f8ff9f64fcea0592e9ba1af98b55958a68",
+      "olean_sha256": "a28735cfdcfbc09709f8a686d2e0164ec2dc8666e85024cf7ef0c23f6ec29625"
+    }
+  ],
+  "status": "PASS"
+}

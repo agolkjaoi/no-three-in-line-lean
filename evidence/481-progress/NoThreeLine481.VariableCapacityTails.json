@@ -1,0 +1,48 @@
+{
+  "module": "NoThreeLine481.VariableCapacityTails",
+  "source": "NoThreeLine481/VariableCapacityTails.lean",
+  "source_sha256": "a6cd15faad0c5ececc68d8c7adb5ce958dbc1d5aed295e8ec4f56bdd417d9533",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "saved local compiled imports of the audited public snapshot plus checked progress modules",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481",
+  "log": "evidence/481-progress/NoThreeLine481.VariableCapacityTails.txt",
+  "log_sha256": "1fa2596ae9417bcf0a46220795a0c17ba97f2e7b6f351122e0432e46cec7ceed",
+  "seconds": 26.36,
+  "olean_sha256": "806da5b727e2ac1202720915cfbc0e7c3bbd74ee6106b26d03629c8dcc10a959",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine.ScheduledActualWeightCapTailSmall",
+      "source_sha256": "86a3dfeaf60d68deafa8a4a90e5925c2029f78e7c65da85c6653e987a55482b1",
+      "olean_sha256": "a49fe83933ef0c699787fa864fac3d79d8bdf867b3b585bb01892455829c82f2"
+    },
+    {
+      "module": "NoThreeLine.EtaCausePointTail",
+      "source_sha256": "e6f4269349b811329f62f09b01e6a367df9a9e5cb1869922ece4c3518457be4d",
+      "olean_sha256": "c22da5146d278fb363996afabaade4572836b1b002534e85cf696d08f62dd161"
+    },
+    {
+      "module": "NoThreeLine.VirtualCausePointTail",
+      "source_sha256": "d3c6ad98978e3a3b1881b5efe6522027fd4dc70d7d6e814f2c74164bd62cf65f",
+      "olean_sha256": "50d6cdbf1f810843f8cbbd279ad31c2f125a18cd07039c6b379c824bcbd549ed"
+    },
+    {
+      "module": "NoThreeLine.ClockFinitePhaseUniformTail",
+      "source_sha256": "b4e4975f0b0d07e2eecdf44043f50ce01210e054f4d90edf09f2c79f2a27ea39",
+      "olean_sha256": "0210aca68d5176b2cd5a25b3b28b11adad43f206a007af00ab65e42f7d7f24d4"
+    },
+    {
+      "module": "NoThreeLine.ClockFinitePhasePolynomialLoss",
+      "source_sha256": "e73a31fc3a53651e6546ba9a9acbc88aecc8a22eaa757060283307a5790efc02",
+      "olean_sha256": "7946440bb70a16cb45a7eb2d8992b342d41e455c9bfeddfeb7ce1376a620cf51"
+    },
+    {
+      "module": "NoThreeLine.ScheduleSpecifiedClockInput",
+      "source_sha256": "551300b09aa13f9836ee9cf2d616d120707865e1428e075b9f3fddfeda38b9ff",
+      "olean_sha256": "771d8e0fc226a1d8608cd48ba4f5b64bc4611316c1629aa0001a706fb1be534f"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,28 @@
+{
+  "module": "NoThreeLine481.Reduction715",
+  "source": "NoThreeLine481/Reduction715.lean",
+  "source_sha256": "66f858964c72dae813f01f6269b1d2905eb9a00791a23f7fb68bcd93d6d5bf1e",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "saved local compiled imports of the audited public snapshot plus checked progress modules",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481",
+  "log": "evidence/481-progress/NoThreeLine481.Reduction715.txt",
+  "log_sha256": "a93a67b9080c0cdbc2cece888d66c1f0ebe9b2b978971d85440d0d432617d879",
+  "seconds": 19.3,
+  "olean_sha256": "acd4221c9a88cf076ef09f7ceea9b0f015a6b5e4f191dd19ce9b93f89f2bfd46",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine.SpecifiedDirectionGamma16",
+      "source_sha256": "b38addc551aa61e314a8dfe8d99ed8ef55642c2d4cd1b4033ddd1be1e6efbfba",
+      "olean_sha256": "e4daa11e2939c9fe141931bd8a5c9973e84d0baaa0bcef00e646e2b3edf819a0"
+    },
+    {
+      "module": "NoThreeLine481.DiscreteReduction",
+      "source_sha256": "0920bfa257c6a05c64480e5df31ac3f8ff9f64fcea0592e9ba1af98b55958a68",
+      "olean_sha256": "a28735cfdcfbc09709f8a686d2e0164ec2dc8666e85024cf7ef0c23f6ec29625"
+    }
+  ],
+  "status": "PASS"
+}

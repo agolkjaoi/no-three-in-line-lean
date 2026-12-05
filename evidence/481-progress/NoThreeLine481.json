@@ -1,14 +1,17 @@
 {
   "module": "NoThreeLine481",
   "source": "NoThreeLine481.lean",
-  "source_sha256": "ba14c4c3f694f9d018c431922716c39992489b11e13bf9c11dcefbbc38b1a58e",
+  "source_sha256": "eb08c40377af6e7e41f660bde672645da59c9940c78e34bc56155e3e430feacf",
   "compiler": "Lean 4.32.2",
   "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
-  "build_basis": "saved local compiled imports of the audited public snapshot plus earlier 481 progress modules",
+  "build_basis": "saved local compiled imports of the audited public snapshot plus checked progress modules",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481",
   "log": "evidence/481-progress/NoThreeLine481.txt",
   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "seconds": 19.648,
-  "olean_sha256": "bd3da4e985a3e5188469fd8f893a1cf95dc9c83c69baea673e96cad9030a34ac",
+  "seconds": 39.55,
+  "olean_sha256": "d2a334c8a0b0d2ee4feb281a2edc85a1014b50d24dd22e4607361aa3609a8d63",
   "direct_local_imports": [
     {
       "module": "NoThreeLine481.NumericalMargin",
@@ -79,6 +82,16 @@
       "module": "NoThreeLine481.FareySecant",
       "source_sha256": "249a838fb2a53ef0214fb9dc51aa01037925a9985171a66688e49fd99e687d5a",
       "olean_sha256": "1b4c848b32a3e4962e9a462689a0f5d89b326bbf20da88e897aa113136fcd8d3"
+    },
+    {
+      "module": "NoThreeLine481.TerminalFieldReduction",
+      "source_sha256": "ddb4eb662e659afff140424ca78818c8890bb6fe62b8f3acb0ba5a8be195185d",
+      "olean_sha256": "1fbd82df30532cb66446b9eab53973b3bf01814f02c013c2c569f551568e0d3a"
+    },
+    {
+      "module": "NoThreeLine481.Reduction715",
+      "source_sha256": "66f858964c72dae813f01f6269b1d2905eb9a00791a23f7fb68bcd93d6d5bf1e",
+      "olean_sha256": "acd4221c9a88cf076ef09f7ceea9b0f015a6b5e4f191dd19ce9b93f89f2bfd46"
     }
   ],
   "status": "PASS"

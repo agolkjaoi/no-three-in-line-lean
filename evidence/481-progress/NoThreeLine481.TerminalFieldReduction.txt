@@ -1,0 +1,6 @@
+'NoThreeLine481.BinaryBoardSchedule.mass_tendsto_of_terminal_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NoThreeLine481.BinaryBoardSchedule.eventually_line_caps_of_chords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

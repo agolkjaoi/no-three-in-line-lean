@@ -4,9 +4,11 @@
 
 The unrefereed rescaling corollary gives the manuscript claim of `ceil(1.51206 n)` for every sufficiently large side, using the existing angular ledger and the stated analytic reduction. The finite-grid note verifies explicit configurations above `1.522 n` for three specified sides. A uniform lower bound on the supply of independent moves remains open. [Corollary and arithmetic check](docs/paper/715-corollary/README.md) · [Finite-grid evidence](docs/research-notes/finite-exchanges/README.md)
 
+The Lean theorem for the 715-phase parameters derives convergence of the expected output density and the `ceil(1.51206 n)` lower bound from deterministic hypotheses on a family of binary schedules. Instantiating those hypotheses with the retained rank data, line capacities and root-deadline bounds is open. [Lean statement](NoThreeLine481/Reduction715.lean) · [Proof obligations](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters)
+
 ## December 2026 supplement
 
-The [715-phase supplement](docs/paper/715-phase/README.md) applies the November manuscript's analytic reduction to obtain a claimed lower bound of `ceil(1.512 n)` for all sufficiently large integers `n`. A fresh native replay matched all 60,968 angular bounds byte for byte, and an additional capacity checker reproduced the rational bounds. The written analytic reduction is unrefereed. The Lean development described below concerns the 1.501 target. [Exact results](docs/paper/715-phase/result.json) · [Replay record](docs/paper/715-phase/replay_receipt.json)
+The [715-phase supplement](docs/paper/715-phase/README.md) applies the November manuscript's analytic reduction to obtain a claimed lower bound of `ceil(1.512 n)` for all sufficiently large integers `n`. A fresh native replay matched all 60,968 angular bounds byte for byte, and an additional capacity checker reproduced the rational bounds. The written analytic reduction is unrefereed. [Exact results](docs/paper/715-phase/result.json) · [Replay record](docs/paper/715-phase/replay_receipt.json)
 
 For the archived 481-phase input, [Lean derives the target](NoThreeLine481/Archived481.lean) conditional on the continuum angular certificate for all positive typed cells. The [481-phase Lean progress page](docs/FORMALIZATION_481.md) documents the checked steps and the remaining angle checker work.
 

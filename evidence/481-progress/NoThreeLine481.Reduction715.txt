@@ -1,0 +1,2 @@
+'NoThreeLine481.Reduction715.parameter_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoThreeLine481.Reduction715.conditional_output' depends on axioms: [propext, Classical.choice, Quot.sound]

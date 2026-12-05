@@ -1,6 +1,6 @@
 # Continuing the work
 
-Start with the [paper and its verification package](docs/paper/README.md) or the [481-phase Lean progress page](docs/FORMALIZATION_481.md). The current Lean route uses the archived 481-phase input and derives the final target conditional on its continuum angular certificate. [STATUS.md](STATUS.md) records the older 15,348-phase route and its 3,242-module audit.
+Start with the [paper and its verification package](docs/paper/README.md) or the [Lean progress page](docs/FORMALIZATION_481.md). The archived 481-phase route still needs its continuum angular certificate. For the 715-phase route, one bounded contribution is to extend the lattice pair-sum estimate to the supplement’s sieve density of $30397/50000$. The older 15,348-phase route has a separate 3,242-module audit. [715-phase hypotheses](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters) · [Snapshot audit](STATUS.md)
 
 ## A bounded first contribution
 

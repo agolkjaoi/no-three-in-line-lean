@@ -1,0 +1,4 @@
+'NoThreeLine481.BinaryBoardSchedule.meanDensity_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoThreeLine481.BinaryBoardSchedule.eventually_exists_noThree_of_lt_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

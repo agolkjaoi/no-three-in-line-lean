@@ -1,6 +1,6 @@
-# Lean progress for the 481-phase construction
+# Lean progress for the 481- and 715-phase constructions
 
-`NoThreeLine481` contains work checked after the 3,242-module snapshot. It imports the relevant snapshot results. The target is the existence of a legal set of size at least `ceil(1.501 n)` for all sufficiently large grids.
+`NoThreeLine481` contains work checked after the 3,242-module snapshot. It imports the relevant snapshot results. The archived 481-phase route targets `ceil(1.501 n)` for all sufficiently large grids. The [715-phase reduction](#expected-output-for-the-715-phase-parameters) gives a conditional result for `ceil(1.51206 n)`.
 
 ## Checked milestones
 
@@ -25,3 +25,26 @@
 The [compilation records](../evidence/481-progress/) identify the modules and their axiom reports. The checks used the pinned Lean toolchain and saved local compiled dependencies. To rebuild the entry module in a Lake checkout, run `lake build NoThreeLine481`.
 
 The unconditional `NoThreeLine.Target` remains open in Lean. Its remaining premise on this route is `FineCellAngularCertificate archivedRanks481`, the continuum angular bound for every positive typed fine cell. The published C++ replay checks those inputs externally. The remaining Lean work is to bind the checker’s corner and tube data to the real bounds and certify the complete per-cell integer computations.
+
+## Expected output for the 715-phase parameters
+
+For a fixed positive number of binary phases, let $A_n$ be the board's normalized input mass and $S_n$ the selected set under the actual board clock law. For each tolerance $e>0$, all sufficiently large boards satisfying the deterministic bounds obey the inequality
+
+```text
+(1 − e) A_n ≤ E[|S_n|] / n ≤ A_n.
+```
+
+Thus if $A_n$ tends to a finite $A$, the expected loss in point count is $o(n)$. Every fixed coefficient below $A$ is attained on every sufficiently large board. The number of phases, total time bound, directions and guard parameters are fixed as the board grows. Masks and durations may depend on the board. The proof makes the five retirement probabilities small at every used root and uses the exact cardinality identity under the original clock measure. [Discrete reduction](../NoThreeLine481/DiscreteReduction.lean) · [Variable-capacity tail estimates](../NoThreeLine481/VariableCapacityTails.lean)
+
+For the December parameters, a family of binary boards must meet four conditions for all sufficiently large $n$.
+
+- The total duration is at most 2000.
+- Normalized terminal loads are at most 1.9945 on designated lines and 0.8 on ordinary lines through each root (excluding the root on ordinary lines).
+- The normalized pair sum at each used root's deadline is at most $0.9999997\log n$.
+- The normalized board mass tends to the published exact mass.
+
+Under these conditions Lean proves convergence of the mean and the integer bound `75603 * n ≤ 50000 * S.card` with `NoThree S`. The guard is $K=1.995$. The inequalities leave strict gaps above the published continuum bounds. [715 parameter specialization](../NoThreeLine481/Reduction715.lean) · [Published bounds and mass](paper/715-corollary/README.md)
+
+Two reusable transfers handle finite-board errors. Equality of the terminal exposure to a fixed masked rectangular field gives mass convergence to one quarter of its four parity integrals. Domination by a fixed rectangular field with strict designated and ordinary chord bounds gives the two discrete line bounds. Both estimates are uniform in the board size and the line estimate is uniform in the root. [Terminal-field transfers](../NoThreeLine481/TerminalFieldReduction.lean)
+
+To instantiate the result, construct the binary layers for the retained cells of the 715 ranks, identify their terminal field and area, and prove the chord and deadline bounds for the actual data. The deadline transfer on the published route uses the sharper finite-sieve density $30397/50000$. The existing angular transfer uses $76/125$, which gives insufficient slack with the published angular estimate. Binary refinement also requires comparison at each used root's deadline. A claim about the law of the original fractional schedule would require its own proof. [Existing angular transfer](../NoThreeLine481/AngularTransfer.lean) · [Binary deadline comparison](../NoThreeLine481/PhaseDeadline.lean) · [715 construction and sieve](paper/715-phase/README.md)

@@ -1,0 +1,33 @@
+{
+  "module": "NoThreeLine481.DiscreteReduction",
+  "source": "NoThreeLine481/DiscreteReduction.lean",
+  "source_sha256": "0920bfa257c6a05c64480e5df31ac3f8ff9f64fcea0592e9ba1af98b55958a68",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "saved local compiled imports of the audited public snapshot plus checked progress modules",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481",
+  "log": "evidence/481-progress/NoThreeLine481.DiscreteReduction.txt",
+  "log_sha256": "0a4ab6aa3327fc35d37388ac9618fba055f47ebab968ed2d841b6a2e46416493",
+  "seconds": 20.61,
+  "olean_sha256": "a28735cfdcfbc09709f8a686d2e0164ec2dc8666e85024cf7ef0c23f6ec29625",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine.ScheduleFiveCauseOutput",
+      "source_sha256": "1db7b7c3438cb82929b508c74ae7f9e535b9919b2fe1e4cdf7210c61c6a06335",
+      "olean_sha256": "2a1a8398c3bf93c53f020e3511169aff43d923a01d6829ec90ac31ce6901215c"
+    },
+    {
+      "module": "NoThreeLine.ScheduleTagInput",
+      "source_sha256": "91bdb90f569c4064fd557c78267b8c768ac253e72ce892232ef2c95cf806fbaf",
+      "olean_sha256": "c6c845a2ee13da1d0537b7597d74230942008a93ead85aaec3ef8a4b30df885a"
+    },
+    {
+      "module": "NoThreeLine481.VariableCapacityTails",
+      "source_sha256": "a6cd15faad0c5ececc68d8c7adb5ce958dbc1d5aed295e8ec4f56bdd417d9533",
+      "olean_sha256": "806da5b727e2ac1202720915cfbc0e7c3bbd74ee6106b26d03629c8dcc10a959"
+    }
+  ],
+  "status": "PASS"
+}
