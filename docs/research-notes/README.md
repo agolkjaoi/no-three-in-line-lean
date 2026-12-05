@@ -1,5 +1,7 @@
 # Mathematical research notes
 
+A 40 by 40 candidate for the asymptotic construction has exact mass 1.552030375. Its terminal capacities and eleven local angular bounds have been checked. Its whole-board angular cover is open. [Candidate and local verifier](warped-density-40/README.md)
+
 The December finite-grid note gives coordinates, independent exchange certificates and sharp bounds for nine two-ring unions. [Read the note and run its verifier](finite-exchanges/README.md)
 
 ## Historical notes

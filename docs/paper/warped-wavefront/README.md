@@ -57,6 +57,8 @@ python docs/paper/warped-wavefront/verify.py --replay --threads 6
 | 16,384 | 2,737,720 | 117,916 |
 | 32,768 | 471,664 | 0 |
 
+The public `--replay` command regenerated all 31,146,120 root-box scores from the input tables on 6 December 2026. The ordered box identifiers, the score hashes and the accepted maxima matched the record at all four resolutions. The final unresolved set was empty. The local run took about 40 minutes with 12 threads.
+
 The earlier 10 by 10 clock has its own input and receipt. Use the same verifier with the option `--data-dir docs/paper/warped-wavefront/10-grid`. [Earlier input](10-grid/input.json) · [Earlier receipt](10-grid/record.json)
 
 ## What changes when the arrival order changes?
@@ -67,4 +69,8 @@ Keep the input density fixed and take the interior root $(0.2905,0.278)$. With t
 python docs/paper/warped-wavefront/order_witness.py
 ```
 
-The table also gives a ceiling for uniform scaling of this specific density, for every choice of arrival order. Its largest row integral is $198613/100000$. At scale $s$, axis capacity therefore requires $s(198613/100000)<2$. The resulting mass is strictly less than $6180397/3972260<1.55589$. Changing the density profile changes this calculation.
+The table also gives a ceiling for uniform scaling of this specific density, for every choice of arrival order. The line $x+y=1/2$ spends a primary-coordinate length of $1/20$ in each of the ten cells $i+j=9$ with zero-based indices. Its terminal chord integral is $24827/12500$, the maximum recorded for the primitive directions. At scale $s$, line capacity requires $s(24827/12500)<2$. The resulting mass is strictly less than $6180397/3972320<1.555866$. Changing the density profile changes this calculation.
+
+There is a related obstruction even if density can move freely inside each of the 20 horizontal strips. If every strip retains $s$ times its original mass, the mean horizontal chord integral across strip 0 is $s(198613/100000)$. At least one chord reaches that mean, so the total mass must remain below $6180397/3972260<1.555890$. Larger gains require moving mass between the original strips.
+
+A 40 by 40 candidate uses the same clock and redistributes mass across the strips. Its terminal capacities and eleven local angular bounds have been checked. Its whole-board cover remains open. [Candidate data and local replay](../../research-notes/warped-density-40/README.md)

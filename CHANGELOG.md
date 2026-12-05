@@ -4,6 +4,8 @@
 
 The 20 by 20 clock correction and integer angular enclosure give a conditional coefficient of 1.54509 via Theorem 1.1. Every root box passed. [Inputs, cover statistics and replay](docs/paper/warped-wavefront/README.md)
 
+The full public replay regenerated all 31,146,120 root-box scores and matched all four stages. A separate 40 by 40 candidate has exact mass 1.552030375 and checks for eleven local boxes. Its whole-board angular cover remains open. [Candidate, data and local replay](docs/research-notes/warped-density-40/README.md)
+
 ## 2026-12-06 — Warped-wavefront corollary for 1.54041
 
 The 10 by 10 clock correction and integer angular enclosure give a conditional coefficient of 1.54041 via Theorem 1.1. Every root box passed. [Inputs, cover statistics and replay](https://github.com/agolkjaoi/no-three-in-line-lean/tree/9216d2c387fd69ca6153afb581c71296827bf54a/docs/paper/warped-wavefront)

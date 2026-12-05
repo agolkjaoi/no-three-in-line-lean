@@ -85,4 +85,8 @@ if __name__ == "__main__":
     print("Warped order, risk at most", upper)
     row_load = Fraction(max(map(sum, data["heights"])), 20 * data["height_denominator"])
     assert row_load == Fraction(198613, 100000)
-    print("Strict mass ceiling for uniform scaling from axis capacity", 2 * Fraction(data["mass"]) / row_load)
+    diagonal_load = Fraction(sum(data["heights"][i][9-i] for i in range(10)),
+                             20 * data["height_denominator"])
+    assert diagonal_load == Fraction(24827, 12500) == max(map(Fraction, data["capacities"]))
+    print("Capacity on x+y=1/2", diagonal_load)
+    print("Strict mass ceiling for uniform scaling", 2 * Fraction(data["mass"]) / diagonal_load)
