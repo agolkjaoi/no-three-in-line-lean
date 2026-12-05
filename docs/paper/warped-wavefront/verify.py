@@ -16,12 +16,13 @@ def digest_array(array):
 
 
 def finite_allowance(height, nodes):
-    # k=10, M=10^48. Bound the width of the extra band by 5/sqrt(M)
+    # M=10^48. Bound the width of the extra band by 5/sqrt(M)
     # and the affected chord length by 14*(4k+1)*M^(-1/4).
-    differences = [abs(row[i+1]-row[i]) for row in nodes for i in range(10)]
-    coordinate_slope = F(10*max(differences), 10**6)
+    k = len(nodes)-1
+    differences = [abs(row[i+1]-row[i]) for row in nodes for i in range(k)]
+    coordinate_slope = F(k*max(differences), 10**6)
     assert 4*coordinate_slope <= 10**24
-    return 4*D_STAR*height**2*F(14*41, 10**12)
+    return 4*D_STAR*height**2*F(14*(4*k+1), 10**12)
 
 
 def discarded_mass(h, side, ids):
@@ -46,16 +47,18 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--bounds-only", action="store_true", help="use the recorded angular enclosures")
     mode.add_argument("--replay", action="store_true", help="recompute all angular enclosures")
+    mode.add_argument("--controls", action="store_true", help="run rational controls and recheck a sample from each stage")
     parser.add_argument("--threads", type=int, default=6)
+    parser.add_argument("--data-dir", type=Path, default=HERE, help="directory containing the paired input and cover record")
     args = parser.parse_args()
     if args.threads < 1:
         parser.error("a positive thread count is required")
-    data = json.loads((HERE/"input.json").read_text(encoding="ascii"))
-    record = json.loads((HERE/"record.json").read_text(encoding="ascii"))
+    data = json.loads((args.data_dir/"input.json").read_text(encoding="ascii"))
+    record = json.loads((args.data_dir/"record.json").read_text(encoding="ascii"))
     h, phi = data["heights"], data["clock"]
     assert data["height_denominator"] == 10000 and data["clock_denominator"] == 10**6
     assert len(h)==20 and all(len(row)==20 for row in h)
-    assert len(phi)==11 and all(len(row)==11 for row in phi)
+    assert len(phi) in (11,21) and all(len(row)==len(phi) for row in phi)
     assert all(type(v) is int and 0<=v<100000 for row in h for v in row)
     assert all(type(v) is int and abs(v)<200000 for row in phi for v in row)
     assert h==list(map(list,zip(*h))) and phi==list(map(list,zip(*phi)))
@@ -110,6 +113,7 @@ def main():
         largest = max(largest,bound)
         previous_side = side
     dropped = F(record["discarded_unscaled_mass"])
+    assert 0<=dropped<=height*F(prior_count,side**2)
     if args.replay:
         assert dropped==discarded_mass(np.array(h),side,remaining)
     if prior_count==0:
@@ -117,8 +121,14 @@ def main():
     retained = scale*(mass-dropped)
     assert largest==F(record["peak_finite_risk"])<1
     assert retained==F(record["retained_mass"])>F(record["coefficient"])
+    if args.controls:
+        import numpy as np
+        from controls import check
+        check(record,np.array(h),np.array(phi),args.threads)
     if args.bounds_only:
         print("Angular enclosures taken from the cover record.")
+    if prior_count:
+        print("Excluded final boxes",prior_count,"unscaled mass removed",dropped)
     print("Retained mass",retained,"finite risk upper",largest,"coefficient",record["coefficient"])
 
 

@@ -2,7 +2,7 @@
 
 ## Warped-wavefront corollary
 
-The current coefficient is **1.5317** conditional on Theorem 1.1. A triangular correction changes the square-root order, and an integer polygonal enclosure verifies all root boxes and slope intervals. [Proof, input and complete replay](warped-wavefront/README.md)
+The current coefficient is **1.54041** conditional on Theorem 1.1. A triangular correction changes the square-root order, and an integer polygonal enclosure verifies all root boxes and slope intervals. [Proof, input and complete replay](warped-wavefront/README.md)
 
 ## Wavefront corollary for 1.517
 

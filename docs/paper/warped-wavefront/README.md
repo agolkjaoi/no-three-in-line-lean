@@ -1,12 +1,12 @@
 # A warped square-root wavefront
 
-**Current corollary.** For all sufficiently large $n$, the manuscript's analytic reduction gives at least $\lceil1.5317n\rceil$ points in the $n\times n$ grid with no three collinear. The scale is $0.99136$, the retained mass is exactly $1.53170374208$, and all roots are covered. The base pass checked $2048^2$ boxes. A second pass checked all 8,429,424 children of 526,839 flagged parents at side resolution 8192. The recorded finite-schedule risk is below $0.99998524$. [Complete arithmetic record](record.json)
+**Current corollary.** For every sufficiently large integer $n$, the manuscript's Theorem 1.1 gives at least $\lceil 1.54041n\rceil$ points with no three collinear in the $n\times n$ grid. The scale is 0.997 and the retained mass is exactly 1.540417841. Every root box passed. The largest certified finite-schedule risk is at most 0.999999987451. [Complete arithmetic record](record.json)
 
 This is a computer-assisted corollary of Theorem 1.1 of the unrefereed 481-phase manuscript. All four parity types use one spatial density and one clock. The new freedom is to change the relative arrival times of points on the same square-root level set. The starting square-root wavefront is due to radon_spectrist. [Theorem 1.1](../481-phase/sections/01_overview.tex) · [Earlier wavefront construction and attribution](../wavefront/README.md)
 
 ## Input and finite schedule
 
-Let $H$ be the symmetric $20\times20$ density table (denominator $10^4$), and let $\Phi$ be given by the symmetric $11\times11$ nodal table (denominator $10^6$). On each of the $10\times10$ macro squares, interpolate $\Phi$ affinely on the two triangles sharing the southwest-to-northeast diagonal. The clock and unscaled mass are
+Let $H$ be the symmetric $20\times20$ density table (denominator $10^4$), and let $\Phi$ be given by the symmetric $(k+1)\times(k+1)$ nodal table (denominator $10^6$). On each of the $k\times k$ macro squares, interpolate $\Phi$ affinely on the two triangles sharing the southwest-to-northeast diagonal. For the $k=10$ input, the clock and unscaled mass are
 
 $$ T(x,y)=\sqrt{x}+\sqrt y+\Phi(x,y),\qquad \int H=1.545053. $$
 
@@ -30,17 +30,29 @@ Before scaling or deletion, the maximum capacity over primitive directions of he
 
 ## Transfer from a continuous clock
 
-Let $L$ bound the absolute coordinate slopes of $\Phi$. The clock varies on each finite mesh cell by at most $\eta=2/\sqrt M+2L/M$. A donor admitted by a root deadline satisfies $T(z)\le T(p)+2\eta$. Each major-coordinate line splits into at most $4k+1$ segments of affine correction for $k=10$. On each segment the clock has second derivative at most $-1/4$ from its primary square root. This also applies by continuity at endpoints and with a constant secondary coordinate.
+Let $L$ bound the absolute coordinate slopes of $\Phi$. The clock varies on each finite mesh cell by at most $\eta=2/\sqrt M+2L/M$. A donor admitted by a root deadline satisfies $T(z)\le T(p)+2\eta$. Each major-coordinate line splits into at most $4k+1$ segments of affine correction for this macro grid. On each segment the clock has second derivative at most $-1/4$ from its primary square root. This also applies by continuity at endpoints and with a constant secondary coordinate.
 
-On a monotone branch of such a function the preimage of a band of width $e$ has length at most $\sqrt{8e}$, by integrating the curvature bound from the end nearer the maximum. There are at most two branches. Thus the extra major-coordinate length is at most $2(4k+1)\sqrt{16\eta}$. With the checked value of $L$ this is bounded by $14(4k+1)10^{-12}$. Each unscaled chord integral is at most $B$, so its squared increase is at most twice $B^2$ times this length. Multiplying by the four chart weights gives the unscaled allowance $E=4DB^2\,14(4k+1)10^{-12}<3.99\cdot10^{-8}$. After scaling, an unscaled continuous upper bound $U$ gives finite risk at most $s^2(U+E)$. Removing density elsewhere can only decrease chord integrals.
+On a monotone branch of such a function the preimage of a band of width $e$ has length at most $\sqrt{8e}$, by integrating the curvature bound from the end nearer the maximum. There are at most two branches. Thus the extra major-coordinate length is at most $2(4k+1)\sqrt{16\eta}$. With the checked value of $L$ this is bounded by $14(4k+1)10^{-12}$. Each unscaled chord integral is at most $B$, so its squared increase is at most twice $B^2$ times this length. Multiplying by the four chart weights gives the unscaled allowance $E=4DB^2\,14(4k+1)10^{-12}$. After scaling, an unscaled continuous upper bound $U$ gives finite risk at most $s^2(U+E)$. Removing density elsewhere can only decrease chord integrals.
 
 If $R<1$ is the recorded maximum finite risk over retained boxes, put $e=1-R$. One may take $r_*=1-3e/4$, $d=1-e/2$, $\gamma=1-e/4$ and $\xi=\zeta=e/16$. These meet the strict hypotheses of Theorem 1.1. Its conclusion supplies a legal output of size at least $\lceil cn\rceil$ for every sufficiently large $n$ and every fixed $c$ below the retained mass.
 
 ## Reproduction
 
+The record lists each pass's test scale and its cover statistics. A pass may flag boxes at a larger scale than the final one. This yields a finer partition while preserving all upper bounds for the final density. For a short numerical check, `--controls` tests signed ramps against exact rational integrals, tests a uniform field with an analytically known corner risk, and rechecks selected boxes at each pass's full resolution.
+
 From the repository root, the first command uses the Python standard library to verify the finite arithmetic with the recorded angular maxima. The second regenerates the full angular cover from the tables and requires NumPy and Numba. The geometric verifier uses integer arithmetic; the floating-point starting guess for an integer square root is corrected by exact comparisons. Source and input are sufficient for the full run.
 
 ```sh
 python docs/paper/warped-wavefront/verify.py --bounds-only
+python docs/paper/warped-wavefront/verify.py --controls --threads 3
 python docs/paper/warped-wavefront/verify.py --replay --threads 6
 ```
+
+## Recorded angular cover
+
+| Root grid side | Boxes checked | Boxes requiring refinement or omission |
+|---:|---:|---:|
+| 2,048 | 4,194,304 | 853,140 |
+| 8,192 | 13,650,240 | 647,412 |
+| 32,768 | 10,358,592 | 72 |
+| 65,536 | 288 | 0 |

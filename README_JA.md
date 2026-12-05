@@ -1,6 +1,6 @@
 # 正方格子の no-three-in-line 問題
 
-$n\times n$ の整数格子から、どの3点も一直線上に並ばないように、何点を選べるでしょうか。1975年、Hall、Jackson、Sudbery、Wild は少なくとも $(3/2-o(1))n$ 点を選べることを示しました。この**AI支援による未査読の原稿**は、定理1.1を前提に、**十分大きいすべての整数 $n$ で少なくとも $\lceil 1.5317n\rceil$ 点**を選べると主張しています。[1975年の原論文](https://www.sciencedirect.com/science/article/pii/0097316575900436) · [波面順による系と検算手順](docs/paper/warped-wavefront/README.md) · [English](README.md)
+$n\times n$ の整数格子から、どの3点も一直線上に並ばないように、何点を選べるでしょうか。1975年、Hall、Jackson、Sudbery、Wild は少なくとも $(3/2-o(1))n$ 点を選べることを示しました。この**AI支援による未査読の原稿**は、定理1.1を前提に、**十分大きいすべての整数 $n$ で少なくとも $\lceil 1.54041n\rceil$ 点**を選べると主張しています。[1975年の原論文](https://www.sciencedirect.com/science/article/pii/0097316575900436) · [波面順による系と検算手順](docs/paper/warped-wavefront/README.md) · [English](README.md)
 
 平方根の波面上で場所ごとの投入順を変え、対応する有理数密度について盤面全体と全角度を整数区間演算で検証しました。元の平方根波面を固定した場合にも、別の証明書から係数 1.517 が得られます。[新しい波面の証明・入力・全域検算](docs/paper/warped-wavefront/README.md) · [1.517 の証明書](docs/paper/wavefront-1517/README.md) · [Leanの進捗](docs/FORMALIZATION_481.md)
 
