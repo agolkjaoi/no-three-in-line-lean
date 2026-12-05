@@ -1,5 +1,9 @@
 # Reproducing this snapshot
 
+## The 1.51501 wavefront corollary
+
+From the repository root run `python docs/paper/wavefront/replay.py --bounds-only` to check the published mass, capacities and transfer arithmetic. To recompute the angular bound, download the pinned rStation supplement and run the full Linux or WSL replay. [Commands, expected results and recorded coverage](paper/wavefront/README.md#reproduction)
+
 The [715-phase supplement](paper/715-phase/README.md) gives the 1.512 bound. The [481-phase manuscript](paper/481-phase/output/pdf/no_three_in_line_481_en.pdf) contains the analytic reduction and its first application to the 1.501 bound. Both finite computations run independently of Lean.
 
 Run the distribution check from the repository root first:

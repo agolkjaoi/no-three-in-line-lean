@@ -1,12 +1,12 @@
 # 正方格子の no-three-in-line 問題
 
-$n\times n$ の整数格子から、どの3点も一直線上に並ばないように、何点を選べるでしょうか。1975年、Hall、Jackson、Sudbery、Wild は少なくとも $(3/2-o(1))n$ 点を選べることを示しました。この**AI支援による未査読の原稿**は、**十分大きいすべての整数 $n$ で、少なくとも $\lceil 1.51206n\rceil$ 点**を選べると主張しています。[1975年の原論文](https://www.sciencedirect.com/science/article/pii/0097316575900436) · [今回の系と追試手順](docs/paper/715-corollary/README.md) · [English](README.md)
+$n\times n$ の整数格子から、どの3点も一直線上に並ばないように、何点を選べるでしょうか。1975年、Hall、Jackson、Sudbery、Wild は少なくとも $(3/2-o(1))n$ 点を選べることを示しました。この**AI支援による未査読の原稿**は、定理1.1を前提に、**十分大きいすべての整数 $n$ で少なくとも $\lceil 1.51501n\rceil$ 点**を選べると主張しています。[1975年の原論文](https://www.sciencedirect.com/science/article/pii/0097316575900436) · [波面順による系と検算手順](docs/paper/wavefront/README.md) · [English](README.md)
 
-715フェーズの構成で使う角度上界60,968件は、プロジェクト内で全件再計算しました。各フェーズを同じ比率で延ばすと、スケジュールの質量は厳密有理数の計算で約 $1.51206207$ になります。独立に読んでいただきたいのは、この有限の計算から漸近下界を導く定理1.1と、その適用です。定理は、条件を満たす質量 $A$ のスケジュールから、どの3点も共線でなく、点数の期待値が $(A-o(1))n$ になるランダムな集合を得るものです。[算術検算](docs/paper/715-corollary/verify.py) · [定理1.1と仮定](docs/paper/481-phase/sections/01_overview.tex) · [Leanの進捗](docs/FORMALIZATION_481.md)
+radon_spectrist の平方根による波面順と conic_weaver の密度を使い、投入を後半のセルに寄せると、質量は厳密に $1.5150145$ になります。整数区間演算で正方形全体を覆い、有限フェーズに移す際の誤差を含めて角度リスクが $0.999992107$ 未満になることを確認しました。この幾何条件から格子上の下界を導く定理1.1と、今回の誤差評価について、独立した検証を歓迎します。[証明・元データの出典](docs/paper/wavefront/README.md) · [定理1.1](docs/paper/481-phase/sections/01_overview.tex) · [Leanの進捗](docs/FORMALIZATION_481.md)
 
 **三つの有限盤で1.522nを超える構成。** 辺長40,037で61,104点、44,453で67,688点、48,149で73,374点の全座標を公開しています。各盤で、互いに点を共有せずどの組み合わせでも適用できる小さな交換だけでも1.522nを超えます。[英語の研究ノート・座標・検証器](docs/research-notes/finite-exchanges/README.md)
 
-角度上界の台帳は対称性を使って型付きセル242,176個を覆い、今回のスケジュールはそのうち242,172個を採用します。[元の715フェーズ追補](docs/paper/715-phase/README.md) · [元の追補ZIP](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip) · [全件再計算の記録](docs/paper/715-phase/replay_receipt.json)
+以前の715フェーズ版では、60,968件の角度上界から係数 **1.51206** を得ています。対称性を用いて型付きセル242,176個を覆い、そのうち242,172個を採用しました。[再スケーリングの証明](docs/paper/715-corollary/README.md) · [715フェーズ版ZIP](docs/paper/releases/no_three_line_15120_proof_supplement_20261204.zip) · [全件再計算の記録](docs/paper/715-phase/replay_receipt.json)
 
 ## 1.501の原稿
 

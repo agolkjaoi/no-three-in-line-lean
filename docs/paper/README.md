@@ -1,5 +1,9 @@
 # English manuscript and reproducible finite computation
 
+## Wavefront corollary for 1.51501
+
+A two-band perturbation of the rStation wavefront density has exact mass 1.5150145. Theorem 1.1 of the 481-phase manuscript gives the claimed asymptotic corollary after a uniform transfer to finite phases. [Proof, attribution, local verification record and replay](wavefront/README.md)
+
 ## Rescaling corollary for 1.51206
 
 Extending each phase duration of the adopted schedule by a factor of 1.00003 leaves strictly positive angular and line-capacity margins. The resulting mass exceeds 1.51206. Applying Theorem 1.1 gives the unrefereed asymptotic claim for every sufficiently large side. [Proof and replay](715-corollary/README.md)

@@ -1,5 +1,9 @@
 # Mathematical, computational and formalization status
 
+## Wavefront corollary for 1.51501
+
+The unrefereed wavefront corollary applies Theorem 1.1 to a new schedule of mass 1.5150145. Its geometric input has a complete local angular replay, exact line capacities and a uniform bound for the error from discretizing the wavefront. A Lean formalization of this corollary and independent review remain open. [Proof, attribution and replay](docs/paper/wavefront/README.md)
+
 ## December 2026 corollary and finite grids
 
 The unrefereed rescaling corollary gives the manuscript claim of `ceil(1.51206 n)` for every sufficiently large side, using the existing angular ledger and the stated analytic reduction. The finite-grid note verifies explicit configurations above `1.522 n` for three specified sides. A uniform lower bound on the supply of independent moves remains open. [Corollary and arithmetic check](docs/paper/715-corollary/README.md) · [Finite-grid evidence](docs/research-notes/finite-exchanges/README.md)

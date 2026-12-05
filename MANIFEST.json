@@ -1,7 +1,7 @@
 {
-  "scope": "All distributed files except this manifest, including the frozen Lean snapshot, the manuscripts and rescaling corollary, and the finite-grid point sets and exchange and upper certificates. Excludes temporary build products.",
+  "scope": "All distributed files except this manifest, including the frozen Lean snapshot, manuscripts and corollaries, the wavefront density and verifier, and the finite-grid point sets and certificates. Excludes temporary build products.",
   "snapshot_id": "2026-11-10-audited-2",
-  "publication_edition": "2026-12-05-public-16-conditional-715-lean-reduction",
+  "publication_edition": "2026-12-05-public-17-wavefront-corollary",
   "files": [
     {
       "path": ".gitattributes",
@@ -20,8 +20,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 7868,
-      "sha256": "701f060a796e5b94ca1e3479843f289e841adcff4ea566144f31eae7d1527f3f"
+      "bytes": 8145,
+      "sha256": "dfadd17be4f80b0def96e2185f62434d4ced26818da00929d9a476fb6afc80d5"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -11475,8 +11475,8 @@
     },
     {
       "path": "docs/paper/README.md",
-      "bytes": 5729,
-      "sha256": "bd2b2475b689854419507aea78ecbc5d05c8ce074a711161c1e45afaf06ce49b"
+      "bytes": 6052,
+      "sha256": "41da59231872b09c8b16eff95ffb830c111d52e1a86e084ee0aa3e1e6edca0cb"
     },
     {
       "path": "docs/paper/README.txt",
@@ -11564,9 +11564,24 @@
       "sha256": "dc27d079e362caeee85d02d50673a35e3b0f379d82d731a7eafe6b2f665e6bbe"
     },
     {
+      "path": "docs/paper/wavefront/density.json",
+      "bytes": 2699,
+      "sha256": "6d45e8a9f2b7043c4756ff508b40f6a3e5fbcf5e8b8f3be62874ef1d4c8db2d6"
+    },
+    {
+      "path": "docs/paper/wavefront/README.md",
+      "bytes": 8314,
+      "sha256": "7b6c3dd5ba6fe00b9883de7170a3d01c793dcad0af224171423bb154c67d5ac6"
+    },
+    {
+      "path": "docs/paper/wavefront/replay.py",
+      "bytes": 9346,
+      "sha256": "f65a883db85ac6b80b2dce95bbe89d7fdf75c053181998460134ed9c0022d5b6"
+    },
+    {
       "path": "docs/REPRODUCING.md",
-      "bytes": 12438,
-      "sha256": "2c30d0546d220280d1d5197abf8a0054ab45e6f59e621e052ad220eda55b2d89"
+      "bytes": 12824,
+      "sha256": "57327ac08cbd323d8d7a4788d45e93083f6759a832ca9c2bf507d327228bbf4a"
     },
     {
       "path": "docs/research-notes/finite-exchanges/data/cover-10009-10002.csv.gz",
@@ -44860,18 +44875,18 @@
     },
     {
       "path": "publication.json",
-      "bytes": 2606,
-      "sha256": "90315fbaa68fe5b75e5d953f2a7b0c56ec1e7a1fcd8149a7da023852c814dd05"
+      "bytes": 3212,
+      "sha256": "1eb7338ae69a71046c721cb876101f08ffb7814e5827ce3f830c6931df7eebef"
     },
     {
       "path": "README.md",
-      "bytes": 4567,
-      "sha256": "cee6cf22881a3ee33bef36fceddd00f26f33a97dfe2ad041769e9b7b4dd7557f"
+      "bytes": 4695,
+      "sha256": "3aff3f16d382bc2ee37914a011976ced212da8b5fdf8993591cb06a788937322"
     },
     {
       "path": "README_JA.md",
-      "bytes": 5315,
-      "sha256": "7f4f87ab7a63f16f863c7e516986073771e14333550260f722b1696aed6eb0ba"
+      "bytes": 5334,
+      "sha256": "d6cd56e2a17bea9e48be36d7fc1110300950dd4ed7ea83a13455ffe86f28f252"
     },
     {
       "path": "scripts/build_snapshot.py",
@@ -44900,8 +44915,8 @@
     },
     {
       "path": "STATUS.md",
-      "bytes": 12384,
-      "sha256": "d821b99b5551af1d59388e5666d58c853db890755aecef8b77bd91a809bdc40b"
+      "bytes": 12798,
+      "sha256": "5fba80b93f1361274de4ee7e74039a29518aec8a8db28b37a711111f4adaebab"
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-05 — Wavefront corollary for 1.51501
+
+Published the two-band density, its transfer to Theorem 1.1 and the geometric replay supporting the unrefereed claim for every sufficiently large grid. [Proof and reproducibility instructions](docs/paper/wavefront/README.md)
+
 ## 2026-12-05 — Conditional Lean reduction for the 715-phase parameters
 
 Lean proves convergence of the expected output density for binary schedules under explicit mass, line-capacity and root-deadline bounds. At the published 715-phase mass those hypotheses give `ceil(1.51206 n)` for every sufficiently large `n`. Checking them for the archived 715-phase construction remains open. [Proof and hypotheses](NoThreeLine481/Reduction715.lean) · [Compilation records and remaining work](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters)
