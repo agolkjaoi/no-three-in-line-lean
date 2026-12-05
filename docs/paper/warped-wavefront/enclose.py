@@ -226,7 +226,7 @@ def sparse_sweep(edges, starts, sorted_ids, which, r, n, nb, groups, max_h):
                     slope[j] = 0
     return result
 
-def compute(h, phi, ids, r, n, nb, divs, depth, threads):
+def compute(h, phi, ids, r, n, nb, divs, depth, threads, progress=False):
     """Return four-chart squared chord sums, in the given sorted root order. Check fixed-width arithmetic bounds before the sweep."""
     assert r <= Q and Q % r == 0 and (nb >= 32) and (nb % 32 == 0) and (2 * n * P % (2 * nb) == 0)
     assert 1 <= n <= 65536 and nb <= 131072 and (divs <= 1048576) and (0 <= depth <= 6)
@@ -260,6 +260,8 @@ def compute(h, phi, ids, r, n, nb, divs, depth, threads):
         pos = order[which[a]:which[b]]
         partial = sparse_sweep(edges, np.array(starts), ids[pos], which[a:b + 1] - which[a], r, n, nb, threads, int(h.max()))
         answer[pos] = partial.sum(axis=0)
+        if progress and ((a // 256 + 1) % 8 == 0 or b == len(labels)):
+            print("Grid", r, "checked", int(which[b]), "of", len(ids), "boxes", flush=True)
     tr = ids % r * r + ids // r
     ix = np.searchsorted(ids, tr)
     assert np.array_equal(ids[ix], tr)

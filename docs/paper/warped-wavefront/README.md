@@ -1,20 +1,20 @@
 # A warped square-root wavefront
 
-**Current corollary.** For every sufficiently large integer $n$, the manuscript's Theorem 1.1 gives at least $\lceil 1.54041n\rceil$ points with no three collinear in the $n\times n$ grid. The scale is 0.997 and the retained mass is exactly 1.540417841. Every root box passed. The largest certified finite-schedule risk is at most 0.999999987451. [Complete arithmetic record](record.json)
+**Current corollary.** For every sufficiently large integer $n$, the manuscript's Theorem 1.1 gives at least $\lceil 1.54509n\rceil$ points with no three collinear in the $n\times n$ grid. The scale is 1 and the retained mass is exactly 1.54509925. Every root box passed. The largest certified finite-schedule risk is at most 0.999999995109. [Complete arithmetic record](record.json)
 
-This is a computer-assisted corollary of Theorem 1.1 of the unrefereed 481-phase manuscript. All four parity types use one spatial density and one clock. The new freedom is to change the relative arrival times of points on the same square-root level set. The starting square-root wavefront is due to radon_spectrist. [Theorem 1.1](../481-phase/sections/01_overview.tex) · [Earlier wavefront construction and attribution](../wavefront/README.md)
+This is a computer-assisted corollary of Theorem 1.1 of the unrefereed 481-phase manuscript. All four parity types use one spatial density and one clock. The new freedom is to change the relative arrival times of points on the same square-root level set. The starting square-root wavefront is due to radon_spectrist. The earlier density rescaling by conic_weaver is documented with the wavefront construction. [Theorem 1.1](../481-phase/sections/01_overview.tex) · [Earlier wavefront construction and attribution](../wavefront/README.md)
 
 ## Input and finite schedule
 
-Let $H$ be the symmetric $20\times20$ density table (denominator $10^4$), and let $\Phi$ be given by the symmetric $(k+1)\times(k+1)$ nodal table (denominator $10^6$). On each of the $k\times k$ macro squares, interpolate $\Phi$ affinely on the two triangles sharing the southwest-to-northeast diagonal. For the $k=10$ input, the clock and unscaled mass are
+Let $H$ be the symmetric $20\times20$ density table (denominator $10^4$), and let $\Phi$ be given by the symmetric $(k+1)\times(k+1)$ nodal table (denominator $10^6$). On each of the $k\times k$ macro squares, interpolate $\Phi$ affinely on the two triangles sharing the southwest-to-northeast diagonal. For the $k=20$ input, the clock and unscaled mass are
 
-$$ T(x,y)=\sqrt{x}+\sqrt y+\Phi(x,y),\qquad \int H=1.545053. $$
+$$ T(x,y)=\sqrt{x}+\sqrt y+\Phi(x,y),\qquad \int H=1.54509925. $$
 
 The record gives a rational scale $s\le1$ and the spatial cover. Retain the cells accepted by the cover, and set the density to zero in any unresolved final boxes. The integral after scaling and this possible removal is the mass in the record. [Integer tables](input.json) · [Verification record](record.json)
 
 For the finite schedule, subdivide the square into $M\times M$ open cells with $M=10^{48}$ and order them by the clock at their lower-left corner, processing ties together. The mesh aligns with all density and cover cells. Use rate $sH/6$ on the cells of each phase for duration 6, with zero rates on cell boundaries. All rates, durations and spatial endpoints are rational; only the ordering uses algebraic numbers.
 
-Before scaling or deletion, the maximum capacity over primitive directions of heights 1 through 6 is $398579/200000$. For height $h\ge7$ it is at most $B/h$, where $B=10693/2000$ bounds $H$. These follow from exact extremal-intercept sweeps and the unit major-coordinate length bound, respectively. Designate heights through 12 and use $K=1.995$, $\lambda=0.8$ and $\rho=0.05$. The four equal fields give angular risk $D/2$ times the sum of the four slope integrals of squared earlier chord mass, with $D=30397/50000$. [Capacity and risk definitions](../481-phase/sections/01_overview.tex)
+Before scaling or deletion, the maximum capacity over primitive directions of heights 1 through 6 is $24827/12500$. For height $h\ge7$ it is at most $B/h$, where $B=26473/5000$ bounds $H$. These follow from exact extremal-intercept sweeps and the unit major-coordinate length bound, respectively. Designate heights through 12 and use $K=1.995$, $\lambda=0.8$ and $\rho=0.05$. The four equal fields give angular risk $D/2$ times the sum of the four slope integrals of squared earlier chord mass, with $D=30397/50000$. [Capacity and risk definitions](../481-phase/sections/01_overview.tex)
 
 ## Angular enclosure
 
@@ -26,7 +26,7 @@ Before scaling or deletion, the maximum capacity over primitive directions of he
 
 4. **Signed density jumps.** At a fixed $u$, the polygonal field is a sum of signed jumps $a_e\mathbf1_{v\ge y_e(u)}$ along oriented nonvertical edges. Collinear overlapping edges may be combined by summing their jumps. For an upper bound evaluate a positive jump at the top of the allowed strip and a negative jump at its bottom. Split edges at $u=1/2$. The adjusted intercept threshold $y_e(u)-m_0(u-1/2)-\operatorname{sgn}(a_e)W(u)$ is now affine along each edge. Integrating its indicator in $u$ gives a ramp between the two endpoint intercepts, then a constant. The verifier rounds the ramp value at the first in-range bin and its slope upward, including for negative jumps. Edges parallel to an exceptional line affect a null set of angles.
 
-5. **Complete cover.** For each root box and slope interval, take the maximum chord upper bound over every intercept bin its lines can meet. The endpoints for this range are obtained at corners of the root box and endpoints of the slope bin. Round the chord upward to units of $10^{-5}$ and square it. Sum over the four charts and multiply by $D/(2N\,10^{10})$ for the risk. Every box that exceeds the acceptance threshold is subdivided at the next stage, or removed if it remains unresolved at the final stage. The replay reconstructs the full base grid and every child of each unresolved parent in sorted order. It checks both the ordered root IDs and the complete vectors of squared chord sums against the recorded hashes.
+5. **Complete cover.** For each root box and slope interval, take the maximum chord upper bound over every intercept bin its lines can meet. The endpoints for this range are obtained at corners of the root box and endpoints of the slope bin. The actual chord lies between zero and the maximum density because its major-coordinate length is at most one. Clipping an upper estimate to this interval preserves the bound. Round the chord upward to units of $10^{-5}$ and square it. Sum over the four charts and multiply by $D/(2N\,10^{10})$ for the risk. Every box that exceeds the acceptance threshold is subdivided at the next stage, or removed if it remains unresolved at the final stage. The replay reconstructs the full base grid and every child of each unresolved parent in sorted order. It checks both the ordered root IDs and the complete vectors of squared chord sums against the recorded hashes.
 
 ## Transfer from a continuous clock
 
@@ -38,9 +38,9 @@ If $R<1$ is the recorded maximum finite risk over retained boxes, put $e=1-R$. O
 
 ## Reproduction
 
-The record lists each pass's test scale and its cover statistics. A pass may flag boxes at a larger scale than the final one. This yields a finer partition while preserving all upper bounds for the final density. For a short numerical check, `--controls` tests signed ramps against exact rational integrals, tests a uniform field with an analytically known corner risk, and rechecks selected boxes at each pass's full resolution.
+The record lists each pass's test scale and its cover statistics. A pass may flag boxes at a larger scale than the final one. This yields a finer partition while preserving all upper bounds for the final density. For a short numerical check, `--controls` tests clock bounds against exact radical inequalities, checks earlier donors against the outer polygons, tests signed ramps against exact rational integrals, and tests a uniform field with an analytically known corner risk. It also recomputes selected boxes at each pass's full resolution.
 
-From the repository root, the first command uses the Python standard library to verify the finite arithmetic with the recorded angular maxima. The second regenerates the full angular cover from the tables and requires NumPy and Numba. The geometric verifier uses integer arithmetic; the floating-point starting guess for an integer square root is corrected by exact comparisons. Source and input are sufficient for the full run.
+From the repository root, the first command checks the finite arithmetic with the recorded angular maxima using the Python standard library. The second runs the short checks. The third regenerates every angular enclosure from the tables. The latter two commands were tested with Python 3.10.10, NumPy 2.2.6 and Numba 0.65.0. The geometric verifier uses integer arithmetic and corrects the floating-point starting guess for an integer square root by exact comparisons. Source and input are sufficient for the full run.
 
 ```sh
 python docs/paper/warped-wavefront/verify.py --bounds-only
@@ -52,7 +52,19 @@ python docs/paper/warped-wavefront/verify.py --replay --threads 6
 
 | Root grid side | Boxes checked | Boxes requiring refinement or omission |
 |---:|---:|---:|
-| 2,048 | 4,194,304 | 853,140 |
-| 8,192 | 13,650,240 | 647,412 |
-| 32,768 | 10,358,592 | 72 |
-| 65,536 | 288 | 0 |
+| 2,048 | 4,194,304 | 1,483,902 |
+| 8,192 | 23,742,432 | 684,430 |
+| 16,384 | 2,737,720 | 117,916 |
+| 32,768 | 471,664 | 0 |
+
+The earlier 10 by 10 clock has its own input and receipt. Use the same verifier with the option `--data-dir docs/paper/warped-wavefront/10-grid`. [Earlier input](10-grid/input.json) · [Earlier receipt](10-grid/record.json)
+
+## What changes when the arrival order changes?
+
+Keep the input density fixed and take the interior root $(0.2905,0.278)$. With the original square-root order its continuous angular risk exceeds 1.2846. With the corrected order its risk is below 0.9844. The comparison uses 1,024 slope intervals per chart and 8,000 intervals along the primary coordinate. A lower sum counts rectangles entirely inside the board and strictly earlier than the root. An upper sum includes every rectangle that could contain an earlier donor, bounding the affine correction by its coordinate slopes. Grid-boundary coincidences affect a null set of slopes. The script uses just NumPy and the standard library and does not use the polygonal sweep. Run the following from the repository root. [Pointwise comparison](order_witness.py)
+
+```sh
+python docs/paper/warped-wavefront/order_witness.py
+```
+
+The table also gives a ceiling for uniform scaling of this specific density, for every choice of arrival order. Its largest row integral is $198613/100000$. At scale $s$, axis capacity therefore requires $s(198613/100000)<2$. The resulting mass is strictly less than $6180397/3972260<1.55589$. Changing the density profile changes this calculation.

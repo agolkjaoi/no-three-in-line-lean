@@ -1,18 +1,63 @@
 """Small analytic and exact-rational controls for the angular enclosure."""
 from fractions import Fraction as F
+from functools import lru_cache
+from math import isqrt
 from random import Random
 
 import numpy as np
-from enclose import P, compute, jump_entries
+from clock_geometry import Q, upper_time
+from enclose import P, compute, jump_entries, sliced_edges
+
+
+def check_clock_and_polygons(heights, phi, rng):
+    size = len(phi) - 1
+    width = Q // size
+
+    def correction(x, y):
+        i, j = min(size-1,x//width), min(size-1,y//width)
+        a, b = x-i*width, y-j*width
+        common = min(a,b)
+        value = ((width-max(a,b))*int(phi[i,j]) + (a-common)*int(phi[i+1,j])
+                 + (b-common)*int(phi[i,j+1]) + common*int(phi[i+1,j+1]))
+        return F(value*Q,width*10**6)
+
+    for _ in range(120):
+        x, y = rng.randrange(Q), rng.randrange(Q)
+        X, Y = min(Q,x+rng.randrange(1,width)), min(Q,y+rng.randrange(1,width))
+        bound = upper_time(phi,x,y,X,Y)
+        for u, v in [(x,y),(X,Y),(x,Y),(X,y),(rng.randint(x,X),rng.randint(y,Y))]:
+            gap = F(int(bound))-correction(u,v)
+            squared = gap**2-Q*(u+v)
+            assert gap>=0 and squared>=0 and squared**2>=4*Q**2*u*v
+
+    @lru_cache(maxsize=None)
+    def node(x, y):
+        u, v = x*(Q//P), y*(Q//P)
+        return isqrt(u*Q)+isqrt(v*Q)+correction(u,v)//1
+
+    checked = 0
+    for time in [Q//2, Q, 13*Q//10, 17*Q//10]:
+        edges = sliced_edges(heights,phi,time,2,node)
+        for _ in range(800):
+            x, y = rng.randrange(1,P), rng.randrange(1,P)
+            if x%(P//80)==0 or y%(P//80)==0 or node(x,y)+3>time:
+                continue
+            height = sum(h for l,a,r,b,h in edges
+                         if l<=x<r and (y-a)*(r-l)>=(b-a)*(x-l))
+            assert height >= heights[20*x//P,20*y//P]
+            checked += 1
+    assert checked > 0
 
 
 def check(record, heights, clock, threads):
     rng = Random(749013)
+    check_clock_and_polygons(heights,clock,rng)
     n, bins = 256, 2048
     for _ in range(4000):
         k, negative = rng.randrange(n), rng.randrange(2)
-        x = rng.randrange(P//2)
-        X = rng.randrange(x+1,P//2+1)
+        half = rng.randrange(2)*(P//2)
+        x = rng.randrange(half,half+P//2)
+        X = rng.randrange(x+1,half+P//2+1)
         y, Y = rng.randrange(P), rng.randrange(P)
         weight = rng.randrange(-55000,55001)
         first, full, intercept, rate, total = jump_entries(x,y,X,Y,weight,k,n,bins,negative)
@@ -41,4 +86,4 @@ def check(record, heights, clock, threads):
         sample = compute(heights,clock,ids,level["root_grid"],level["angles"],
                          level["intercepts"],level["time_divisions"],level["triangle_depth"],threads)
         assert sample.tolist()==level["sample_scores"]
-    print("Rational ramp controls, analytic corner and recorded root samples passed.")
+    print("Clock boxes, polygon donors, rational ramps, analytic corner and recorded root samples passed.")

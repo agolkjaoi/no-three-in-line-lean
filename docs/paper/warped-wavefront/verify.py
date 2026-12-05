@@ -68,6 +68,7 @@ def main():
     mass = F(sum(map(sum,h)), 400*10000)
     height = F(max(map(max,h)),10000)
     assert mass==F(data["mass"])==F(record["input_mass"]) and height==F(data["max_height"])
+    assert scale*height <= 6  # Time intervals have length 6 and every rate is at most one.
     check_sieve()
     loads = terminal_loads(h)
     assert list(loads.values())==list(map(F,data["capacities"]))
@@ -77,6 +78,7 @@ def main():
     previous_side = None
     remaining = None
     largest = F(0)
+    assert record["stages"]
     for level in record["stages"]:
         side = level["root_grid"]
         n = level["angles"]
@@ -101,7 +103,8 @@ def main():
                 ids = np.sort(np.concatenate([origin+i*side+j for i in range(factor) for j in range(factor)]))
             assert digest_array(ids)==level["ids_sha256"]
             scores = compute(np.array(h), np.array(phi), ids, side, n, level["intercepts"],
-                             level["time_divisions"], level["triangle_depth"], args.threads)
+                             level["time_divisions"], level["triangle_depth"], args.threads,
+                             progress=True)
             assert digest_array(scores)==level["score_sha256"]
             limit = (1/test**2-error)*(2*n*10**10)/D_STAR
             good = scores <= (limit.numerator-1)//limit.denominator

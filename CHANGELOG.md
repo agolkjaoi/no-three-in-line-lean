@@ -1,12 +1,16 @@
 # Changes
 
+## 2026-12-06 — Warped-wavefront corollary for 1.54509
+
+The 20 by 20 clock correction and integer angular enclosure give a conditional coefficient of 1.54509 via Theorem 1.1. Every root box passed. [Inputs, cover statistics and replay](docs/paper/warped-wavefront/README.md)
+
 ## 2026-12-06 — Warped-wavefront corollary for 1.54041
 
-The 10 by 10 clock correction and integer angular enclosure give a conditional coefficient of 1.54041 via Theorem 1.1. Every root box passed. [Inputs, cover statistics and replay](docs/paper/warped-wavefront/README.md)
+The 10 by 10 clock correction and integer angular enclosure give a conditional coefficient of 1.54041 via Theorem 1.1. Every root box passed. [Inputs, cover statistics and replay](https://github.com/agolkjaoi/no-three-in-line-lean/tree/9216d2c387fd69ca6153afb581c71296827bf54a/docs/paper/warped-wavefront)
 
 ## 2026-12-06 — Warped-wavefront corollary for 1.5317
 
-Published an explicit clock correction, rational density and complete angular cover for a schedule of exact mass 1.53170374208. The asymptotic corollary uses the unrefereed manuscript's Theorem 1.1. [Proof and replay](docs/paper/warped-wavefront/README.md)
+Published an explicit clock correction, rational density and complete angular cover for a schedule of exact mass 1.53170374208. The asymptotic corollary uses the unrefereed manuscript's Theorem 1.1. [Original proof and replay](https://github.com/agolkjaoi/no-three-in-line-lean/tree/c54fee0874246952d5e8cdf326cd8d3d81509f37/docs/paper/warped-wavefront)
 
 ## 2026-12-05 — Wavefront corollary for 1.517
 
