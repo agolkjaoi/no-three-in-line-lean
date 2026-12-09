@@ -1,0 +1,23 @@
+{
+  "module": "NoThreeLine481.WeightedClockCrossing",
+  "source": "NoThreeLine481/WeightedClockCrossing.lean",
+  "source_sha256": "c916fb63069a034267a0ebd3e57762a9a4961d05d1e95e731fcf2cfa125c8d7c",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.WeightedClockCrossing",
+  "log": "evidence/481-progress/NoThreeLine481.WeightedClockCrossing.txt",
+  "log_sha256": "14e59540f37f152251377a5c7b755454181b870e2b2982ece85daa5cddda24c6",
+  "seconds": 22.11,
+  "olean_sha256": "6bcc875799c1271c04fac5c9cc3f9818535639caf9251a3876f5477b05140bb3",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine.ClockFinitePhaseUniformTail",
+      "source_sha256": "b4e4975f0b0d07e2eecdf44043f50ce01210e054f4d90edf09f2c79f2a27ea39",
+      "olean_sha256": "0210aca68d5176b2cd5a25b3b28b11adad43f206a007af00ab65e42f7d7f24d4"
+    }
+  ],
+  "status": "PASS"
+}

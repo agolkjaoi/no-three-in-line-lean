@@ -1,0 +1,1 @@
+'NoThreeLine481.RectangularSchedule.specified_iff_direction' depends on axioms: [propext, Classical.choice, Quot.sound]

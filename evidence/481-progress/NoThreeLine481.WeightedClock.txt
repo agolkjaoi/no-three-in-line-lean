@@ -1,0 +1,1 @@
+'NoThreeLine481.WeightedClock.weighted_clock_small' depends on axioms: [propext, Classical.choice, Quot.sound]

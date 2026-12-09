@@ -1,5 +1,7 @@
 # Mathematical, computational and formalization status
 
+Lean proves the manuscript's Theorem 1.1 for arbitrary admissible finite rectangular schedules, including fractional rates. The theorem gives legality, convergence of the expected output density to the continuum mass, and eventual existence for every fixed $c<A$. The $1.55045$ instance still needs its own geometric certificate and mass bound in Lean. [Formal theorem](NoThreeLine481/ManuscriptReduction.lean) · [Proof and build record](docs/FORMALIZATION_481.md#theorem-11-for-finite-rectangular-schedules)
+
 ## Wavefront corollary for 1.51501
 
 The unrefereed wavefront corollary applies Theorem 1.1 to a new schedule of mass 1.5150145. Its geometric input has a complete local angular replay, exact line capacities and a uniform bound for the error from discretizing the wavefront. A Lean formalization of this corollary and independent review remain open. [Proof, attribution and replay](docs/paper/wavefront/README.md)

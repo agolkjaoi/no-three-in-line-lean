@@ -1,0 +1,23 @@
+{
+  "module": "NoThreeLine481.FiniteSieveTransfer",
+  "source": "NoThreeLine481/FiniteSieveTransfer.lean",
+  "source_sha256": "51abae3f85c560c2847199794af98f5281debd6e9f0cdfe64d8ecc8a77a16266",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.FiniteSieveTransfer",
+  "log": "evidence/481-progress/NoThreeLine481.FiniteSieveTransfer.txt",
+  "log_sha256": "5508450020985b01a2a65a76c3e17c96dd81c086557524cabbf43282e0271706",
+  "seconds": 19.05,
+  "olean_sha256": "83fcc02cc265eb0779667460aaec2325c2c70779836afc80ad0362f0bccffeea",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine.FiniteS6",
+      "source_sha256": "4962fe3496b458eb7f1214b5b7f75832d5c297dd1f2a8c6d5607ddcb3dc27b97",
+      "olean_sha256": "63f05cf2cdf86d776e826e2fc028faf353b31bd25446509d2c85e5ba7c1634ae"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,28 @@
+{
+  "module": "NoThreeLine481.RectangularReduction",
+  "source": "NoThreeLine481/RectangularReduction.lean",
+  "source_sha256": "1cf38de76f7c3957b44364cbfc01b3ef29bfb177f8765900b18044e893ee792b",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.RectangularReduction",
+  "log": "evidence/481-progress/NoThreeLine481.RectangularReduction.txt",
+  "log_sha256": "a0d0c4b0a67f36195b77f5ef81a6c3a68703044f16c4214614175782123d56b0",
+  "seconds": 20.16,
+  "olean_sha256": "dcfe0e40ef6582aa6236049f1879efa1bde9a78af62e2fc70d071351b4477e9f",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine481.FiniteSieveTransfer",
+      "source_sha256": "51abae3f85c560c2847199794af98f5281debd6e9f0cdfe64d8ecc8a77a16266",
+      "olean_sha256": "83fcc02cc265eb0779667460aaec2325c2c70779836afc80ad0362f0bccffeea"
+    },
+    {
+      "module": "NoThreeLine481.TerminalFieldReduction",
+      "source_sha256": "ddb4eb662e659afff140424ca78818c8890bb6fe62b8f3acb0ba5a8be195185d",
+      "olean_sha256": "1fbd82df30532cb66446b9eab53973b3bf01814f02c013c2c569f551568e0d3a"
+    }
+  ],
+  "status": "PASS"
+}

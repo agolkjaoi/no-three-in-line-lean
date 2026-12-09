@@ -18,7 +18,9 @@ The complete finite replay accepted **all 481 phases and 242,176 positive typed 
 
 ## Lean formalization
 
-For schedules with a fixed number of binary phases and bounded total duration, Lean proves that the expected number of points lost to stopping is $o(n)$ if the line-capacity and root-deadline pair-sum bounds hold and the normalized input mass converges. At the 715-phase parameters, convergence to the published mass then gives at least $\lceil 1.51206n\rceil$ points for every sufficiently large $n$. Verifying these hypotheses for the published 715-phase data remains open. [Conditional theorem](NoThreeLine481/Reduction715.lean) · [Exact hypotheses and remaining work](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters)
+Lean proves Theorem 1.1 for fixed finite rectangular schedules with rates in $[0,1]$. From the continuum line-capacity bounds and the angular risk at each used point's deadline, it derives legality on every clock path and $\mathbb E|S_n|/n\to A$ for the original stopped process. Applying the theorem to the $1.55045$ schedule still requires verifying that schedule's geometric data in Lean. [Formal theorem](NoThreeLine481/ManuscriptReduction.lean) · [Proof guide and compilation record](docs/FORMALIZATION_481.md#theorem-11-for-finite-rectangular-schedules)
+
+The earlier 715-phase theorem derives $\lceil 1.51206n\rceil$ from bounds on the discrete line loads, pair sums and limiting mass of a family of binary boards. Verifying these inputs for the published 715-phase data remains open. [715-phase theorem](NoThreeLine481/Reduction715.lean) · [Exact hypotheses](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters)
 
 `target_of_archived481_cell_certificate` derives the exact `NoThreeLine.Target` from the continuum angular bound for every positive typed cell in the published input. The schedule, mass, line capacities and probability argument are connected in Lean. The angular certificate remains the premise for an unconditional Lean proof. [Conditional theorem](NoThreeLine481/Archived481.lean) · [Lean progress and compilation records](docs/FORMALIZATION_481.md)
 

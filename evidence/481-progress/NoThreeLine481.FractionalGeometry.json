@@ -1,0 +1,23 @@
+{
+  "module": "NoThreeLine481.FractionalGeometry",
+  "source": "NoThreeLine481/FractionalGeometry.lean",
+  "source_sha256": "0f00e0ed092ca5d0cfbb9f3d75ca054b2e26cd4eec845c90d8aaa7a42e5c4a60",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.FractionalGeometry",
+  "log": "evidence/481-progress/NoThreeLine481.FractionalGeometry.txt",
+  "log_sha256": "ac4eaf7888c3182b401a57949829a506eaa0dd6455bda7ccf4ff4d3e765d58e2",
+  "seconds": 20.8,
+  "olean_sha256": "cdffbda8a20a1626b06e935389a14767d725e4ce8577eeae05f6ea5aa6f54a51",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine481.FractionalMaskCells",
+      "source_sha256": "5ef58c445d0a91fdd2c66c0523501124387f9cc8101866915c92293128486675",
+      "olean_sha256": "7bd21c2ed22fbc1f544d9c906e2e5d7ba45b2cd3f710a04fdafc82d08340c530"
+    }
+  ],
+  "status": "PASS"
+}

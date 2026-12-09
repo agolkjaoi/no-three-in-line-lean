@@ -1,0 +1,28 @@
+{
+  "module": "NoThreeLine481.FractionalMaskCells",
+  "source": "NoThreeLine481/FractionalMaskCells.lean",
+  "source_sha256": "5ef58c445d0a91fdd2c66c0523501124387f9cc8101866915c92293128486675",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.FractionalMaskCells",
+  "log": "evidence/481-progress/NoThreeLine481.FractionalMaskCells.txt",
+  "log_sha256": "b41c72f043d48d09727ab32b4ccd648963b036d024db961fa9050eff6b1a40b9",
+  "seconds": 21.55,
+  "olean_sha256": "7bd21c2ed22fbc1f544d9c906e2e5d7ba45b2cd3f710a04fdafc82d08340c530",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine481.RectangularReduction",
+      "source_sha256": "1cf38de76f7c3957b44364cbfc01b3ef29bfb177f8765900b18044e893ee792b",
+      "olean_sha256": "dcfe0e40ef6582aa6236049f1879efa1bde9a78af62e2fc70d071351b4477e9f"
+    },
+    {
+      "module": "NoThreeLine.SectionCreditIntegral",
+      "source_sha256": "4e7cfa76e9195f5abde04760dc45ac3aa700e8a9ad53d26715198af9289d158a",
+      "olean_sha256": "69b342d709239187179770c5ffbb84374a2219f3ebbecc8d3d67cceec42ba6d9"
+    }
+  ],
+  "status": "PASS"
+}

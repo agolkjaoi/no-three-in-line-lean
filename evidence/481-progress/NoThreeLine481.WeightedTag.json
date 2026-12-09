@@ -1,0 +1,28 @@
+{
+  "module": "NoThreeLine481.WeightedTag",
+  "source": "NoThreeLine481/WeightedTag.lean",
+  "source_sha256": "1783d047ead4b131d40c8fcab5a6a367f139e4c24209e1e1563f593f87e10ee8",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.WeightedTag",
+  "log": "evidence/481-progress/NoThreeLine481.WeightedTag.txt",
+  "log_sha256": "3237ea2ae3b2c6424c0a18e83499fe8638adb976ef5978a08efec710667964c3",
+  "seconds": 29.03,
+  "olean_sha256": "09fbe0ca4c45710b9e7a0f92d048433522b545e7f79493b9a27c65bbd045bf6c",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine481.WeightedTagCredit",
+      "source_sha256": "954c3c6187bb412c9277fb440e1578b1f4200a853892f5a4e79271121df0af21",
+      "olean_sha256": "30003d79a9781af157e5363be416820fcbbb9c0e26af6aac8d09652fb3c079ff"
+    },
+    {
+      "module": "NoThreeLine.SectionTagSmall",
+      "source_sha256": "0c0a31a5c2195b5171238b209a6b6e2bc315b687d5250d75a844aff57076db73",
+      "olean_sha256": "bbf9596979b244743a550667aba215950413ed2b561987251b80e242998790d0"
+    }
+  ],
+  "status": "PASS"
+}

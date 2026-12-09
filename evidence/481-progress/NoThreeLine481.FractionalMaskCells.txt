@@ -1,0 +1,3 @@
+'NoThreeLine481.RectangularSchedule.phaseMask_eq_piece_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoThreeLine481.physicalLineCreditRate_weighted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoThreeLine481.observed_step_weighted_credit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

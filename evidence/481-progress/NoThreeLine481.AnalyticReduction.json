@@ -1,0 +1,33 @@
+{
+  "module": "NoThreeLine481.AnalyticReduction",
+  "source": "NoThreeLine481/AnalyticReduction.lean",
+  "source_sha256": "1e0a30a6040325026c059138fe5ca3d854d45062504587fa51b46e7449da08b4",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.AnalyticReduction",
+  "log": "evidence/481-progress/NoThreeLine481.AnalyticReduction.txt",
+  "log_sha256": "b558b4840726d0f7512772a341f1bc0bdee12d1805825eae5388f9fad53295d9",
+  "seconds": 21.72,
+  "olean_sha256": "0c04e5983011c845e4be2fe8b3d55c22b52abcd1e8384ab363efc73428190607",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine481.FractionalGeometry",
+      "source_sha256": "0f00e0ed092ca5d0cfbb9f3d75ca054b2e26cd4eec845c90d8aaa7a42e5c4a60",
+      "olean_sha256": "cdffbda8a20a1626b06e935389a14767d725e4ce8577eeae05f6ea5aa6f54a51"
+    },
+    {
+      "module": "NoThreeLine481.WeightedClock",
+      "source_sha256": "93e3268e7c6f0c1b95598e47584c6f1627b427d933473987933307460589c2a9",
+      "olean_sha256": "59a87d54d6bc9c90fe77cafd70820b6e1b3e0fd8dce8946bb7462adb0efc7906"
+    },
+    {
+      "module": "NoThreeLine481.WeightedTag",
+      "source_sha256": "1783d047ead4b131d40c8fcab5a6a367f139e4c24209e1e1563f593f87e10ee8",
+      "olean_sha256": "09fbe0ca4c45710b9e7a0f92d048433522b545e7f79493b9a27c65bbd045bf6c"
+    }
+  ],
+  "status": "PASS"
+}

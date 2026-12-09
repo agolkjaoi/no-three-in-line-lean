@@ -1,0 +1,2 @@
+'NoThreeLine481.WeightedClock.uniform_piece_phase_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoThreeLine481.WeightedClock.crossing_le' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,35 @@
+{
+  "module": "NoThreeLine481.ManuscriptReduction",
+  "source": "NoThreeLine481/ManuscriptReduction.lean",
+  "source_sha256": "9cae0616ec748b0d1e6737eb3f5c188e79ca35b591c77c0e3eb1e8e57ea7da59",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.ManuscriptReduction",
+  "log": "evidence/481-progress/NoThreeLine481.ManuscriptReduction.txt",
+  "log_sha256": "4b7040c7e104321a418f4880304e737bc333a068911bd6b4d1bfc319e3ac1cca",
+  "seconds": 21.2,
+  "olean_sha256": "047f29f89a566803098de4d00e34bd3e79a31a82b98ae248b562002a4ce5fc6a",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine481.AnalyticReduction",
+      "source_sha256": "1e0a30a6040325026c059138fe5ca3d854d45062504587fa51b46e7449da08b4",
+      "olean_sha256": "0c04e5983011c845e4be2fe8b3d55c22b52abcd1e8384ab363efc73428190607"
+    }
+  ],
+  "status": "PASS",
+  "theorem_import_closure": {
+    "local_modules_including_theorem": 1216,
+    "previously_compiled_modules_verified": 1206,
+    "prior_olean_bytes": 224224248
+  },
+  "kernel_replay": {
+    "status": "PASS",
+    "checker": "Lean.Environment.replay",
+    "modules": 10,
+    "declaration_entries": 285,
+    "log": "Replayed all ten modules (285 declaration entries) on the prior imports."
+  }
+}

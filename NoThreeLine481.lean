@@ -14,3 +14,4 @@ import NoThreeLine481.FareyPartition
 import NoThreeLine481.FareySecant
 import NoThreeLine481.TerminalFieldReduction
 import NoThreeLine481.Reduction715
+import NoThreeLine481.ManuscriptReduction

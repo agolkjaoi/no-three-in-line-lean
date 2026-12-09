@@ -1,0 +1,28 @@
+{
+  "module": "NoThreeLine481.WeightedTagCredit",
+  "source": "NoThreeLine481/WeightedTagCredit.lean",
+  "source_sha256": "954c3c6187bb412c9277fb440e1578b1f4200a853892f5a4e79271121df0af21",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.WeightedTagCredit",
+  "log": "evidence/481-progress/NoThreeLine481.WeightedTagCredit.txt",
+  "log_sha256": "63c0bdb807d4de9b70bc40ac3401861780a47779d45e99f54b40aa76cb93bf87",
+  "seconds": 20.81,
+  "olean_sha256": "30003d79a9781af157e5363be416820fcbbb9c0e26af6aac8d09652fb3c079ff",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine481.FractionalMaskCells",
+      "source_sha256": "5ef58c445d0a91fdd2c66c0523501124387f9cc8101866915c92293128486675",
+      "olean_sha256": "7bd21c2ed22fbc1f544d9c906e2e5d7ba45b2cd3f710a04fdafc82d08340c530"
+    },
+    {
+      "module": "NoThreeLine.SectionScheduledRawCredit",
+      "source_sha256": "77d82eef0dee45d4d72756faeea85368b940242a7d7677f408e60903161e8502",
+      "olean_sha256": "71185b2c596ef0477c5e3419280d870daeeda125cb2e2c8e5320a66edf5e0e13"
+    }
+  ],
+  "status": "PASS"
+}

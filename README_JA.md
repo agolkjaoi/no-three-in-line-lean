@@ -18,7 +18,9 @@ LinuxまたはWSLで検証器をビルドし、逆ランク205の542セルを再
 
 ## Lean形式化
 
-各フェーズで各点を使うかどうかが0か1で決まり、フェーズ数と総時間の上限が盤面の大きさによらず固定されている場合を扱っています。盤面のスケジュールが線容量と各点の最終使用時刻でのペア和の上限を満たし、正規化した投入質量が収束すれば、停止で失う点数は期待値で $o(n)$ に収まることをLeanで証明しました。715版のパラメータで投入質量が公開値に収束すれば、十分大きいすべての $n$ で $\lceil 1.51206n\rceil$ 点以上の合法配置が得られます。公開した715フェーズのデータがこれらの仮定を満たすことは、Leanでは未証明です。[条件付き定理](NoThreeLine481/Reduction715.lean) · [正確な仮定と残る作業](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters)
+定理1.1を、各セルの投入率が $[0,1]$ の任意の値をとる有限長方形スケジュールについてLeanで証明しました。連続側の線容量と、各点の最終使用時刻での角度リスクを仮定すると、元の停止過程がすべての標本経路で合法な配置を出し、期待点数は $\mathbb E|S_n|/n\to A$ を満たします。これを $1.55045$ に適用するには、そのスケジュールの幾何条件と質量のLean検証が残っています。[定理1.1のLeanソース](NoThreeLine481/ManuscriptReduction.lean) · [証明の構成とコンパイル記録](docs/FORMALIZATION_481.md#theorem-11-for-finite-rectangular-schedules)
+
+715フェーズ版の既存の定理は、二値スケジュールの盤面上の線容量・ペア和・質量収束を仮定して $\lceil 1.51206n\rceil$ を導きます。公開データからこれらの仮定を導くLean証明が残っています。[715フェーズ版の定理](NoThreeLine481/Reduction715.lean) · [仮定の詳細](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters)
 
 `target_of_archived481_cell_certificate` は、公開入力の正の重みを持つ各セルで角度上界が成り立つと仮定して、`NoThreeLine.Target` を導きます。スケジュール、質量、線の容量、確率論の部分はLeanで接続済みです。無条件の定理に必要な角度証明書の認証が残っています。[条件付き定理](NoThreeLine481/Archived481.lean) · [形式化の進捗とコンパイル記録](docs/FORMALIZATION_481.md)
 

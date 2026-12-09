@@ -1,7 +1,7 @@
 {
   "scope": "All distributed files except this manifest, including the frozen Lean snapshot, manuscripts and corollaries, the wavefront density and verifier, and the finite-grid point sets and certificates. Excludes temporary build products.",
   "snapshot_id": "2026-11-10-audited-2",
-  "publication_edition": "2026-12-07-public-18-two-stage-155045",
+  "publication_edition": "2026-12-09-analytic-reduction",
   "files": [
     {
       "path": ".gitattributes",
@@ -30,8 +30,8 @@
     },
     {
       "path": "docs/FORMALIZATION_481.md",
-      "bytes": 8248,
-      "sha256": "4008228a48983b48ae810049b71fa3873e873a5ab467d6a555bf76352c843a70"
+      "bytes": 11393,
+      "sha256": "a12138e0ffb20a508dbb290060624c6d6efcddc7b6277a27ac479ad57a6ad674"
     },
     {
       "path": "docs/ISSUE_DRAFTS.md",
@@ -11829,6 +11829,16 @@
       "sha256": "c7378f344c289c775cd47b8ae8418df2b9ff954741946052ec51fa91e064177d"
     },
     {
+      "path": "evidence/481-progress/NoThreeLine481.AnalyticReduction.json",
+      "bytes": 1690,
+      "sha256": "2cc6aced7c2da3c7f381e2147fcbea27cd2233524d534322b0727abbdd6fe505"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.AnalyticReduction.txt",
+      "bytes": 239,
+      "sha256": "b558b4840726d0f7512772a341f1bc0bdee12d1805825eae5388f9fad53295d9"
+    },
+    {
       "path": "evidence/481-progress/NoThreeLine481.AngularBounds.json",
       "bytes": 930,
       "sha256": "3b8e47af1dfa57e19afadf22423e15fd3052859e867d4d3098167dd915c8576d"
@@ -12099,6 +12109,36 @@
       "sha256": "fe3874a7f947ab964a985ffeb02a7462a09412e4cfed94715a8864f1af7b9148"
     },
     {
+      "path": "evidence/481-progress/NoThreeLine481.FiniteSieveTransfer.json",
+      "bytes": 1205,
+      "sha256": "a38cf104881821c552a4ac80677b4a7cf99071a9fa3d0505adfa66d192fe416f"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.FiniteSieveTransfer.txt",
+      "bytes": 112,
+      "sha256": "5508450020985b01a2a65a76c3e17c96dd81c086557524cabbf43282e0271706"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.FractionalGeometry.json",
+      "bytes": 1214,
+      "sha256": "f60116574dbf9ee1922c7da7d438d63dffe16fc6d4377d81977b91dd84b653b6"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.FractionalGeometry.txt",
+      "bytes": 124,
+      "sha256": "ac4eaf7888c3182b401a57949829a506eaa0dd6455bda7ccf4ff4d3e765d58e2"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.FractionalMaskCells.json",
+      "bytes": 1466,
+      "sha256": "0048866b613fca3f4ee3d055178118f38b45ea7feb45082bcdda45c9062f57ad"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.FractionalMaskCells.txt",
+      "bytes": 347,
+      "sha256": "b41c72f043d48d09727ab32b4ccd648963b036d024db961fa9050eff6b1a40b9"
+    },
+    {
       "path": "evidence/481-progress/NoThreeLine481.IntegerSlice.json",
       "bytes": 930,
       "sha256": "f7e2465d148d03acf7b8ef627745ce23d9ce2060c9668158c1a273d623df8ec6"
@@ -12110,8 +12150,8 @@
     },
     {
       "path": "evidence/481-progress/NoThreeLine481.json",
-      "bytes": 4682,
-      "sha256": "0ef19933d43144a522ee78aec2d508ab235fdaac6641f8e65cbad8b1ff22625a"
+      "bytes": 5002,
+      "sha256": "698cc075088e2b6602e62e4193235cab8e171d5183683dd2c780e2044ea1f1ff"
     },
     {
       "path": "evidence/481-progress/NoThreeLine481.KnotEnvelope.json",
@@ -12122,6 +12162,16 @@
       "path": "evidence/481-progress/NoThreeLine481.KnotEnvelope.txt",
       "bytes": 397,
       "sha256": "34fc911ab3878425f801a5a03f550bc5b56fb1fc70e6e08a7a39b9dce4bbe333"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.ManuscriptReduction.json",
+      "bytes": 1608,
+      "sha256": "4d1259bbad9f9d34cf5081a17e60fa28748d2ec6c37f5527b233739cc9aedb2d"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.ManuscriptReduction.txt",
+      "bytes": 108,
+      "sha256": "4b7040c7e104321a418f4880304e737bc333a068911bd6b4d1bfc319e3ac1cca"
     },
     {
       "path": "evidence/481-progress/NoThreeLine481.NumericalMargin.json",
@@ -12182,6 +12232,16 @@
       "path": "evidence/481-progress/NoThreeLine481.RankTable.txt",
       "bytes": 64,
       "sha256": "668bca307d6b0c92e9078b56a42bbd74516ae3ecfc35f1159afc958a03bc136c"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.RectangularReduction.json",
+      "bytes": 1473,
+      "sha256": "136f2b188aa536e0ecee873208db7fdbd47b085b5b9d7c516b09bc87cf84d651"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.RectangularReduction.txt",
+      "bytes": 120,
+      "sha256": "a0d0c4b0a67f36195b77f5ef81a6c3a68703044f16c4214614175782123d56b0"
     },
     {
       "path": "evidence/481-progress/NoThreeLine481.Reduction715.json",
@@ -12247,6 +12307,46 @@
       "path": "evidence/481-progress/NoThreeLine481.VariableCapacityTails.txt",
       "bytes": 227,
       "sha256": "1fa2596ae9417bcf0a46220795a0c17ba97f2e7b6f351122e0432e46cec7ceed"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.WeightedClock.json",
+      "bytes": 1443,
+      "sha256": "8a66a0a007bd26500cb493f6a176f2b93f714d3200bd54db01bdb4dd7d9572b7"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.WeightedClock.txt",
+      "bytes": 111,
+      "sha256": "d3e8c33e6ebd1c9f74aa394de760e86d434fad6d88a2025c80a15fa823308dd0"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.WeightedClockCrossing.json",
+      "bytes": 1232,
+      "sha256": "5382f5806e7288608c73fff3e6f09c9225beb5279f9992e5e287d1a8561bd9cf"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.WeightedClockCrossing.txt",
+      "bytes": 218,
+      "sha256": "14e59540f37f152251377a5c7b755454181b870e2b2982ece85daa5cddda24c6"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.WeightedTag.json",
+      "bytes": 1425,
+      "sha256": "a14cb4eccc778150e0db86795ee65aadbee4fadd1f0266519292ce8545586e2d"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.WeightedTag.txt",
+      "bytes": 95,
+      "sha256": "3237ea2ae3b2c6424c0a18e83499fe8638adb976ef5978a08efec710667964c3"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.WeightedTagCredit.json",
+      "bytes": 1461,
+      "sha256": "b997e4e55f66007c7a19338984670bd341d68f24cabc2d4b056132c21b46b3d5"
+    },
+    {
+      "path": "evidence/481-progress/NoThreeLine481.WeightedTagCredit.txt",
+      "bytes": 207,
+      "sha256": "63c0bdb807d4de9b70bc40ac3401861780a47779d45e99f54b40aa76cb93bf87"
     },
     {
       "path": "evidence/compilation.json",
@@ -44779,6 +44879,11 @@
       "sha256": "0937e87f0d7a6c302e14d30bd73e0111743e37be9c2c571122432be98ca5e8e0"
     },
     {
+      "path": "NoThreeLine481/AnalyticReduction.lean",
+      "bytes": 10105,
+      "sha256": "1e0a30a6040325026c059138fe5ca3d854d45062504587fa51b46e7449da08b4"
+    },
+    {
       "path": "NoThreeLine481/AngularBounds.lean",
       "bytes": 7663,
       "sha256": "9c7d7a5372946ae5a91a939f51028bdbfe4483c462489600f93c6881430a32dd"
@@ -44914,6 +45019,21 @@
       "sha256": "35f9102321d41f1385ac4112139b5640e1b220b9c0be3313e2f00d33cb6ca29a"
     },
     {
+      "path": "NoThreeLine481/FiniteSieveTransfer.lean",
+      "bytes": 5998,
+      "sha256": "51abae3f85c560c2847199794af98f5281debd6e9f0cdfe64d8ecc8a77a16266"
+    },
+    {
+      "path": "NoThreeLine481/FractionalGeometry.lean",
+      "bytes": 7061,
+      "sha256": "0f00e0ed092ca5d0cfbb9f3d75ca054b2e26cd4eec845c90d8aaa7a42e5c4a60"
+    },
+    {
+      "path": "NoThreeLine481/FractionalMaskCells.lean",
+      "bytes": 7769,
+      "sha256": "5ef58c445d0a91fdd2c66c0523501124387f9cc8101866915c92293128486675"
+    },
+    {
       "path": "NoThreeLine481/IntegerSlice.lean",
       "bytes": 5924,
       "sha256": "5872a52c60f8b440b2e73774886df3eb1bdb7b63f821f87a968e68ff2ec5c181"
@@ -44922,6 +45042,11 @@
       "path": "NoThreeLine481/KnotEnvelope.lean",
       "bytes": 7942,
       "sha256": "454ca1452f1151ac324be0be55026e4f99787daa7ad71de9ca00e4dc2116375a"
+    },
+    {
+      "path": "NoThreeLine481/ManuscriptReduction.lean",
+      "bytes": 7870,
+      "sha256": "9cae0616ec748b0d1e6737eb3f5c188e79ca35b591c77c0e3eb1e8e57ea7da59"
     },
     {
       "path": "NoThreeLine481/NumericalMargin.lean",
@@ -44954,6 +45079,11 @@
       "sha256": "a6df29dbc47e0005303429f3f8324eefa03315ad3db1655a1c5cfd15bedeb569"
     },
     {
+      "path": "NoThreeLine481/RectangularReduction.lean",
+      "bytes": 5981,
+      "sha256": "1cf38de76f7c3957b44364cbfc01b3ef29bfb177f8765900b18044e893ee792b"
+    },
+    {
       "path": "NoThreeLine481/Reduction715.lean",
       "bytes": 2335,
       "sha256": "66f858964c72dae813f01f6269b1d2905eb9a00791a23f7fb68bcd93d6d5bf1e"
@@ -44984,9 +45114,29 @@
       "sha256": "a6cd15faad0c5ececc68d8c7adb5ce958dbc1d5aed295e8ec4f56bdd417d9533"
     },
     {
+      "path": "NoThreeLine481/WeightedClock.lean",
+      "bytes": 10726,
+      "sha256": "93e3268e7c6f0c1b95598e47584c6f1627b427d933473987933307460589c2a9"
+    },
+    {
+      "path": "NoThreeLine481/WeightedClockCrossing.lean",
+      "bytes": 12315,
+      "sha256": "c916fb63069a034267a0ebd3e57762a9a4961d05d1e95e731fcf2cfa125c8d7c"
+    },
+    {
+      "path": "NoThreeLine481/WeightedTag.lean",
+      "bytes": 6864,
+      "sha256": "1783d047ead4b131d40c8fcab5a6a367f139e4c24209e1e1563f593f87e10ee8"
+    },
+    {
+      "path": "NoThreeLine481/WeightedTagCredit.lean",
+      "bytes": 12975,
+      "sha256": "954c3c6187bb412c9277fb440e1578b1f4200a853892f5a4e79271121df0af21"
+    },
+    {
       "path": "NoThreeLine481.lean",
-      "bytes": 583,
-      "sha256": "eb08c40377af6e7e41f660bde672645da59c9940c78e34bc56155e3e430feacf"
+      "bytes": 625,
+      "sha256": "979556408849206b04760ee9a9b28da8ab4fd73fecae6927a454043ac4033240"
     },
     {
       "path": "publication.json",
@@ -44995,13 +45145,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 4662,
-      "sha256": "265852676612c81ac895f9daabd194d9244acda51518b96171cc09b50204c188"
+      "bytes": 4957,
+      "sha256": "f4943050f36d98dc5f7552b4d3479e70735cc74e25e3aefc95f735b56833fd61"
     },
     {
       "path": "README_JA.md",
-      "bytes": 5225,
-      "sha256": "318eaa8feacf9f23f44d06921d3e2b6863e42eadf5d51e590389080da51dc058"
+      "bytes": 5442,
+      "sha256": "99d644e76cf7c29e73d7d68a2df1e8961b9b2899fdd24237604c86878e4051f9"
     },
     {
       "path": "scripts/build_snapshot.py",
@@ -45030,8 +45180,8 @@
     },
     {
       "path": "STATUS.md",
-      "bytes": 12798,
-      "sha256": "5fba80b93f1361274de4ee7e74039a29518aec8a8db28b37a711111f4adaebab"
+      "bytes": 13309,
+      "sha256": "185c388d8774f4fcd40c6d608d5f6d272b4e7286ed0241c0be7d1d024e1a804a"
     }
   ]
 }

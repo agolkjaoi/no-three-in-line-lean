@@ -1,0 +1,28 @@
+{
+  "module": "NoThreeLine481.WeightedClock",
+  "source": "NoThreeLine481/WeightedClock.lean",
+  "source_sha256": "93e3268e7c6f0c1b95598e47584c6f1627b427d933473987933307460589c2a9",
+  "compiler": "Lean 4.32.2",
+  "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "build_basis": "Fresh compilation of the analytic reduction modules in dependency order. Reused prior direct project imports were matched to the recorded source and olean hashes.",
+  "platform": "Windows x86_64",
+  "compile_command": "lean --setup=<module-setup.json> -o <module.olean> <source.lean>",
+  "lake_build_target": "lake build NoThreeLine481.WeightedClock",
+  "log": "evidence/481-progress/NoThreeLine481.WeightedClock.txt",
+  "log_sha256": "d3e8c33e6ebd1c9f74aa394de760e86d434fad6d88a2025c80a15fa823308dd0",
+  "seconds": 24.3,
+  "olean_sha256": "59a87d54d6bc9c90fe77cafd70820b6e1b3e0fd8dce8946bb7462adb0efc7906",
+  "direct_local_imports": [
+    {
+      "module": "NoThreeLine481.WeightedClockCrossing",
+      "source_sha256": "c916fb63069a034267a0ebd3e57762a9a4961d05d1e95e731fcf2cfa125c8d7c",
+      "olean_sha256": "6bcc875799c1271c04fac5c9cc3f9818535639caf9251a3876f5477b05140bb3"
+    },
+    {
+      "module": "NoThreeLine481.FractionalMaskCells",
+      "source_sha256": "5ef58c445d0a91fdd2c66c0523501124387f9cc8101866915c92293128486675",
+      "olean_sha256": "7bd21c2ed22fbc1f544d9c906e2e5d7ba45b2cd3f710a04fdafc82d08340c530"
+    }
+  ],
+  "status": "PASS"
+}
