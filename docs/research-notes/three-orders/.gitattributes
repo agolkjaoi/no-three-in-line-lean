@@ -1,0 +1,6 @@
+*.cpp text eol=lf
+*.tex text eol=lf
+*.py text eol=lf
+*.dat -text
+*.txt text eol=lf
+*.log text eol=lf

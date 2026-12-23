@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-23 — Three local orders and a conditional bound of 1.572234
+
+Added a [15-page paper](docs/research-notes/three-orders/three-orders.pdf), [reproduction package](docs/research-notes/three-orders/README.md) and [Japanese guide](docs/research-notes/three-orders/README_JA.md). The new design reorders the first three layers of the single-filter construction and gives two proposed bounds on configuration counts. Added an independent line integration check. The earlier double-filter draft and Lean sources are unchanged.
+
 ## 2026-12-23 — A double filter and a lower bound on the number of configurations
 
 Added a [conditional extension](docs/research-notes/double-filter/README.md) of the 52-layer draft. It gives a proposed mass of 1.571630161176485… and a counting argument for sets of exactly $\lceil1.57163016n\rceil$ points. The [reproduction package](docs/research-notes/double-filter/README.md#reproduce-the-checks) reuses the original inputs. The 52-layer paper, Lean sources and formal claims are unchanged.

@@ -1,5 +1,7 @@
 # Mathematical research notes
 
+[Three local orders for the no-three-in-line problem](three-orders/README.md) changes the order within the first three layers of the 52-layer construction. This AI-generated, unrefereed draft gives conditional bounds of 1.572234023874828… for the liminf and $n^{0.05101n}$ for the number of legal sets of exactly $\lceil1.572234n\rceil$ points for sufficiently large $n$. [English paper](three-orders/three-orders.pdf) · [Reproduce the checks](three-orders/README.md#reproduce-the-checks) · [日本語](three-orders/README_JA.md)
+
 [A double filter for the no-three-in-line problem](double-filter/README.md) extends the 52-layer construction below. The conditional claims are a liminf bound of 1.571630161176485… and at least $n^{0.03312n}$ unordered configurations at size $\lceil1.57163016n\rceil$ for all sufficiently large $n$. [English paper](double-filter/double-filter.pdf) · [Replay record](double-filter/evidence/replay.txt) · [日本語](double-filter/README_JA.md)
 
 [Correlated thinning and a proposed bound of 1.5716](layered-15716/README.md) uses 52 candidate layers followed by a compensated sweep. The draft depends on an external angular bound and unformalized probability arguments. [English paper](layered-15716/layered.pdf) · [Replay record](layered-15716/evidence/replay.txt)

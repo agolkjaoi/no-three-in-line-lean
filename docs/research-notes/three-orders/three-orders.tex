@@ -1,0 +1,461 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{graphicx,amsmath,amsthm,booktabs,xcolor,newtxtext,newtxmath,microtype,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{143652}
+\definecolor{sea}{HTML}{00635E}
+\hypersetup{allcolors=sea,pdftitle={Three local orders for the no-three-in-line problem},pdfauthor={agolkjaoi},pdfsubject={Unrefereed AI-generated research draft}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\textsc{No three in line}\quad / \quad Three local orders}
+\fancyhead[R]{\small\color{ink}Research draft \quad 23 December 2026}
+\fancyfoot[L]{\small\color{sea}agolkjaoi \quad / \quad AI-generated, unrefereed}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Directions}{\mathcal V}
+\newcommand{\diffMeasure}{\,\mathrm d}
+\newcommand{\absvv}[1]{\lvert#1\rvert}
+\newcommand{\topic}[1]{\par\smallskip\textbf{\color{ink}#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\src}[1]{\texttt{#1}}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\begin{document}
+{\color{sea}\sffamily\bfseries\small DISCRETE GEOMETRY \quad / \quad COMPUTATIONAL NOTE}\par
+\vspace{3mm}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}Three local orders for the\\no-three-in-line problem\par}
+\vspace{2mm}
+{\large agolkjaoi}\hfill{\small 23 December 2026}\par
+\medskip
+Can we change which points a sweep visits first without changing what later points see? Within a completed layer we can. This lets us impose a stronger random test early in the sweep. The surviving candidates are heavier, but pairs of them obstruct later points less often. We use a different order in each of three early layers, then return to the original clock.
+
+\section{Two bounds from one sweep}
+On the \(n\times n\) integer grid, call a set legal if no three of its points are collinear. Write \(F(n)\) for the largest size of such a set and \(Z_k(n)\) for the number of distinct legal sets of size \(k\), without counting orderings.
+
+\begin{theorem}[Proposed, conditional on the angular input]
+Assume the ordinary160 angular bound (A) in \cite[\S11]{base}, with the transfer to the patched table described there. Applying the probability lemmas of \cite[\S\S2--10]{base} gives
+\[
+ \liminf_{n\to\infty}\frac{F(n)}n\ge
+ \frac{78918708737397328780067521481}{50195268350000000000000000000}
+ =1.572234023874828\ldots .
+\]
+For every sufficiently large integer \(n\) we obtain
+\[
+ Z_{\lceil1.572234n\rceil}(n)\ge n^{0.05101 n},
+ \qquad Z_{\lceil1.572219n\rceil}(n)\ge n^{0.05274 n}.
+\]
+\end{theorem}
+\begin{center}
+\includegraphics[width=.99\linewidth]{regions.pdf}\par
+\small\color{ink}Each panel runs from gold (early) to navy (late). White curves mark equal times. The axes use cell coordinates. The computation uses the exact cuts.
+\end{center}
+
+\topic{Scope}
+This AI-generated draft is unrefereed. The integer checks cover the new geometric and counting estimates. The probability arguments and the upstream angular cover remain inputs. The repository's Lean results do not establish these claims. We give no effective starting size.
+
+\pg{The criterion and the input table}
+Let \(p\) be a pivot in the unit square. For \(0<t<1\) use directions \(w\in\{(1,t),(1,-t),(t,1),(-t,1)\}\). Let \(g_i\) be the part of a bounded polygonal density \(g\) with label \(i\) preceding \(p\). Define
+\[
+ J_i(w)=\int_{\R}g_i(p+\rho w)\,d\rho,\qquad
+ \langle U,V\rangle=\frac3{\pi^2}\int_0^1\sum_w U(w)V(w)\,dt.
+\]
+Each site has one label. Its thinning exponent is \(0<\delta_i<1/3\). For a pivot with label \(v\) the test from \cite[\S2]{base} uses
+\[
+ M_{v;ij}=\frac{\min(\delta_i,\delta_j)}{|\{v,i,j\}|},\qquad
+ \risk_v(p)=\sum_{i,j}(1-M_{v;ij}+\eta)\langle J_i,J_j\rangle
+ <1-2\delta_v,\quad \eta=10^{-8}. \tag{1}
+\]
+Both orders of a mixed pair occur. Require uniform slack at all positive pivots and a uniform upper bound strictly below 2 for the full integral along every line, using its primitive integer direction as velocity.
+
+\topic{From (1) to points}
+The correlated filter in \cite[\S\S3--7]{base} gives an ordered list of masses of total \(n\int g+o(n)\). A surviving site of label \(v\) has mass \(O(n^{-(1-2\delta_v)})\). Its sum of products of earlier masses over unordered collinear pairs is at most \((\risk_v(p)+o(1))\log n\). The filter also preserves line slack up to \(o(1)\) and gives decay with direction height. Thus the stopped sweep in \cite[\S\S8--10]{base}, based on \cite{prellberg}, gives a legal set of expected size \(n\int g-o(n)\). We use one correlated filter throughout.
+
+\topic{Fixed input}
+Put \(K=160,\ (X,Y)=Kp,\ S=X+Y,\ d=X-Y\). The zero-based cell \((i,j)\) is open, with lower left corner \((i,j)\) in cell coordinates. Densities are zero on grid lines and outside the board. The integer table \(H\) comes from applying the 38 changes of \cite[\S11]{base} to \cite{ordinary}. Divide clock vertices by \(10^6\) and interpolate affinely on each triangle cut out by the rising diagonal. Write \(\tau\) for this clock. For
+\[
+ \gamma=\frac{25097652704}{25097634175},\qquad f=\gamma H/10^5
+\]
+the transferred input is \(\|J_p(f\one_{\tau\le\tau(p)})\|^2\le1\) for \(f(p)>0\), where \(J_p\) denotes the full chord through \(p\). We use the patched input only with this normalization.
+
+\pg{Two densities and three orders}
+Let \(D\) be the signed integer array in \src{delta.dat}. Set
+\[
+ r=1.0000024,\quad s=1.000475,\quad u=0.0000387,\qquad
+ g_0=r(sf+D/10^5).
+\]
+Let \(C\) be cell \((45,45)\). Let \(W\) consist of the 9,880 positive cells with both indices in \([52,153]\) and all four clock values at least \(1.25\). Use
+\[
+ g_b=g_0-0.0192\one_C,\qquad g_*=g_b+u\one_W .
+\]
+All three fields have the same positive support as \(f\). The auxiliary field \(g_0\) has mass \(1.572219838093578\ldots\) and violates a line bound. We sample only from \(g_b\), of mass \(1.572219088093578\ldots\), and \(g_*\), of mass given on page 1.
+
+\topic{Order}
+Process \(E=\{\tau<0.915\}\) in three consecutive layers \(E_1,E_2,E_3\) cut at \(S=76,80\), assigning equality to the later layer. For a vector \(v\) put
+\[
+ F_v(S)=\sum_{j=0}^3v_j\min(1,\max(0,S-76-j)).
+\]
+Within a layer use increasing values of the indicated function, breaking ties lexicographically. Use a separate label in each layer.
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}\toprule
+Layer & Order for \(g_b\) & Order for \(g_*\) & \(\delta\) for \(g_b\to g_*\)\\\midrule
+\(E_1\)&\(|d|\)&\(5|d|-S\)&\(0.2825\to0.285\)\\
+\(E_2\)&\(|d|+F_{(10,4,2,1)}(S)\)&\(2|d|+F_{(20,6,3,1)}(S)\)&\(0.152\to0.160\)\\
+\(E_3\)&\(16S-(|d|-30)_+\)&\(16S-(|d|-30)_+\)&\(0.080\to0.080\)\\\bottomrule
+\end{tabular}
+\end{center}
+All positive cells that can meet \(S<80\) lie entirely in \(E\). The clock after \(E\) is \(\tau\). Cut \([0.915,1.25)\) into 16 bands of width \(0.020\) and a final band of width \(0.015\). In band \(k\), cell \((i,j)\) has the integer \(z\) stored at key \((kK+i)K+j\) in \src{tiers.dat}, default zero. Equal positive values share a label with \(\delta=z/2000\), \(1\le z\le48\). Zero and the whole terminal region \(\tau\ge1.25\) share label 52 with \(\delta=5\cdot10^{-8}\).
+
+These cuts leave uniformly bounded polygonal complexity, and all time functions have nonconstant affine pieces. Ties on a line affect only finitely many directions through each pivot. In particular \(3\eta<\min\delta_i\) and \(\max\delta_i=0.285<1/3\) for the larger design.
+
+\pg{Why the first layers can thin more}
+Throughout \(E\), the table satisfies \(D\le0\). For the comparison design bound its chords by those of \(rs f\) on the same predecessors. Write \(B_p\) for the squared norm of the total predecessor chord of \(f\). We use the following finite bounds.
+\begin{center}
+\begin{tabular}{@{}crrrl@{}}\toprule
+Layer & \(B_p\le b_v\)&\(\mu_v\)& Slack exceeds & Source file\\\midrule
+1&0.605550&0.28249&0.000096&\src{diagonal.cpp}\\
+2&0.781500&0.11100&0.000582&\src{second.cpp}\\
+3&0.889000&0.05729&0.001130&\src{third.cpp}\\\bottomrule
+\end{tabular}
+\end{center}
+For each \(v\), all leading principal minors of \((M_{v;ij}-\mu_v)_{i,j\le v}\) are positive. Thus the saving in any direction is at least \(\mu_v(\sum J_i)^2\). The slack column rounds down
+\(1-2\delta_v-(1-\mu_v+\eta)(rs)^2 b_v\).
+Raising the first two exponents only improves the third-layer test.
+
+\topic{Larger design}
+For layer 1 take \(D'=D\), and for layer 2 take \(D'\) from \src{dnew.dat}. On \(i+j<80\) we have \(D\le D'\le0\). With
+\[
+ H^*=H+\lceil1000D'/1001\rceil,\qquad
+ s\gamma H+D\le s\gamma H^*
+\]
+by \(s\gamma<1.001\). Use chords of \(\gamma H^*/10^5\) in these layers. In layer 1, \src{first.cpp} bounds the squared norm by \(0.600700\), leaving
+\[
+ 0.43-(0.715+\eta)(rs)^2\,0.600700>0.000089 .
+\]
+
+\topic{Two different weights in layer 2}
+Put \(m=113,\ b=64,\ c=400\), so \(\delta_1\ge m/c,\ \delta_2=b/c\). For layer chords \(u_1,u_2\) and \(z=u_1+u_2\), the conservative integrand without \(\eta\) is
+\[
+ P=\frac{(2m(c-b)+b^2)z^2-(bz-mu_1)^2}{2mc}\ge0.84z^2.
+\]
+Compute \(z\le U,\ u_1\le A_1,\ u_2\le A_2\) separately. Then
+\[
+ |bz-mu_1|\ge L(z)=\max(0,bz-mA_1,(m-b)z-mA_2).
+\]
+Replacing the square by \(L(z)^2\) allows \(z\) to be raised to \(U\), since \(0\le L(z)\le mz\), its slopes are at most \(m\), and \(2m(c-b)+b^2>m^2\). The integrated upper bound in \src{second\_weighted.cpp} is \(0.679100\). The margin \(0.68-(1+\eta/0.84)(rs)^2\,0.679100\) exceeds \(0.00025\).
+
+\pg{Covering every early pivot}
+Subdivide each cell into \(D_0^2\) boxes, starting at \(D_0=4\), and each of the four direction charts into \(N=80D_0\) bins. Transposition permits \(X\ge Y\). Split unresolved boxes into four. Add bounds on opposite rays before squaring. The upward factor \(0.303965\) dominates \(3\gamma^2/\pi^2\). The five searches of Section 4 finish at subdivisions \(64,32,128,32,32\), in table order followed by the two stronger checks.
+
+\topic{Layer 1}
+For the first comparison clock require \(S'\le76,\ |d'|\le d\). For the larger design take a ray at distance \(\rho>0\) in cell units and write \(s_w=w_X+w_Y,\ d_w=w_X-w_Y\). Necessarily
+\[
+ 5d_w-s_w\le0,\quad \rho(-5d_w-s_w)\le10d,\quad
+ \rho s_w\le76-S .
+\]
+Use the largest possible \(d\), smallest \(S\), and bin minima of the coefficients on the left.
+
+\topic{Layer 2}
+Write its clock as \(a|d|+F(S)\). The whole first layer is earlier. In each unit strip of layer 2, extend \(F\) by its affine piece \(L_j\) of slope \(v_j\). If \(S'\) lies in this strip, necessarily
+\[
+ \rho(v_j s_w+a d_w)\le F(S)-L_j(S),\qquad
+ \rho(v_j s_w-a d_w)\le F(S)-L_j(S)+2ad .
+\]
+Concavity gives the largest difference on the pivot interval at the point closest to that strip. Use the smallest possible left coefficients and the largest \(d\). Impose both strip boundaries using the same outward convention. Project these intervals onto the major coordinate, round out to \(1/(256D_0)\), then merge overlapping intervals. The layer 1 portion uses the ray decreasing \(S\).
+
+\topic{Layer 3}
+Put \(L_0=16S,\ L_\pm=16S+30\pm d\). At pivot time \(t_0=\min L_j(p)\) the predecessor region in \(E\) is the union of \(L_0\le\max(1280,t_0)\) and \(L_\pm\le t_0\), up to ties. For each plane bound its excess at the pivot from below. These excesses are
+\[
+ \min(16(S-80),(|d|-30)_+),\quad \max(0,30\pm d,\pm2d).
+\]
+Divide each lower bound by the largest positive rate of decrease in the bin and take the least distance, rounding down to \(1/D_0\). A plane with no positive rate can be omitted up to a null set of directions.
+
+\pg{Ray integration and a control experiment}
+\topic{From intervals to chords}
+Use reflections and coordinate exchange so that the major and minor coordinates decrease along a ray. Write the pivot box as \(([x,x+1]\times[y,y+1])/D_0\). In column \(i\), at \(X'=i+h/D_0\), the minor coordinate for slope in \([l,l+1]/N\) obeys
+\[
+ yN-(l+1)(x+1-iD_0-h)
+ \ \le ND_0Y'\le\
+ (y+1)N-l(x-iD_0-h).
+\]
+On a retained interval start with the row height at the lower envelope at the column start. Add positive jumps when the upper envelope can reach the boundary, and negative jumps when the lower one must have reached it. Clip contributions to the interval. This works term by term in the step function of row height. Round the resulting integral up.
+
+In a column cut by the clock, intersect the vertical strip with each row. In local cell coordinates the two clock planes have the southwest value \(a\) as intercept and gradients \((b-a,d'-b),(d'-c,c-a)\), where \(b,c,d'\) are the southeast, northwest and northeast values. The clock is their maximum for \(b+c\ge a+d'\), their minimum otherwise. Reflect the planes along with the cell. For each plane, test whether some ordinate can reach time \(\le0.915\). This gives linear inequalities in \(h\). Intersect the resulting intervals for a maximum, or take their convex hull for a minimum. The diagonal order uses its half-plane tests the same way. Round out to \(1/16384\) in \(h\). Sum row heights times lengths, subtracting the lesser height on each adjacent overlap. At a given position, in every run of possible rows each subtraction can be charged to the row farther from a maximal one. The maximum remains covered.
+
+\topic{Why the order matters}
+For the old order of increasing \(S\) within each layer, \src{witness.cpp} gives the following lower bounds on \(B_p\) at limiting pivots from the southwest.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Pivot & \((52,24)\)&\((65,15)\)&\((82,5)\)\\\midrule
+Old order, pointwise lower bound &0.693512&0.795444&0.892453\\
+Comparison order, uniform upper bound &0.605550&0.781500&0.889000\\\bottomrule
+\end{tabular}
+\end{center}
+Intersect the decreasing-\(S\) ray with each cell, clock cut and layer for all slopes in a bin of width \(2^{-17}\), rounding lengths inward on a \(2^{-16}\) mesh. With density \((H+D)/10^5\), the old second-layer risk at the smaller exponents is at least \(0.694422\). Even with the larger exponents it is at least \(0.694422(0.84/0.848)>0.6878>0.68\). The removed cell lies outside the prefix. Bounded convergence along the approach, excluding the finitely many boundary directions, gives violations at interior pivots as well.
+
+\pg{The 17 bands and the terminal cover}
+Use \(g_0\) with the smaller exponents. At a pivot in a band starting at \(a\), give credit only to positive-\(z\) pieces before \(a\), including the three early layers with \(z=565,304,160\). Put
+\[
+ f_-=\frac{H+\min(D,\lfloor D/s\rfloor)}{10^5},\qquad
+ N_{ij}=2\min(z_i,z_j)+z_i\one_{i=j}.
+\]
+Then \(g_0\ge rs f_-\). The matrix \(N\) is positive definite by the Gram matrix of interval indicators and a positive diagonal. For these labels
+\(s^2(M_{v;ij}-10^{-7})\ge N_{ij}/12000\), even at the largest possible denominator. For omitted terms \(M_{v;ij}>\eta\). With \(U\) the vector of credited chords of \(f_-\), we can therefore subtract
+\[
+ \mathcal C_p=\frac3{12000\pi^2}\int_0^1\sum_w U^\top N U\,dt
+\]
+from the ordinary squared chord norm before applying \(r^2\).
+
+\topic{Uniform lower bound}
+Use the mass squares and angular bins in \cite[\S\S14--15]{base}. In the four charts subdivided into bins of width \(1/B\), choose a nonnegative test vector \(h_j\) per bin. Set \(b_j=Nh_j,\ Q=\sum h_j^\top Nh_j\). Writing \(\mathbf f_-\) for the credited densities, Cauchy--Schwarz bounds the integral in the numerator from below by
+\[
+ \frac BQ\left(\int_{[0,1]^2}
+ \frac{b_{\mathrm{bin}(z-p)}^\top\mathbf f_-(z)}{\|z-p\|_\infty}\,dz\right)^2 .
+\]
+Use zero if \(Q=0\). On each mass square take the least applicable coefficient over the bins seen from the entire pivot box, and the largest possible distance. Omit squares whose difference rectangle contains zero. The list grows from 30,066 to 41,224 mass elements. Write \(C_0\le10^6\mathcal C_p\) for the resulting integer.
+
+\topic{Decision}
+For an upper bound \(U_0\) in units of \(10^{-12}\) on the ordinary squared norm at \(g_0/r\), require
+\[
+ U_0-10^6 C_0\le 10^{12}(0.999995-z/1000).
+\]
+Use four half-cell boxes per cell in each band, \(B=32\) and 256 slope bins per chart for \(U_0\). The assignment rule of \cite[\S16]{base} gives minimum margin 953 in millionths before assigning \(z\). After multiplication by \(r^2\), even \(z=0\) leaves slack exceeding \(10^{-7}\) in (1).
+
+\pg{Signed perturbations at later pivots}
+The order within \(E\) has disappeared. Write \(F,D_*\) for the chords of \(f,D/10^5\) up to time \(\tau(p)\). The transferred input gives \(\|F\|\le1\). Enclose \(F_-\le F\le F_+\) and \(D_*\le A\) on each angular interval. As \(0\le sF+D_*\le sF+A\), for any \(\rho\ge0\)
+\[
+ \|sF+D_*\|^2\le s^2+\|A\|^2+s\rho+
+ \frac{3s}{\pi^2}\int_0^1\sum_w\max_{F_-\le x\le F_+}(2Ax-\rho x^2)\,dt .
+\]
+Expand the square, use \(s^2\|F\|^2\le s^2\), and add \(s\rho(1-\|F\|^2)\). Maximize at a clipped vertex or endpoint. We take the best of several integer multiples of \(10^{-6}\) for \(\rho\), also allowing the bound \((s+\|A\|)^2\). A negative sum in the last term requires the lower rounding of \(3/\pi^2\).
+
+\topic{Column bounds}
+Clip the pivot box at the triangles of \(\tau\) and take clock extrema at their vertices. Use a cell for the lower bound if its maximum time is at most the pivot minimum. Use it for the upper bound if its minimum is no greater than the pivot maximum. Ties on a chord are harmless for almost every direction. In units of \(10^{-5}\) use \(H\) and \(H+1\) on positive cells since \((\gamma-1)\max H<1\). Include negative \(D\) only on certain cells and positive \(D\) on possible cells.
+
+After reflection, take pivot box \([X,X+w]\times[Y,Y+w]\) in cell units and slopes in \([l,l+1]/N_0\). At \(i+v,\ 0\le v\le1\), the ordinate times \(N_0\) lies between \(a+lv\) and \(b+lv\), where
+\[
+ \begin{aligned}
+ a&=N_0Y+l(i-X-w)+\min(0,i-X-w),\\
+ b&=N_0(Y+w)+l(i-X)+\max(0,i+1-X).
+ \end{aligned}
+\]
+An actual line crosses at most one interior row boundary in a column. For each possible boundary \(j\) bound the fraction above it by clipping
+\((a+l-jN_0)/l\) and \((b+l-jN_0)/l\) to \([0,1]\). Take extrema of the adjacent heights mixed in these proportions. Include single rows, and use row extrema if \(l=0\).
+
+\topic{Terminal pivots}
+For \(\tau\ge1.25\) take \(z=0\). Split each unresolved box into four, using symmetry. The last three levels test 229,736, 22,465 and 752 boxes. At depth 12, with up to 2,048 slope bins per chart, the unresolved list is empty.
+
+\pg{Paying for the added density}
+At a pivot after \(E\), let \(U,V\) be the complete chords of the first two layers of \(g_0\). Increasing the two exponents in Section 3 decreases (1) by
+\[
+ D_p=\frac{15\|U\|^2+64\langle U,V\rangle+48\|V\|^2}{12000}.
+\]
+Indeed, each pure term uses two labels and the mixed term uses three, in both orders. Pairs involving later layers have unchanged minima. We need a lower bound on the mixed product itself.
+
+\topic{One coordinate for both chords}
+For a terminal pivot \((X_0,Y_0)\), write \(h=X_0+Y_0\). Use
+\[
+ X(S)=X_0-(h-S)t,\qquad Y(S)=Y_0-(h-S)(1-t).
+\]
+Integrate \(g_0\) along \(dS/K\), with \(t\in\R\). This gives the same quadratic integral with factor \(3/\pi^2\). The usual chord is multiplied by the major speed \(m=\max(|t|,|1-t|)\) relative to this chord, and the chart measure is \(dt/m^2\).
+
+Keep \(t\in[-1,2]\) in steps of \(1/1024\), and \(57\le S<76\), \(76\le S<80\) in steps of \(1/4\). Terminal cells have \(i+j>80\). Take coordinate extrema at the box endpoints by separate affinity. Use the minimum of \((H+D)/10^5\) on the resulting rectangle, with zero outside. Boundary-only hits can be ignored in this integral. The program \src{strongmix.cpp} gives lower bounds on \(10^9D_p\) in 7,504 cells up to transposition. The least is 39,898, but the next comparison uses each cell's own bound.
+
+\topic{Increment}
+Let \(A_p\) be the chord of the preceding portion of \(\one_W\). Let \(J\) be the total predecessor chord of \(g_0\). The positive row maxima of \(D/10^5\) average \(0.0342271875\). By symmetry and the input on \(f\),
+\[
+ \|J\|\le r(s+1.103\cdot0.0342271875),\qquad
+ \|A_p\|\le1.103\cdot102/160<1.
+\]
+All coefficients in (1) are at most one. The increase is at most
+\(2u\langle J,A_p\rangle+u^2\|A_p\|^2\le2.078u\|A_p\|\).
+For each of 128 bins per chart, \src{increment.cpp} encloses the possible rows of \(W\) in each column up to the latest pivot time. Charge \(1/K\) if the line strip could meet this interval. Comparing with \(D_p\) leaves more than \(7.69\cdot10^{-8}\) in every tested cell. The least margin occurs at \((148,148)\). Removing mass on \(C\) can only help.
+
+\pg{Line capacity and the probabilistic conclusion}
+The auxiliary field \(g_0\) loads the diagonal \(S=91\) to more than \(2.000119501\). The line spends \(1/K\) units of primitive time in \(C\). The reduction there frees \(0.0192/K=0.00012\), and the added density is disjoint from this line. This explains the single-cell adjustment.
+
+\topic{All directions}
+Write a line as \(bY=aX+c\) in cell coordinates, with \(b>0,\ |a|\le b\) and \(\gcd(a,b)=1\), using symmetry. For \(a\ne0\), the load is continuous and piecewise affine in \(c\) with knots among integer intercepts through vertices. A cell with lower corner \((i,j)\) and density \(g_{ij}\) contributes at intercept \(c=bj-ai-\max(0,a)+k\) the amount
+\[
+ \frac{g_{ij}}{Kb|a|}\max(0,\min(k,b,|a|,b+|a|-k)).
+\]
+This is the overlap of two intervals of lengths \(b,|a|\), rescaled to primitive time. For axes use the greatest row or column sum divided by \(K\). For height at least five, \(\max g_*/5\) suffices. Summing in exact arithmetic gives these upper bounds for both designs.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Height &1&2&3&4&\(\ge5\)\\\midrule
+\small Load &\small1.999999502&\small1.459661&\small1.050772&\small0.677230&\small1.751512\\\bottomrule
+\end{tabular}
+\end{center}
+
+As a separate check, \src{capacity.py} reconstructs the two intersected rows in each column directly for every knot. It finds the maximum on \(S=91\), with exact gap
+\[
+ 2-\max_{\ell}A_\ell=\frac{62614038118931286359}{125488170875000000000000000}
+ >4.98\cdot10^{-7}
+\]
+for \(g_*\). Here \(A_\ell\) denotes the continuum load.
+
+\topic{Checking the exponent ranges}
+In the notation of \cite[\S\S3--10]{base} choose \(a_0=\max\delta_i\le0.285\), \(e=2a_0\le0.57\), \(\kappa=0.36\) and \(c_0=0.02\). Then
+\[
+ a_0<\kappa<1-e,\qquad
+ 0<c_0<(1-e-\kappa)/2 .
+\]
+The filtered line decay exponent \(\theta=\min(c_0,1-e,\kappa-a_0)\) is \(0.02\). With \(\alpha_*=\min(1-2\delta_i)\ge0.43\), take \(\chi=0.01<\min(\theta,\alpha_*/4)\). All layers have positive fixed exponent, with \(3\eta<5\cdot10^{-8}\). Choose the sweep loss parameter sufficiently small compared with \(\chi,\alpha_*-4\chi\) and the fixed risk and capacity slacks. The two lemmas therefore give the liminf assertion on page 1. Neither an effective threshold for \(n\) nor exact attainment of the limiting ratio at a finite size follows.
+
+\pg{Counting outputs of a fixed size}
+Use either legal design \(g\) of mass \(m\) and let
+\[
+ A(g)=\int2\delta_{v(p)}g(p)\,dp,\quad R(g)=\int g(p)\risk_{v(p)}(p)\,dp .
+\]
+We claim for every fixed \(0<c<m\) that
+\[
+ \liminf_n\frac{\log Z_{\lceil cn\rceil}(n)}{n\log n}\ge c-A(g)-R(g). \tag{2}
+\]
+
+\topic{Fixing the random filter}
+Write \(L=\log n\). In addition to the guarantees of \cite[Lemma 1]{base}, we can fix surviving masses \(m_i\) with the correct limits for sums against \(\delta_v\) and \(\risk_v\), divided by \(n\). Indeed these functions are bounded and Riemann integrable. Away from polygon boundaries, chord integrals converge under pivot motion in almost every direction, by the finite ties and dominated convergence. Pairwise independence before pruning gives variance \(O(n^{2\max\delta_i-2})\) for either normalized sum. The discarded mass is \(o(n)\).
+
+\topic{Conditional entropy}
+Use the trial probabilities \(p_i\), indicators \(X_i\), frozen multipliers \(Z_i'\) and sums \(I_i=\sum_{j\prec h\prec i,\ j,h,i\ {\rm collinear}}X_jp_h\) of the sweep. A skipped trial has \(p_i=0\). At a live trial \(p_i=m_iZ_i'\) and
+\(\log Z_i'\le O(1)+(1+o(1))I_i\)
+by the bounded low-direction multipliers and the small trial probabilities. By \cite[eq.~(9), \(k=1\)]{base}, \(\E Z_i'I_i\le R_i+o(L)\), where \(R_i\) is the discrete pair risk. Also \(\E p_i=(1-o(1))m_i\) and \(m_i=O(n^{-(1-2\delta_{v(i)})})\). The history of the indicators determines \(p_i\). The entropy chain rule gives
+\[
+ H(\mathcal S)\ge\sum_i\E[-p_i\log p_i]
+ \ge \sum_i m_i((1-2\delta_{v(i)})L-R_i)-o(nL).
+\]
+Divide by \(nL\) and apply Section 2.
+
+\topic{Trimming}
+By \cite[eq.~(8)]{base}, pairs of height \(\le L^{1/4}\) have bounded moment multiplier and mass-product sum \(O(nL^{1/2})\) by line capacity. For other pairs the multiplier is at most \(1+o(1)\) by line decay. Thus \(\operatorname{Var}|\mathcal S|=o(n^2)\). Outputs outside a shrinking window about \(mn\) of width \(o(n)\) have probability \(o(1)\) and entropy contribution \(o(nL)\), since every legal set has at most \(2n\) points. Trim typical sets deterministically to \(\lceil cn\rceil\). Each image has at most \(\sum_{j\le(m-c+o(1))n}\binom{n^2}{j}=n^{(m-c+o(1))n}\) preimages. Subtracting this logarithm proves (2).
+
+\pg{A symmetric credit for triples}
+Use \(g_0\) with the smaller exponents. For \(t\in[-1,1]\), set
+\[
+ J(t,b)=\int_{\R}g_0(x,b+tx)\,dx,\qquad
+ I=\int_{-1}^1\int_{\R}J(t,b)^3\,db\,dt .
+\]
+On any line integrate three independently marked points. In the symmetric integral each mark is last in one third of the triples. Coincidences have measure zero. Transposition equates the two major-axis charts, so the unweighted integral of squared predecessor chords against \(g_0\) is \(C_0=2I/\pi^2\). The same conversion works for any symmetric lower bound on \(M_{v;ij}\).
+
+\topic{Classes for the lower bound}
+Let \(T\) be the greatest vertex time in a cell. For \(T\le0.915\) classify by \(i+j\). Otherwise use the first time cutoff at least \(T\).
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Class \(k\)&0&1&2&3&4\\
+Index sum&\(\le74\)&76--78&75&\(\ge80\)&79\\
+\(d_k\)&5650&3040&3040&1600&1600\\\midrule
+Class \(k\)&5&6&7&8&9\\
+Cutoff&.955&.995&1.035&1.075&1.095\\
+\(d_k\)&220&190&150&130&110\\\midrule
+Class \(k\)&10&11&12&13&\\
+Cutoff&1.115&1.155&1.235&\(\infty\)&\\
+\(d_k\)&80&40&20&0&\\\bottomrule
+\end{tabular}
+\end{center}
+The minimum allowed \(z\) values on the 17 bands are
+\[
+ 23,22,21,19,18,15,14,13,11,8,5,4,3,3,3,2,0 .
+\]
+For a point of class at most \(k\), both it and its predecessors have \(20000\delta\ge d_k\) almost everywhere. With median class \(k\), at least two points meet the class cutoff, so both predecessors satisfy the exponent bound. In units of \(1/120000\) we can use \(2d_k\). For \(k=0,1,3\) the entire class has one label, so two or three occurrences give \(3d_k\) or \(6d_k\), respectively.
+
+With class chords \(x_k,\ l_k=\sum_{i<k}x_i,\ r_k=\sum_{i>k}x_i\), summing over all permutations gives
+\[
+ S(x)=\sum_{k=0}^{12}d_kx_k(a_kx_k^2+b_kx_k(l_k+r_k)+12l_kr_k).
+\]
+Take \((a_k,b_k)=(6,9)\) for \(k=0,1,3\) and \((2,6)\) elsewhere. Thus we can subtract \(\Delta=(2/\pi^2)\int S(x)\,db\,dt/120000\) from \((1+\eta)C_0\).
+
+\pg{Integer bounds for the cubic integrals}
+The file \src{entropy/integral.cpp} treats negative slopes by reflection. For \(t\ge0\) use neighboring reduced fractions \(a/q<a'/s\) of order \(K\). Then \(qa'-as=1,\ q+s>K\). The order of intercepts through grid vertices is fixed inside this interval. Index the two endpoint intercepts at vertex \((i,j)\) by
+\(k=qj+a(K-i),\ l=sj+a'(K-i)\).
+Sorting by \(k+l\) gives the order at the mediant. Ties are impossible because its reduced denominator exceeds \(K\).
+
+For consecutive vertices write \(w_0=s\Delta k,\ w_1=q\Delta l\). With relative slope position \(v\) and relative intercept position \(h\), both in \([0,1]\),
+\[
+ dt\,db=\frac{(1-v)w_0+vw_1}{Kq^2s^2}\,dv\,dh.
+\]
+Between these vertices each chord times \(t\) is affine in \(t,b\), by intersecting fixed cell edges. At fixed \(h\) its chord is \((1-\xi)J_0(h)+\xi J_1(h)\) with \(\xi=v(as+1)/(as+v)\). Both endpoint functions are affine in \(h\). For \(a=0\), use \(J_1\) at both ends.
+
+\topic{Endpoints}
+Round \(10^6 g_0\) down. For slope \(a/q>0\) add each cell height to its class step function on \([k,k+q)\) using the lower left vertex index. Integrate over \([k_0,k_0+a)\) at intercept index \(k_0\) and divide by \(aK\). Round class chords down. For the total round the unrounded sum up and add one unit for density rounding.
+
+\topic{Upper bound}
+For endpoint \(i\) with upper values \(x,y\) at \(h=0,1\), the integral of the cubic is \(B_i=(x^2+y^2)(x+y)/4\). Sum \(A_{ij}=\sum w_i B_j\) over intercept intervals. Convexity and \(0\le\xi-v\le v(1-v)/(as)\) give the numerator bound for \(a>0\)
+\[
+ \frac{2A_{00}+A_{01}+A_{10}+2A_{11}}6+
+ \frac{(A_{01}-A_{00})_++(A_{11}-A_{10})_+}{12as}.
+\]
+Use \((A_{01}+A_{11})/2\) when \(a=0\).
+
+\topic{Lower bound}
+Let \(X,Y\) be the componentwise smaller endpoint lower chords at \(h=0,1\), respectively. The class vector dominates \((1-h)X+hY\). The cubic \(S\) has nonnegative coefficients. Integrating this lower polynomial gives
+\((2S(X)+2S(Y)+S(X+Y))/12\).
+Multiply by the mean width \((w_0+w_1)/2\) and apply the common denominator and scales.
+
+\pg{The two counting exponents}
+Rounding out to units of \(10^{-15}\) on each slope interval, then summing over both signs, gives
+\[
+ I\le7.009215825526877,\qquad
+ \int S(x)\,db\,dt/120000\ge0.225347081430821 .
+\]
+Consequently \(C_0<1.4203640877,\ \Delta>0.0456648660\). The bounds on \(\pi\) use alternating rational sums in Machin's formula.
+
+\topic{Cost}
+Cut each clock triangle at the times delimiting the 17 bands. The difference of the two clipped areas times \(g_0\max(z/1000,10^{-7})\) gives its contribution there. Clip the early region additionally at \(S=76,80\). The resulting early masses \(P_i=\int_{E_i}g_0\), rounded for display, are
+\[
+ (P_1,P_2,P_3)\simeq(0.18757090,0.04979777,0.06863586).
+\]
+With the smaller exponents the cost outside \(E\) is \(0.012672038956\ldots\), and \(A(g_0)<0.144769858\). Use these integrals only as comparison quantities. For the actual first design \(A(g_b)\le A(g_0)\) and
+\(R(g_b)\le(1+\eta)C_0-\Delta\)
+by nonnegativity.
+
+\topic{Changing the exponents}
+For the larger design, start with \(g_0\), the smaller exponents and the \emph{new} within-layer orders. The symmetric calculation of Section 12 holds for these orders as well. Raise the two exponents, add mass to \(W\) and remove mass from \(C\). The pointwise risk cannot increase by Section 9 at terminal pivots, and by monotonicity at earlier ones. Only the density of the pivot itself still needs to be paid for in the integral. Bound its new risk by one. Writing \(b=u\cdot9880/K^2\), we obtain
+\[
+ \begin{aligned}
+ A(g_*)&\le A(g_0)+2(0.0025P_1+0.008P_2)+10^{-7} b,\\
+ R(g_*)&\le (1+\eta)C_0-\Delta+b .
+ \end{aligned}
+\]
+Using the unrounded rationals in (2) yields
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Design & \(c\)& Lower bound on \(c-A(g)-R(g)\) & Claimed exponent\\\midrule
+\(g_b\)&1.572219&\(>0.05274990\)&0.05274\\
+\(g_*\)&1.572234&\(>0.05101535\)&0.05101\\\bottomrule
+\end{tabular}
+\end{center}
+Both choices satisfy \(c<\int g\). The last column leaves room for the asymptotic errors. This proves the two configuration counts under the stated assumptions. \hfill\(\square\)
+
+\pg{What can be optimized one layer at a time}
+Fix the density and the layer regions. Suppose the initial layers have distinct labels used nowhere else and are completed in sequence. Allow the order inside each layer to vary independently within fixed admissible families. Restrict the exponents to \([a,b]\subset(3\eta,1/3)\).
+
+\topic{A monotonicity observation}
+If (1) with non-strict inequality is feasible up to arbitrarily small additive errors in normalized risk, then the closure of feasible exponent choices in this sense has a componentwise greatest member. Choose its entries in order. For any fixed continuation, these choices simultaneously minimize the pointwise risk at every later pivot.
+
+Indeed, in layer \(k\) all earlier layers are complete. Divide its risk by \(1-2\delta_k\). For every fixed order the coefficients
+\[
+ \frac{1+\eta-\min(\delta_i,\delta_j)/|\{k,i,j\}|}{1-2\delta_k}
+\]
+are nonincreasing in earlier exponents and increasing in \(\delta_k\). Where the numerator varies as \(1+\eta-\delta_k/q\), the derivative has positive numerator \(2(1+\eta)-1/q\). The same monotonicity holds after taking the supremum over pivots and then the infimum over layer orders. Uniform chord bounds and \(1-2b>0\) give a common Lipschitz constant, so the resulting function is continuous.
+
+For fixed earlier choices the feasible interval is closed and starts at \(a\) if nonempty. Taking its right endpoint cannot shrink a subsequent interval. Induction and independent choices of near-minimizing orders prove the observation. For strict slack, impose a fixed smaller target and approximate within half the slack. This argument does not certify optimality of our three particular orders. Shared labels in later bands and the cost term for counting require separate treatment.
+
+\topic{Provenance}
+The maintainer supplied a GPT-generated Japanese draft and verification code. OpenAI Codex prepared this English version and checked the computations. There has been no independent human review. The companion directory contains the inputs, code and replay record.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{base} agolkjaoi. \href{https://github.com/agolkjaoi/no-three-in-line-lean/blob/e37bc26b77c2f08ab2654fb87a1cbccfdad4552e/docs/research-notes/layered-15716/layered.pdf}{\emph{Correlated thinning for the no-three-in-line problem}}. AI-generated research draft, 23 December 2026. See Sections 2--11 and 14--16.
+\bibitem{ordinary} Alswek123. \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/sweeps/ordinary160}{\emph{A lower bound of 1.568603294 for the no-three-in-line constant}}. Table, clock, solver and sector records, revision \src{cd104994c78e}.
+\bibitem{prellberg} T. Prellberg. \href{https://arxiv.org/abs/2612.12629v1}{\emph{A discrete wavefront construction for the no-three-in-line problem}}. arXiv:2612.12629v1, Theorem 2 and Lemmas 3--4.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,6 @@
+D=4 N=320 checked=9388 peak=641876 next=942
+D=8 N=640 checked=3726 peak=622163 next=833
+D=16 N=1280 checked=3275 peak=612256 next=767
+D=32 N=2560 checked=2996 peak=607285 next=379
+D=64 N=5120 checked=1442 peak=604800 next=0
+PASS

@@ -1,8 +1,8 @@
 # 正方格子の no-three-in-line 問題
 
-**2026年12月23日の研究稿**　[二重フィルタによる下界案](docs/research-notes/double-filter/README_JA.md)では、十分大きいすべての $n$ で、共線三点を含まないちょうど $\lceil1.57163016n\rceil$ 点の集合が少なくとも $n^{0.03312n}$ 個あると主張しています。[52層版](docs/research-notes/layered-15716/README_JA.md)を拡張したもので、Alswek123 の角度上界と両稿の確率論の議論が前提です。いずれもAI生成の未査読稿で、既存のLean証明の対象外です。
+**2026年12月23日の研究稿**　[先頭三層の処理順を変えた下界案](docs/research-notes/three-orders/README_JA.md)では、十分大きいすべての $n$ で、共線三点を含まない **ちょうど $\lceil1.572234n\rceil$ 点** の集合が少なくとも $n^{0.05101n}$ 個あると主張しています。[52層版](docs/research-notes/layered-15716/README_JA.md)の先頭三層で処理順を変えた、AI生成の未査読稿です。Alswek123 の角度上界と両稿の確率論の議論が前提です。既存のLean証明の対象外です。
 
-[英語PDF](docs/research-notes/double-filter/double-filter.pdf) · [検算手順](docs/research-notes/double-filter/README_JA.md#検算方法) · [計算記録](docs/research-notes/double-filter/evidence/replay.txt)
+[英語PDF](docs/research-notes/three-orders/three-orders.pdf) · [検算手順と記録](docs/research-notes/three-orders/README_JA.md#検算方法) · [以前の二重フィルタ版 1.57163016](docs/research-notes/double-filter/README_JA.md)
 
 ## 定理1.1と1.55045の構成
 

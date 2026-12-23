@@ -1,0 +1,6 @@
+tmp/
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+three-orders.log

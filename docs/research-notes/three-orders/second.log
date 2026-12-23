@@ -1,0 +1,5 @@
+D=4 N=320 visits=2546 peak=831380 at 219 85 unresolved=1140
+D=8 N=640 visits=4442 peak=800158 at 439 169 unresolved=2519
+D=16 N=1280 visits=9931 peak=785466 at 879 337 unresolved=2675
+D=32 N=2560 visits=10595 peak=779417 at 2113 415 unresolved=0
+PASS 781500

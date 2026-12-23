@@ -1,5 +1,11 @@
 # Mathematical, computational and formalization status
 
+## Three local orders · 23 December 2026
+
+The [new draft](docs/research-notes/three-orders/README.md) proposes a liminf bound of 1.572234023874828… and at least $n^{0.05101n}$ legal sets of exactly $\lceil1.572234n\rceil$ points for all sufficiently large $n$. A second design gives $n^{0.05274n}$ at size $\lceil1.572219n\rceil$. Both use the 52-layer probability argument, the external ordinary160 angular bound (A) and its local patch. They do not use the double filter. The claims are unrefereed and outside the Lean formalization.
+
+The [early and integral run](docs/research-notes/three-orders/evidence/angles-integral.txt) reproduced the angular bounds, the 7,504 terminal-cell comparisons and the counting integral. The [later run](docs/research-notes/three-orders/evidence/late.txt) reproduced the 17 bands and the [terminal cover](docs/research-notes/three-orders/late.log) with zero unresolved boxes. A [second implementation](docs/research-notes/three-orders/evidence/capacity.txt) verified the maximum line load. The 32 upstream summaries and 38-cell patch record were checked against the shared inputs. The probability lemmas and the geometric reductions are mathematical arguments.
+
 ## Double filter and configuration counts · 23 December 2026
 
 The [extension](docs/research-notes/double-filter/README.md) proposes a liminf bound of 1.571630161176485… and at least $n^{0.03312n}$ distinct legal subsets with exactly $\lceil1.57163016n\rceil$ points for all sufficiently large $n$. It inherits the ordinary160 input (A) and the compensated sweep below. The new probability argument is specialized to the stated exponents. The [replay](docs/research-notes/double-filter/evidence/replay.txt) reproduced the 52-layer early and late checks, extra label assignments, 4,861 late cells and 58,780 early boxes. The upstream cover and the patch have the same status as below. Neither claim has been formally verified or independently refereed.

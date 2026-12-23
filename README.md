@@ -1,8 +1,8 @@
 # No-three-in-line on the square grid
 
-**New research draft · 23 December 2026** — [A double filter for the no-three-in-line problem](docs/research-notes/double-filter/README.md) proposes at least $n^{0.03312n}$ distinct legal sets of exactly $\lceil1.57163016n\rceil$ points for every sufficiently large $n$. It extends the [52-layer construction](docs/research-notes/layered-15716/README.md). Both drafts are AI-generated and unrefereed. The claims rely on Alswek123's angular bound and the probability arguments in the drafts. They are outside the existing Lean proof.
+**Research draft · 23 December 2026** — [Three local orders for the no-three-in-line problem](docs/research-notes/three-orders/README.md) proposes a lower bound of **$\lceil1.572234n\rceil$ points** for every sufficiently large $n$, with at least $n^{0.05101n}$ distinct legal sets of that size. It changes the order within the first three layers of the [52-layer construction](docs/research-notes/layered-15716/README.md). This AI-generated, unrefereed draft assumes Alswek123's angular bound and the probabilistic arguments in the papers. The existing Lean theorem does not cover it.
 
-[English PDF](docs/research-notes/double-filter/double-filter.pdf) · [Reproduce the checks](docs/research-notes/double-filter/README.md#reproduce-the-checks) · [日本語](docs/research-notes/double-filter/README_JA.md)
+[English PDF](docs/research-notes/three-orders/three-orders.pdf) · [Reproduce the checks](docs/research-notes/three-orders/README.md#reproduce-the-checks) · [日本語](docs/research-notes/three-orders/README_JA.md) · [Earlier double-filter bound of 1.57163016](docs/research-notes/double-filter/README.md)
 
 ## Theorem 1.1 and the 1.55045 construction
 
