@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,xcolor,newtxtext,newtxmath,microtype,fancyhdr,graphicx}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{143652}
+\definecolor{sea}{HTML}{00635E}
+\hypersetup{allcolors=sea,pdftitle={How many points survive a higher direction cutoff?},pdfauthor={agolkjaoi},pdfsubject={Conditional research note, AI-generated and unrefereed}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{No three in line}\quad / \quad Direction heights}
+\fancyhead[R]{\small\color{ink}Research note \quad 23 December 2026}
+\fancyfoot[L]{\small\color{sea}agolkjaoi \quad / \quad AI-generated, unrefereed}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 1pt}
+\setlength{\emergencystretch}{1.1em}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\head}[1]{{\color{ink}\Large\bfseries #1\par}\smallskip}
+\newcommand{\partitle}[1]{\par\smallskip{\color{sea}\bfseries #1}\par\nobreak}
+\newcommand{\gdir}{\mathcal D}
+\newcommand{\zh}{Z_\alpha(n,k)}
+\newcommand{\good}{\mathcal F}
+\begin{document}
+{\color{sea}\sffamily\small\bfseries CONDITIONAL RESULT \quad / \quad COUNTING ON THE SQUARE GRID\par}
+\smallskip
+{\color{ink}\fontsize{22}{25}\selectfont\bfseries How many points survive a higher\\direction cutoff?\par}
+\medskip
+Take a uniformly random configuration that avoids collinear triples in a prescribed set of directions. If we increase the exponent in the direction cutoff by any fixed amount, can we keep a positive fraction of the points by choosing the best possible deletions?
+
+This note gives a conditional negative answer. The counting estimate we need is a claim in the accompanying Japanese draft. The argument below does not require its description of the typical density, a mixing assumption or an algorithm for sampling configurations.
+
+\partitle{What changes when the cutoff increases?}
+A grid line has height $h=\max(|a|,|b|)$ if $(a,b)$ is its primitive integer direction. On the $5\times5$ board below, every line of height one contains at most two selected points. At height two the directions $(2,-1)$ and $(1,2)$ each give a triple. They share no selected point, so at least two deletions are needed.
+\begin{center}
+\includegraphics[width=.985\linewidth]{height-figure.pdf}
+\end{center}
+\partitle{The proposed result}
+On $\{0,\ldots,n-1\}^2$ let $\zh$ count the $k$-point sets having at most two points on every line of height $h\le n^\alpha$. Suppose $k/n\to c\in(0,2)$ and assume (1) on the next page. Choose $S$ uniformly from these sets. For every fixed $\alpha<\beta\le1$,
+\[
+  \frac1n\max\left\{|T|:T\subseteq S,\ T\text{ has no collinear triple of height }h\le n^\beta\right\}
+  \ \xrightarrow{\ \Pr\ }\ 0 .
+\]
+The choice of $T$ may depend on all of $S$. At $\beta=1$ this includes every direction.
+
+\partitle{An example where both families are large}
+For $k=\lfloor1.6n\rfloor$ the input draft predicts more than $n^{1.2535n}$ sets at \emph{each} cutoff $n^{0.30685}$ and $n^{0.30686}$ for all sufficiently large $n$. Yet, starting uniformly at the first cutoff, the probability of retaining even $n$ points at the second would be at most $n^{-0.000002n}$. The proof gives no practical starting size.
+
+This concerns deletion from a typical set. Rare sets, biased sampling and reintroducing points remain possible. The argument gives no new bound on the maximum size in the unrestricted problem. Neither the counting input nor the argument below has been verified in Lean.
+
+\clearpage
+\head{1\quad Counting input and quantitative statement}
+Let $Q=[0,1]^2$, $\pi_v(x,y)=v_1y-v_2x$, and let $\gdir$ consist of the four charts
+$(1,t),(1,-t),(t,1),(-t,1)$ with $0\le t\le1$. For a finite nonnegative measure $\nu$ on $Q$, write $I_\nu(v,r)$ for the density of its projection by $\pi_v$ at $r$. Define
+\[
+ \mathcal T(\nu)=\frac1{\pi^2}\sum_{v\in\gdir}
+    \int_0^1\int_{\R} I_\nu(v(t),r)^3\,dr\,dt,\qquad
+ J(s)=\min_{\nu}\mathcal T(\nu).
+\]
+Take $\mathcal T=+\infty$ if the joint measure in $(t,r)$ lacks an $L^3$ density. In $J(s)$ the measure has mass $s$ and $(\pi_d)_\#\nu\le2\,dr$ for each primitive integer direction $d$, with $d$ itself used in the projection. The admissible set is weakly compact. Section 2 of the input draft gives the lower semicontinuity used here. Mixing and scaling down measures show that $J$ is convex and nondecreasing. Jensen's inequality on a projection of length $1+t$ gives $J(s)\ge 2s^3/\pi^2$. Uniform density $s$ gives $J(s)\le3s^3/\pi^2$ for $0\le s\le2$.
+
+\partitle{What is assumed}
+Put $L=\log n$. We assume
+\begin{equation}
+ 0<\alpha<1,\quad p=J'_+(c),\quad \Delta=1-\alpha(1+p)>0,\qquad
+ \liminf_{n\to\infty}\frac{\log\zh}{nL}\ge c-\alpha J(c).
+\end{equation}
+The accompanying Japanese draft, \texttt{source/height\_count\_ja.pdf}, claims this inequality in Theorem 1. The exchange argument in Sections 3--8 remains subject to review. We use the counting lower bound only when passing from counts to probabilities on page 5.
+
+\partitle{Why the cubic cost has a dual formula}
+For the joint projection measure $\rho$ on the four charts with intercepts in $[-3,3]$, let $\lambda$ denote $dt\,dr/\pi^2$ on each chart. The supremum of $3\int B^2\,d\rho-2\int B^3\,d\lambda$ over continuous $B\ge0$ is $\mathcal T(\nu)$. When $\rho=I\lambda$, use $3B^2 I-2B^3\le I^3$ and approximate $\min(I,N)$ in $L^1(\lambda+\rho)$ by continuous tests bounded between 0 and $N$, then let $N$ increase. A singular part gives infinity by taking $B=N$ on a compact null set of positive $\rho$ mass and tapering to zero in an open set of $\lambda$ mass below $N^{-2}$.
+
+\partitle{A bound uniform over the retained sets}
+Let $V_{\alpha,\beta}(T)$ count unordered triples on lines of height $n^\alpha<h\le n^\beta$, counting $\binom{r}{3}$ triples on a line containing $r$ points of $T$. For integers $b_n\le k$ with $b_n/n\to b\in(0,c]$, put
+\[
+ P_n(D)=\Pr\{\exists T\subseteq S,\ |T|\ge b_n,\ V_{\alpha,\beta}(T)\le DnL\}.
+\]
+For any fixed $0\le D<\min(\beta-\alpha,\Delta)J(b)$ we claim that, for some $\rho>0$ and all sufficiently large $n$,
+\begin{equation}
+ P_n(D)\le n^{-\rho n},\qquad
+ \limsup_n\frac{\log P_n(0)}{nL}
+ \le -\min\left(\beta-\alpha,\frac{\Delta}{1+p}\right)J(b).
+\end{equation}
+We take $\log 0=-\infty$. The second inequality implies the assertion on page 1.
+
+\partitle{Fixing the subset before revealing any points}
+Let $\good$ be the family in the event defining $P_n(D)$. For each $S\in\good$ choose a witness $T_S$ of exactly $b_n$ points. Colour each site red independently with probability $1/2$. The red set $R$ satisfies $S\cap R=T_S$ with probability $2^{-k}$. Thus a \emph{fixed} $R$ works for a subfamily $\good_R$ of size at least $2^{-k}|\good|$. The logarithmic cost is only $O(n)$. This step permits the later estimates to use the colour of a future site without revealing its occupancy.
+
+\clearpage
+\head{2\quad One entropy bound for two height ranges}
+Use the uniform distribution on $\good_R$, skipping empty families. In any fixed order of the $n^2$ sites let $X_i$ indicate membership and let $q_i$ be its conditional probability given the preceding indicators. Write $u_i=\log_+(nq_i)/L$, with $u_i=0$ for $q_i=0$. The chain rule for binary entropy gives
+\begin{equation}
+ \log|\good_R|\le kL-L\E\sum_i q_i u_i+O(n).
+\end{equation}
+Indeed $-(1-q)\log(1-q)\le q$ and $q\log(1/(nq))\le 1/(en)$ for $0<q<1/n$.
+
+Fix $0<w<\min(\beta-\alpha,\Delta)$, $0<\eta<\Delta-w$ and $0<\xi<\alpha$. Set
+\[
+ F_i=\one_{\{q_i\le n^{-(\alpha+w+\eta)}\}},\qquad
+ y_n=\frac1n\E\sum_i (1-F_i)q_i .
+\]
+Sites with $F_i=0$ contribute at least $n(1-\alpha-w-\eta)y_n$ to $\E\sum q_i u_i$.
+For the remaining sites take a fixed $t>0$ and use the following two ranges.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Range $g$ & Heights & Eligibility $G_{ig}$ & Penalty $\lambda_g$\\
+\midrule
+0 & $n^\xi<h\le n^\alpha$ & $F_i$ & $L$\\
+1 & $n^\alpha<h\le n^{\alpha+w}$ & $F_i\one_{\{i\in R\}}$ & $t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $r_{ig}=q_iG_{ig}$, $Y_{ig}=X_iG_{ig}$ and $\tau_g=1-\exp(-\lambda_g)$. On a line $\ell$ in range $g$ let $I_{i\ell}$ be the indicator that no earlier site on the line has $Y_{jg}=1$. We claim
+\begin{equation}
+ L\E\sum_i F_iq_i u_i+tDnL+O(n)
+ \ \ge\ \sum_g\tau_g\E\sum_{\ell\in g}
+   \sum_{\substack{i<j<v\\i,j,v\in\ell}} I_{i\ell}Y_{ig}r_{jg}r_{vg}.
+\end{equation}
+\partitle{Why the two charges can be added}
+Fix a last site $v$. For each earlier $j$ whose line $jv=\ell$ belongs to range $g$, take
+$B_{jv}=(1-I_{j\ell})G_{jg}$, multiplying also by $\one_{\{v\in R\}}$ in range 1. This is known before $j$ is read. Each pair $(j,v)$ belongs to at most one range. Therefore
+\[
+ W_v=\exp\Big(\sum_{j} B_{jv}(-\lambda_g X_j+\tau_g q_j)\Big)
+ \quad\text{satisfies}\quad \E W_v\le1 .
+\]
+Indeed a factor with $B_{jv}=1$ has conditional mean $(1-\tau_g q_j)\exp(\tau_g q_j)\le1$.
+For $p_0=1/n$, binary relative entropy satisfies
+\[
+ q\log W\le D_{\rm KL}(q\Vert p_0)+p_0(W-1),\qquad
+ D_{\rm KL}(q_i\Vert p_0)\le Lq_i u_i+2/n.
+\]
+For the first inequality, tilt the Bernoulli law by $W$ and use $\log(1+x)\le x$. Apply it to $q_v,W_v$, multiply by $F_v$ and sum. The remainders cost $O(n)$ since $\E[F_v(W_v-1)]\le1$.
+
+In the negative terms $F_vq_v$ can be replaced by $F_vX_v$ in expectation. A contributing pair $(j,v)$ then forms a triple with the first eligible occupied site on its line. There is no such triple in range 0. In range 1 these are distinct red triples, so the cost is at most $tDnL$. In the positive terms expand $1-I_{j\ell}=\sum_{i<j,\,i\in\ell}I_{i\ell}Y_{ig}$. This proves (4).
+
+\clearpage
+\head{3\quad A lower bound on the contribution of one range}
+Fix one range $n^s<h\le n^d$ from page 3, drop the index $g$, and suppose along a subsequence that $n^{-1}\E\sum_i r_i\to z$. We have $s>0$ and $r_i\le b_*:=n^{-(\alpha+w+\eta)}$ with $b_*n^d\le n^{-\eta}$. We will show
+\begin{equation}
+ \liminf_n\frac1{nL}\E\sum_\ell\sum_{\substack{i<j<v\\i,j,v\in\ell}}
+        I_{i\ell}Y_i r_jr_v \ \ge\ (d-s)J(z).
+\end{equation}
+
+\partitle{A linear estimate on each line}
+Choose deterministic numbers $0\le T_\ell\le C/h$. On a line write $m=\sum_i r_i$,
+$S_i=\sum_{j<i}r_j$, $U_i=m-S_i-r_i$ and $a_i=(T_\ell-S_i)_+$. For each fixed $i$,
+\[
+ \sum_{i<j<v}r_jr_v\ge (U_i^2-b_*U_i)/2
+       \ge a_iU_i-(a_i+b_*/2)^2/2 .
+\]
+Multiply by $I_{i\ell}Y_i$ and sum. The terms in the square involving $b_*$ cost
+$O(k(b_*n^d+b_*^2 n^{2d}))=o(n)$ in expectation, as $O(h)$ directions of height $h$ pass through each site. For the remaining negative term, replace $Y_i$ by $r_i$ in expectation and drop $I_{i\ell}$ for a lower bound.
+
+\partitle{Handling the dependence of future probabilities}
+For the positive term fix each future site $v$ and sum over $i<v$ for which the line $\ell=iv$ is in the range. Use the values $a_i,S_i$ on that line. Put
+\[
+ D_v=\sum_i I_{i\ell}a_i(Y_i-r_i),\qquad
+ C_v=\sum_i(1-I_{i\ell})a_i r_i .
+\]
+The martingale differences of $D_v$ are $O(n^{-s})$. Before $S_i$ reaches $T_\ell$ the $r_i$ sum to at most $T_\ell+b_*$, including the crossing step. Thus the sum of conditional variances is bounded on every path by
+$\sum_{\ell\ni v} T_\ell^2(T_\ell+b_*)=O(n^{-s})$.
+Also
+\[
+ C_v\le\sum_i T_\ell(T_\ell+b_*)\one_{\{S_i<T_\ell\}}Y_i .
+\]
+For a positive contribution an earlier success must have occurred before the crossing. Replacing $Y_i$ on the right by $r_i$ gives at most $\sum_{\ell\ni v}T_\ell(T_\ell+b_*)^2=O(n^{-s})$. The difference has increments $O(n^{-2s})$ and conditional variance sum $O(n^{-3s})$.
+
+For either centred sum, use $e^{\lambda X}\le 1+\lambda X+\lambda^2X^2$ for each difference $X$ with $|\lambda X|\le1$. Iterating conditional expectations and taking $\lambda=\pm c_0 n^{3s/4}$ for small $c_0>0$ shows that $|D_v|+C_v=O(n^{-s/4})$ for all $v$ except on an event of probability $O(n^2 e^{-\Omega(n^{s/2})})$. All sums are polynomially bounded and $\E\sum r_v\le k$. Hence
+\[
+ \E\sum_{\ell,i\in\ell}(I_{i\ell}Y_i-r_i)a_i U_i
+     =\E\sum_v r_v(D_v-C_v)=o(n).
+\]
+Finally, for $T=T_\ell$, a left Riemann sum gives
+\[
+ \sum_i r_i(a_iU_i-a_i^2/2)
+ \ge\int_0^m\big[(T-x)_+(m-x)-(T-x)_+^2/2\big]\,dx-b_*Tm
+ \ge T^2m/2-T^3/3-b_*Tm .
+\]
+The integrand is nonincreasing. The last error summed over lines costs $O(kb_*n^d)=o(n)$ in expectation.
+
+\clearpage
+\head{4\quad Projections and the exponent gap}
+
+\partitle{Completing (5)}
+Write $p_i$ for the centre of the grid cell scaled to $Q$ and set
+$\nu_n=n^{-1}\sum_i\E r_i\,\delta_{p_i}$. Since $\E r_i\le\E X_i$, every fixed primitive direction eventually has $\sum_{i\in\ell}\E r_i\le2$ on each line. Its integer projection has spacing $1/n$. Testing against continuous nonnegative functions shows that each weak limit $\nu$ has all the required capacities and mass $z$.
+
+Take a nonnegative continuous test $B$ on the four charts and intercepts $[-3,3]$. Let $B_\ell$ be its value at the normalized direction and intercept of $\ell$, $T_\ell=B_\ell/h$, and $R_\ell=h\E m_\ell$. Page 4 bounds the numerator in (5) from below by $\sum_\ell(T_\ell^2\E m_\ell/2-T_\ell^3/3)-o(n)$. After division by $nL$ each summand is
+\[
+ \frac{3B_\ell^2R_\ell-2B_\ell^3}{6nh^3 L}.
+\]
+Including empty intercepts only decreases the bound. Apply (V3) in Section 2 of the input draft with site weights $n\E r_i$. Along a weakly convergent subsequence the sum tends to
+\[
+ \frac{d-s}{\pi^2}\sum_{v\in\gdir}\int_0^1
+ \left[3\int_Q B(v(t),\pi_{v(t)}(x))^2\,d\nu(x)
+       -2\int_{-3}^3 B(v(t),r)^3\,dr\right]dt .
+\]
+Indeed the normalized intercepts have mesh $1/(nh)$, and $R_\ell/(nh)$ gives exactly the projected mass. For each chart the weights $1/(6h^2L)$ on the reduced fractions $a/h$ in this range tend weakly to $(d-s)\,dt/\pi^2$ by M\"obius inversion. This also holds uniformly for the compact family of tests $t\mapsto B(v(t),\pi_{v(t)}(x))^2$ indexed by $x\in Q$, as the total weights stay bounded.
+
+The supremum over $B$ is $(d-s)\mathcal T(\nu)$ by (V1), at least $(d-s)J(z)$. Choosing a convergent subsequence at the lower limit proves (5).
+
+\partitle{Counting the exceptional family}
+Take a subsequence realizing the upper limit for $\log|\good|/(nL)$ and pass to further subsequences with $y_n\to y$ and both range masses convergent. In range 0 the mass tends to $c-y$. In range 1 it has limit at least $(b-y)_+$ because every set has exactly $b_n$ red points. Apply (3)--(5) and let $\xi\downarrow0$. The chosen family and $y_n$ are independent of $\xi$. We obtain
+\[
+ \limsup_n\frac{\log|\good|}{nL}
+ \le c-(1-\alpha-w-\eta)y-\alpha J(c-y)
+        -(1-e^{-t})wJ((b-y)_+)+tD .
+\]
+Convexity gives $J(c-y)\ge J(c)-py$ and $J((b-y)_+)\ge J(b)-py$. Subtracting the counting input (1) now gives
+\[
+ \limsup_n\frac{\log P_n(D)}{nL}
+ \le -[\Delta-w-\eta-(1-e^{-t})wp]y -(1-e^{-t})wJ(b)+tD .
+\]
+Choose $w$ with $D<wJ(b)$ and then $\eta<\Delta-w$. For sufficiently small fixed $t>0$ the bracket is positive and the remaining terms have negative sum. When $D=0$ take $w<\min(\beta-\alpha,\Delta/(1+p))$ and $\eta$ so small that the bracket stays positive for every $t$. After taking the limit in $n$, let $t\to\infty$ and then increase $w$ to its supremum. This proves (2). \hfill$\square$
+
+\partitle{Checking the example}
+Appendix A of the input gives $p<2.25873$ and $J(1.6)<1.129120$. Thus $1/(1+p)>0.30686$ and $1.6-0.30686J(1.6)>1.2535$. At $\alpha=0.30685$, $\beta=0.30686$, inequality (2) with $b=1$ gives an exponent at most $-10^{-5}J(1)\le-2\cdot10^{-5}/\pi^2<-0.000002$.
+\end{document}

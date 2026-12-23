@@ -1,0 +1,7 @@
+Numerical implications of the input bounds: PASS
+5x5, low-legal 44378, marked family 19700
+One-deletion bound: PASS
+order=1, cutoff=0.48, two bands: PASS
+order=1, cutoff=1.0, two bands: PASS
+order=18, cutoff=0.48, two bands: PASS
+order=18, cutoff=1.0, two bands: PASS

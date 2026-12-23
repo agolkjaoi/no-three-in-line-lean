@@ -6,6 +6,8 @@ A 40 by 40 candidate for the asymptotic construction has exact mass 1.552030375.
 
 The December finite-grid note gives coordinates, independent exchange certificates and sharp bounds for nine two-ring unions. [Read the note and run its verifier](finite-exchanges/README.md)
 
+[How many points survive a higher direction cutoff?](height-count/README.md) A conditional counting argument about deletion from a uniformly sampled configuration. [English note](height-count/height-bridge.pdf) · [日本語](height-count/README_JA.md)
+
 ## Historical notes
 
 These notes describe the proposed construction and the organization preceding the formalization. They supply background for the code. They include statements whose full formal proof or concrete-input instantiation remains unfinished.

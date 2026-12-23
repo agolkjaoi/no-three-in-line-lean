@@ -1,0 +1,1097 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=14pt,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[no-math]{fontspec}
+\setmainfont{Noto Serif CJK JP}[BoldFont=Noto Serif CJK JP Bold]
+\setsansfont{Noto Sans CJK JP}[BoldFont=Noto Sans CJK JP Bold]
+\setmonofont{DejaVu Sans Mono}
+\usepackage{fancyhdr,needspace,titlesec,xcolor}
+\definecolor{ink}{HTML}{122F46}
+\definecolor{accent}{HTML}{046C70}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.5pt
+\emergencystretch=2em
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{accent}格子点配置の漸近計数}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}原始方向の高さ制限}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}証明草稿　2026.12.23}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.8pt minus 0.4pt}
+\linespread{1.26}
+\raggedbottom
+\widowpenalty=4000
+\clubpenalty=4000
+\begin{document}
+{\sffamily\bfseries\fontsize{16pt}{24pt}\selectfont\color{ink}原始方向の高さを制限した共線三点なし配置の漸近計数\par}
+
+2026年12月23日　証明草稿・未査読
+
+{\bfseries 要旨。} $n\times n$ 格子で、原始方向の高さが $n^\alpha$ 以下の直線に限り共線三点を禁止する。点数が $cn+o(n)$ のとき、配置数の対数の $n\log n$ に対する係数を、連続射影の三次変分問題で決定する。適用範囲は $\alpha(1+J'_+(c))<1$ である。証明の要点は、追加可能なマスの割合が小さくても、入れ替えの誤差をその割合に対する相対誤差で抑えることにある。
+
+等式の適用範囲外でも、追加候補の多い配置に重みを付けて配置数の上界を得る。特に全方向で禁止したとき、配置数の対数を $n\log n$ で割った上極限は $d+J(d)=c$ の解 $d$ 以下である。この上界から配置の存在は従わない。
+
+\Needspace{7\baselineskip}\section*{1　主張}
+
+\Needspace{5\baselineskip}\subsection*{1.1　離散問題と連続問題}
+
+$n\ge2$、$M=n^2$、$L=\log n$ とする。盤は $\{0,\ldots,n-1\}^2$、マス $x$ の正規化座標は $p_x=(x+(1/2,1/2))/n\in Q=[0,1]^2$ とする。互いに素な二成分からなる非零整数ベクトル $d$ を正負同一視し、$h(d)=\|d\|_\infty$ を高さと呼ぶ。例えば傾き $2/5$ の高さは5である。$0<\alpha<1$ を固定し、$H=\lfloor n^\alpha\rfloor$ とする。$h(d)\le H$ の全方向で、各直線に高々二点を置く。その他の方向には条件を課さない。
+
+合法な $k$ 点集合の個数を $Z_{n,k}^{(\alpha)}$ とする。合法集合 $S$ に追加しても合法な未占有マスの集合を $A(S)$ とする。合法な $k$ 点集合の一様分布での期待値を $\mathbb E_k$、$F_k=\mathbb E_k |A(S)|$ とする。各 $k+1$ 点集合には削除の方法が $k+1$ 通りあるので、$Z_k=Z_{n,k}^{(\alpha)}>0$ のとき
+
+\begin{equation*}
+Z_{k+1}=Z_k\frac{F_k}{k+1}.                                      \tag{1.1}
+\end{equation*}
+ベクトル $v$ に対し $\pi_v(x,y)=v_1 y-v_2 x$ とし、$(\pi_v)_\#\nu$ を測度 $\nu$ のこの写像による像とする。方向は
+
+\begin{equation*}
+v(t)=(1,t),\ (1,-t),\ (t,1),\ (-t,1),\qquad 0\le t\le1
+\end{equation*}
+の四族を用いる。$I_\nu(v,b)$ は切片 $b$ に関する射影密度とする。正確な結合測度の定義は第2節で与える。
+
+\begin{equation*}
+\mathcal I(G)=\frac1{\pi^2}\sum_{\text{4族}}\int_0^1\int_{\mathbb R}G(v(t),b)\,db\,dt,\qquad
+ T(\nu)=\mathcal I(I_\nu^3).
+\end{equation*}
+結合測度が三乗可積分な密度を持たなければ $T=+\infty$。$0\le c\le2$ について
+
+\begin{equation*}
+J(c)=\min\left\{T(\nu):
+ \nu\ge0,\ \operatorname{supp}\nu\subset Q,\ \nu(Q)=c,\
+ (\pi_d)_\#\nu\le2\,db\ \text{全ての原始整数方向 }d\right\}.          \tag{1.2}
+\end{equation*}
+制約には正規化前の $d$ を使う。各固定方向は $n$ が十分大きければ必ず禁止対象になる。$J$ は凸であり、唯一の最小化測度を $\mu_c$、左右微分の区間を $\partial J(c)=[J'_-(c),J'_+(c)]$ と書く。
+
+\clearpage\subsection*{1.2　定理と系}
+
+{\bfseries 定理1（配置数の指数）。} $k/n\to c\in(0,2)$ とする。
+
+\begin{equation*}
+\alpha(1+J'_+(c))<1                                                \tag{1.3}
+\end{equation*}
+ならば、十分大きな全ての $n$ で $Z_k>0$ であり、
+
+\begin{equation*}
+\boxed{\displaystyle\lim_{n\to\infty}\frac{\log Z_k}{n\log n}
+            =c-\alpha J(c).}                                      \tag{1.4}
+\end{equation*}
+さらに
+
+\begin{equation*}
+\operatorname{dist}\left(-\frac{\log(F_k/n^2)}{\log n},\
+                         \alpha\partial J(c)\right)\to0 .           \tag{1.5}
+\end{equation*}
+一様な合法配置の経験測度 $n^{-1}\sum_{x\in S}\delta_{p_x}$ と、追加候補に質量 $k/n$ を等分した測度は、ともに弱い意味で $\mu_c$ に確率収束する。候補が空のとき後者は0と定めてよい。
+
+{\bfseries 定理2（任意の密度での上界）。} $0<\alpha<1$、$k/n\to c\in(0,2)$ とする。(1.3) を仮定せず、$\log 0=-\infty$ として
+
+\begin{equation*}
+\limsup_{n\to\infty}\frac{\log Z_{n,k}^{(\alpha)}}{n\log n}
+ \le c-\min_{0\le b\le c}\{\alpha J(b)+(1-\alpha)(c-b)\}.            \tag{1.6}
+\end{equation*}
+全方向で共線三点を禁じた配置数を $Z_{n,k}^{\rm all}$ とすると
+
+\begin{equation*}
+\boxed{\displaystyle\limsup_{n\to\infty}\frac{\log Z_{n,k}^{\rm all}}{n\log n}
+       \le d,\qquad d+J(d)=c.}                                   \tag{1.7}
+\end{equation*}
+{\bfseries 例。} 一様密度2を比較に使うと第2節の割線評価から
+
+\begin{equation*}
+J'_+(c)\le\frac{4T(2)}{9(2-c)}
+           =\frac{32}{3\pi^2(2-c)}.
+\end{equation*}
+実際 $3x^2(y-x)\le4y^3/9$ を $0\le x\le y$ で使えばよい。従って $c=1.6$、$0<\alpha\le0.27$ は計算機なしで定理1の範囲に入る。
+
+付録の有理数検算を使うと $c=1.6$ で $\alpha=0.30686$ まで届き、
+
+\begin{equation*}
+1.2535182368<\lim_n\frac{\log Z_{n,k}^{(0.30686)}}{n\log n}
+ <1.25356764126,\qquad
+ \limsup_n\frac{\log Z_{n,k}^{\rm all}}{n\log n}<1.171617 .
+\end{equation*}
+定理1と定理2の一般式は数値検算に依存しない。全方向で $1.6n$ 点を置けるかは未解決である。
+
+\Needspace{5\baselineskip}\subsection*{1.3　証明の流れ}
+
+$S$ から一様な一点を除くと、残りの配置を固定した下で、その一点は追加可能マス上に一様に分布する。この事実を二回使う。第4節では一つの基点を通る全直線の占有数を同時に扱い、追加可能性を滑らかな重みに替える。第6節では一本の直線の占有数を扱い、その重みの対数を三次変分問題に結びつける。第7節で両方の式から平均追加可能数を制約する変分不等式を得る。第8節で帰納法を閉じ (1.1) を積分する。第9節では追加候補が多い場合を強調する別の重みを使い、帰納法を必要としない上界を得る。
+
+\Needspace{7\baselineskip}\section*{2　連続変分問題と原始方向の求積}
+
+\Needspace{5\baselineskip}\subsection*{2.1　測度に対する三乗の接線}
+
+第1節の四つの方向族を $v=v(t)$、$0\le t\le1$ と書く。切片変数を $b$ とする。$Q$ の射影はどの族でも $[-2,2]$ に入る。四つの長方形 $[0,1]\times[-3,3]$ の直和を $D$ とし、各長方形に $d\lambda=dt\,db/\pi^2$ を置く。以下、$D$ 上の関数を $\mathcal I$ で積分するときは外側で0とする。$Q$ 上の有限非負測度 $\nu$ に対して、方向と切片の結合測度 $\rho_\nu$ を
+
+\begin{equation*}
+\int_D F\,d\rho_\nu
+ =\frac1{\pi^2}\sum_{\text{4族}}\int_0^1\int_Q
+ F(v(t),\pi_{v(t)}(p))\,d\nu(p)\,dt
+\end{equation*}
+で定める。$F$ の第1引数は族と $t$ の組を表す。$\rho_\nu=I_\nu\lambda$ なら、ほとんど全ての $t$ で $I_\nu(v(t),\cdot)$ は射影 $(\pi_{v(t)})_\#\nu$ の密度である。これは切片の連続関数の可算稠密族で両辺を検査すれば分かる。
+
+非負連続関数 $B$ に対し
+
+\begin{equation*}
+\mathcal T_B(\nu)=3\int_D B^2\,d\rho_\nu-2\mathcal I(B^3),
+ \qquad
+ T(\nu)=\sup_{B\in C(D),\ B\ge0}\mathcal T_B(\nu).             \tag{V1}
+\end{equation*}
+実際、密度 $r=I_\nu$ があるときは $3u^2r-2u^3\le r^3$ を使う。逆向きには $u=\min(r,N)$ を取ると左辺が $N\to\infty$ で $r^3$ へ単調に増える。各 $N$ で、値域 $[0,N]$ の連続関数により $u$ を $L^1(\lambda+\rho_\nu)$ で近似すればよい。特異成分があれば、$\lambda$ 零で $\rho_\nu$ が正のコンパクト集合上で $N$、その $\lambda$ 測度 $N^{-2}$ 以下の開近傍の外で0、全体で $0\le B\le N$ となる連続関数を使う。第一項は $N^2$ の正の定数倍以上、第二項の絶対値は $2N$ 以下である。これで無限値の場合も含めて (V1) が従う。固定した $B$ について $\mathcal T_B$ は $\nu$ の弱収束に関して連続なアフィン汎関数であり、上限には一様ノルムで可算稠密な非負連続関数の族を使える。
+
+\Needspace{5\baselineskip}\subsection*{2.2　最小点と滑らかな比較密度}
+
+(V1) から $T$ は凸で弱下半連続である。有限値の範囲では狭義凸でもある。実際、二つの測度を正の比率で混合して凸性が等号なら、三乗の狭義凸性から二測度の結合密度がほとんど至る所で一致する。特に $v=(1,t)$ で各整数 $k\ge0$ について
+
+\begin{equation*}
+\int_Q(p_2-tp_1)^k\,d\nu(p)
+\end{equation*}
+が二測度でほとんど全ての $t$ において一致する。これは多項式だから係数も一致し、全ての混合モーメントが等しい。$Q$ 上での多項式による一様近似から二測度は一致する。
+
+面積密度 $w$ を盤外で0とする。$\pi_v(p_b)=b$ なら、切片と主座標への変数変換のヤコビアンの絶対値が1なので
+
+\begin{equation*}
+I_w(v,b)=\int_{\mathbb R} w(p_b+s v)\,ds .
+\end{equation*}
+ここではこの弦積分を密度の代表に取る。原始整数方向 $d$、$h=\|d\|_\infty$ では $\pi_d=h\pi_{d/h}$ なので、整数方向の射影密度は $I_w(d/h,b/h)/h$ である。必要なら $d$ の符号を替え、切片の符号も合わせる。一様確率密度 $1$ の整数方向の射影密度は $1/h$ 以下である。正規化した各族で一様密度の弦長は、切片に関して高さ1の台形で、上底の長さ $1-t$、両側の斜辺の切片幅は各 $t$。従って弦長の三乗積分は $1-t+2t/4$、$T(1)=3/\pi^2$ となる。
+
+質量 $0\le c\le2$ で容量制約を満たす集合は凸かつ弱コンパクトである。実際、固定した各 $d$ での容量は、非負連続な切片テストの積分不等式により弱閉である。射影の台の長さは $1+t$ 以下なので、Hölder の不等式と一様密度 $c$ による比較から
+
+\begin{equation*}
+\frac{2c^3}{\pi^2}=\frac{4c^3}{\pi^2}\int_0^1(1+t)^{-2}\,dt\le J(c)\le \frac{3c^3}{\pi^2}.
+\end{equation*}
+従って最小点 $\mu_c$ は存在し、一意である。異なる質量の最小点を混ぜれば $J$ の凸性を得る。同じ混合に $L^3(\lambda)$ の三角不等式を使えば $J^{1/3}$ も凸である。特に $J$ は $(0,2)$ で連続で、左右微分は単調非減少、$J'_+(0)=0$ である。$0<c<b\le2$ で $w$ が質量 $b$ の許容密度なら、$J^{1/3}$ の右微分を割線の傾きで抑えて
+
+\begin{equation*}
+J'_+(c)\le
+ \frac{3 J(c)^{2/3}\big(T(w)^{1/3}-J(c)^{1/3}\big)}{b-c}.
+\end{equation*}
+{\bfseries 近似。} 質量 $0<c<2$、$T(\nu)<\infty$ の許容測度 $\nu$ に対して、質量 $c$ の非負な $w\in C_c^\infty((0,1)^2)$ で、測度として弱く、かつ $T$ の値でも近似できる。しかも各 $w$ には、全原始方向に共通の $\delta_w>0$ で射影密度が $2-\delta_w$ 以下という余裕を課せる。
+
+実際、$\nu$ と一様密度 $c$ を $1-\epsilon,\epsilon$ の比で混ぜ、中心に向かって倍率 $r=1-\epsilon^2$ で縮小する。各整数方向の射影密度は、対応する切片で縮小前の $1/r$ 倍になるから、その上界は
+
+\begin{equation*}
+\frac{2(1-\epsilon)+c\epsilon}{r}<2
+ \qquad(0<\epsilon<(2-c)/2)
+\end{equation*}
+となる。半径 $(1-r)/4$ 以内に台をもつ非負の滑らかな確率核で畳み込めば台は正方形の内部に入る。各射影でも確率測度による畳み込みなので上界は保たれる。縮小で $T$ は $r^{-2}$ 倍され、畳み込みでは Jensen の不等式で増えない。従って得た $w_\epsilon$ は弱く $\nu$ に収束し、
+
+\begin{equation*}
+T(w_\epsilon)\le r^{-2}\big((1-\epsilon)T(\nu)+\epsilon T(c)\big)
+\end{equation*}
+である。ここで $T(c)$ は一様密度 $c$ の値。下半連続性と合わせれば主張が従う。
+
+\Needspace{5\baselineskip}\subsection*{2.3　原始方向と切片の二つの和}
+
+固定した $0\le\xi<\alpha<1$ に対し $n^\xi<h\le n^\alpha$ の原始方向を正負同一視して取り、以下この範囲で $\sum_d$ と書く。$\xi=0$ のとき下端は任意の固定高さ $h_0\ge0$ に替えてよい。$h>1$ のとき $v_d=d/h$ は符号を選べば一意に四族のいずれかに入り、各族で $t=a/h$、$0<a<h$、$(a,h)=1$ を走る。高さ1の軸と対角の代表は一度ずつ数える。
+
+族ごとに連続な関数 $G$ に対し
+
+\begin{equation*}
+\frac1{6L}\sum_d\frac{G(v_d)}{h^2}
+ \longrightarrow \frac{\alpha-\xi}{\pi^2}
+      \sum_{\text{4族}}\int_0^1 G(v(t))\,dt .                    \tag{V2}
+\end{equation*}
+実際、一族で $G$ が有界変動なら、Möbius 反転と等間隔の求積により
+
+\begin{equation*}
+\sum_{0<a<h,\ (a,h)=1}G(v(a/h))
+ =\varphi(h)\int_0^1G(v(t))\,dt+
+ O\big(\tau(h)(\|G\|_\infty+\operatorname{Var}G)\big).
+\end{equation*}
+ここで $\tau(h)$ は正約数の個数。分母 $m$ の格子和は $m$ 倍の積分と $O(\|G\|_\infty+\operatorname{Var}G)$ の差しかなく、$m=h/r$、$r\mid h$ を Möbius 関数 $\mu(r)$ で重み付けして足した。$\sum_h\tau(h)/h^2<\infty$ であり、
+
+\begin{equation*}
+\sum_{h\le X}\frac{\varphi(h)}{h^2}
+ =\sum_{r\le X}\frac{\mu(r)}{r^2}\sum_{m\le X/r}\frac1m
+ =\frac6{\pi^2}\log X+O(1)
+\end{equation*}
+である。最後は $\sum_r\mu(r)/r^2=1/\zeta(2)=6/\pi^2$ と $\sum_r(1+\log r)/r^2<\infty$ による。従って (V2) の誤差は有界変動の場合 $O_G(1/L)$。連続関数には折れ線近似を使う。左辺の正の重みの総和は有界なので、連続関数の一様ノルムでコンパクトな族には収束が一様である。
+
+次に、非負の格子重み $j_x$ とそれによる測度を考える。
+
+\begin{equation*}
+\widehat\nu=\frac1M\sum_x j_x\delta_{p_x},\qquad
+ R_\ell=\frac hn\sum_{x\in\ell} j_x .
+\end{equation*}
+重みの総質量 $\widehat\nu(Q)$ が有界であれば、一点ごとの上界は要らない。方向 $d$ での切片 $b_\ell=\pi_{v_d}(p_x)$ は間隔 $1/(nh)$ の等差格子上にある。実際、中心格子を全平面に延長すれば $\gcd(d_1,d_2)=1$ により全ての格子切片が現れる。本節の切片和 $\sum_{\ell\parallel d}$ では、$[-3,3]$ 内の格子切片を全部使い、単点直線を含め、盤内にマスのない切片では $R_\ell=0$ とする。$B_\ell=B(v_d,b_\ell)$ と置くと、
+
+\begin{equation*}
+\sum_d\sum_{\ell\parallel d}
+ \frac{3B_\ell^2R_\ell-2B_\ell^3}{6nh^3L}
+ =(\alpha-\xi)\mathcal T_B(\widehat\nu)+o(1) .                 \tag{V3}
+\end{equation*}
+誤差は $B$ を固定すれば上記の質量上界の下で一様である。
+
+実際、$R_\ell/(nh)$ を各切片に載せた測度は $(\pi_{v_d})_\#\widehat\nu$ そのものである。従って線形項には $G(v)=B(v,\pi_v(p))^2$ に対する (V2) を $p\in Q$ について一様に適用し、$\widehat\nu$ で積分できる。残りは $\sum_{\ell\parallel d} B_\ell^3/(nh)$ を一様連続性により $\int_{-3}^3 B(v_d,b)^3\,db$ に置き換えて (V2) を使えばよい。特に同じ重み $1/(6nh^3L)$ での $1+R_\ell$ の和は有界である。非空の直線だけから始める場合、空の切片を補うことで接線和には非正の項だけが加わるので、下界にはそのまま使える。
+
+従って $\widehat\nu\Rightarrow\nu$ のとき、$R_\ell^3\ge3B_\ell^2R_\ell-2B_\ell^3$ と (V1) より
+
+\begin{equation*}
+\liminf_{n\to\infty}\frac1{6n^4 L}
+  \sum_d\sum_{\ell\parallel d}\left(\sum_{x\in\ell}j_x\right)^3
+ \ge (\alpha-\xi)T(\nu).
+\end{equation*}
+単点直線を含めたので、隅に原子をもつ極限測度も同じ議論で扱える。
+
+\Needspace{5\baselineskip}\subsection*{2.4　比較密度の三乗和}
+
+固定した非負の比較密度 $w\in C_c^\infty((0,1)^2)$ に対し
+
+\begin{equation*}
+v_\ell=\frac1n\sum_{x\in\ell}w(p_x),\qquad
+ h v_\ell=I_w(v_d,b_\ell)+O_w(h/n) .                            \tag{V4}
+\end{equation*}
+実際、同一切片の中心格子は $d/n$ 刻みに並ぶから、主座標の刻みは $h/n$ である。盤外で0とした $w$ の直線上の全変動は一様有界なので、長方形則の誤差は刻みの定数倍以下である。特に $v_\ell=O_w(1/h)$ であり、固定した整数方向では $v_\ell$ はその方向での射影密度を切片 $hb_\ell$ で評価したものに一様に $O_w(1/n)$ の誤差で等しい。高さ $h$ ごとに $O(h)$ 方向、各方向に $O(nh)$ 切片なので $\sum_d\sum_{\ell\parallel d}v_\ell^4=O_w(n)$ でもある。
+
+各マス $x$ を通る直線を $\ell(x,d)$ と書き、
+
+\begin{equation*}
+P_w(p)=\frac3{\pi^2}\sum_{\text{4族}}\int_0^1 I_w(v(t),\pi_{v(t)}(p))^2\,dt
+\end{equation*}
+と置く。このとき
+
+\begin{equation*}
+\begin{aligned}
+ \frac1{2L}\sum_d v_{\ell(x,d)}^2
+    &=(\alpha-\xi)P_w(p_x)+O_w(1/L),\\
+ \frac1{6nL}\sum_d\sum_{\ell\parallel d}v_\ell^3
+    &\longrightarrow (\alpha-\xi)T(w).
+ \end{aligned}                                                   \tag{V5}
+\end{equation*}
+第一式は $x$ に一様である。(V4) で各二乗を $I_w^2/h^2$ に替える誤差は $O_w(1/(nh))$。全方向で足して $L$ で割ると $O_w(n^{\alpha-1}/L)$ である。$I_w(v,\pi_v(p))=\int_{-1}^1 w(p+s v)\,ds$ は $t$ について $p$ に一様に変動有界なので、(V2) が第一式を与える。第一式の左辺に $w(p_x)$ を掛けて全マスで平均すると第二式の左辺の3倍になる。連続側でも射影の定義から $\int_Q wP_w=3T(w)$ なので、通常の格子求積で第二式が従う。
+
+(V4),(V5) は $Q$ 上で Lipschitz 連続な $w$ にも使える。盤外に0延長して生じる高々二回の跳びは、各直線上の全変動を $2\|w\|_\infty$ 以下だけ増やす。また固定した $s$ に対して $p+s v(t)\in Q$ となる $t$ は一区間なので、$t$ に関する変動も同様に一様有界である。$P_w$ は連続である。実際、$p$ を固定すると $p+s v(t)$ が境界上にある $(s,t)$ は零集合であり、二つの積分に順に有界収束を使える。
+
+\Needspace{7\baselineskip}\section*{3　配置から一点を除く操作}
+
+ここから第7節までは $1\le k=O(n)$、$Z_k>0$ とする。$S$ は合法な $k$ 点集合である。各対象方向につき盤と交わる全直線を取り、一マスだけの直線も方向ごとに数える。マス平均を上線で表す。$0<a<1-\alpha$ を固定して
+
+\begin{equation*}
+J_x=\mathbf{1}_{\{x\in A(S)\}},\quad q=|A(S)|/M=\overline J,\quad
+ g=n^a,\quad r=\max(q,1/g),\quad z=-\log r/L,\quad c_n=k/n,
+\end{equation*}
+
+\begin{equation*}
+j_x=c_n J_x/r,\qquad
+ \widehat\nu=M^{-1}\sum_x j_x\delta_{p_x}.
+\end{equation*}
+関数 $J(c)$ と追加の指示関数 $J_x$ は区別する。$0\le z\le a$、$\widehat\nu(Q)\le c_n$ である。
+
+一様な $S$ から一様な一点 $y$ を除いて $T_0$ とする。各組 $(T_0,y)$ は等確率なので、$T_0$ の法則はサイズ $k-1$ の一様分布の $q(T_0)/\mathbb E_{k-1}q$ 倍であり、$T_0$ を与えると $y$ は $A(T_0)$ 上で一様である。$T_0$ 上でも $k,c_n$ の値を固定して同じ記号を使う。
+
+一点を加えたとき、失われる追加候補は追加点自身と、追加点を通る対象直線上のマスに限られる。高さ $h$ の方向は $O(h)$ 個で、各直線のマス数は $1+n/h$ 以下である。従って候補の変化は $O(nH)$ 個であり、任意の合法な追加について
+
+\begin{equation*}
+|\Delta q|+|\Delta r|=O(H/n),\qquad
+ |\Delta\log r|+\|\Delta\widehat\nu\|_{\rm TV}=O(gH/n)=n^{-\Omega(1)}.
+ \tag{3.1}
+\end{equation*}
+全変動ノルムの評価では、指示関数の変わる部分のほかに、共通候補上の正規化係数の相対変化を使った。$n^{-\Omega(1)}$ はある定数 $\gamma>0$ で $O(n^{-\gamma})$ となることを表す。
+
+正の重み $\omega$ をサイズ $k$ と $k-1$ の両方に定義し、
+
+\begin{equation*}
+\mathbb E_k\omega=1,\quad \mathbb E^* X=\mathbb E_k[\omega X],\qquad
+ \omega(T_0+y)/\omega(T_0)=1+O(n^{-\Omega(1)})
+ \tag{3.2}
+\end{equation*}
+を全ての合法な追加について仮定する。加えて
+
+\begin{equation*}
+\Pr^*(q<3/g)=O_N(n^{-N})\qquad\text{任意の固定 }N>0                 \tag{3.3}
+\end{equation*}
+を仮定する。これらは定理の仮定には含まれず、第8〜9節でそれぞれ確かめる。
+
+次の区別が重要である。重み $\omega(S)$ で組 $(T_0,y)$ を偏らせると、一般に条件付きの $y$ は一様でなくなる。そこで元の一様除去の組に $\omega(T_0)$ を掛けた参照測度を使う。条件付きの $y$ は一様のままで、(3.2) により総質量は $1+O(n^{-\Omega(1)})$ である。$q(T_0)\ge q(S)$ なので (3.3) は参照測度での $q(T_0)<3/g$ にも成り立つ。この例外を除くと (3.1) により全ての選択で $q(S)\ge2/g$。例外上で多項式以下の量を積分した誤差は任意の負べき以下になる。ここで多項式上界を要求するのは重みを測度側に移した後の被積分関数だけである。
+
+以後 $f$ は一様有界な配置の実関数で、$q(T_0)\ge3/g$ での合法な一点追加による変化が一様に $n^{-\Omega(1)}$ 以下であるものを指す。例えば $z$ と $\widehat\nu$ による固定個の連続関数の積分値の有界 Lipschitz 関数は使える。
+
+\Needspace{7\baselineskip}\section*{4　基点ごとの入れ替え}
+
+追加可能マスの指示関数 $J_x$ を、基点 $x$ を通る各直線の候補数から計算する重みで置き換える。$J_x$ の期待値自体が小さくなり得るので、誤差にもこの指示関数を残す。
+
+\Needspace{5\baselineskip}\subsection*{4.1　候補数と補題}
+
+$M=n^2,\ L=\log n,\ H=\lfloor n^\alpha\rfloor,\ g=n^a$ とし、$0<a<1-\alpha,\ 1\le k=O(n)$ とする。$S$ は高さ $H$ 以下の直線で合法な $k$ 点集合、$T_0=S\setminus\{y\}$ は一様な一点 $y$ を除いた配置である。$T=S,T_0$ のいずれに対しても、追加可能マス集合を $A$、$q=|A|/M,\ r=\max(q,1/g)$ とし、式中の $k$ は変えない。
+
+$x$ を通る対象直線を $i$ と書く。$N_i=|i\cap T|$ とし、$i$ 上の未占有マスのうち、$i$ 自身の制約だけを外せば追加できるものの数を $C_i$ とする。そこから $x$ を除いて数えたものを $C_i^x$ とし、
+
+\begin{equation*}
+m_i=C_i^x+|(T\setminus\{x\})\cap i|,\qquad
+ \eta=\frac{k}{Mr},\qquad z_i=\eta m_i,\qquad
+ b_i=\frac{\eta^2 m_i(m_i-1)}{2(1+z_i)}
+\end{equation*}
+と置く。$m_i$ に既存点を含めるのは、$i$ 上に一点を加えても $m_i$ が変わらないようにするためである。追加点が $x$ 以外なら候補が既存点に移り、$x$ ならどちらにも数えない。$i$ 上の他の候補に対する制約は変わらない。
+
+$0\le t\le1$ で
+
+\begin{equation*}
+\begin{aligned}
+ B_x&=\sum_{i\ni x}\mathbf{1}_{\{N_i=2\}},\qquad
+ D_t(x)=\sum_{i\ni x}\log(1+t b_i),\\
+ G_t(x)&=\mathbf{1}_{\{x\notin T\}}\,t^{B_x}e^{-D_t(x)},\qquad
+ \Lambda_x=D_1(x),\qquad Y_x=e^{-\Lambda_x}.
+ \end{aligned}
+ \tag{4.1}
+\end{equation*}
+$0^0=1$ とする。$G_0(x)=J_x$、$G_1(x)=\mathbf{1}_{\{x\notin T\}}Y_x$ である。$Y_x$ は占有済みのマスにも定義している。
+
+(3.2),(3.3) の下で重み付き期待値 $\mathbb E^* X=\mathbb E_k[\omega(S) X]$ を使う。ここで $\mathbb E_k$ は一様分布の期待値で、$\omega>0,\ \mathbb E_k\omega=1$、全ての合法な追加で $\omega(T_0+y)/\omega(T_0)=1+O(n^{-\Omega(1)})$ とする。また、任意の固定 $N>0$ に対し $\Pr^*(q(S)<3/g)=O_N(n^{-N})$ とする。以下 $\epsilon_n=n^{-\Omega(1)}$ は負の固定べきの上界を表し、定数倍や $L$ の固定べきの因子を吸収しても同じ記号を使う。$\Delta$ は $T_0$ に $y$ を加えたときの差である。
+
+{\bfseries 補題。} マスと配置の実関数 $P_x,K_x$ は一様に多項式以下で $|P_x|\le K_x$ とする。$q(T_0)\ge3/g,\ x\notin T_0,\ y\in A(T_0)\setminus\{x\}$ のとき
+
+\begin{equation*}
+|\Delta P_x|+|\Delta K_x|\le\epsilon_n K_x(T_0)
+ \tag{4.2}
+\end{equation*}
+を仮定する。各 $x$ に一様に、任意の固定 $N>0$ について
+
+\begin{equation*}
+\boxed{\displaystyle
+ \left|\mathbb E^* P_x\big(J_x-G_1(x)\big)\right|
+ \le n^{-\Omega(1)}\mathbb E^* K_x J_x+O_N(n^{-N}).}
+ \tag{4.3}
+\end{equation*}
+右辺の $J_x$ を $G_1(x)$ に替えてもよい。両テストを同時に $1/r$ 倍したものにも適用できる。
+
+\Needspace{5\baselineskip}\subsection*{4.2　一点を加えたときの変化}
+
+高さ $h$ の方向は $O(h)$ 個、各直線は $O(n/h)$ マスを含む。一つのマスを通る全対象直線の和集合は $O(nH)$ マスなので、追加によって変わる $A$ のマス数もこの範囲である。従って
+
+\begin{equation*}
+|\Delta\log r|\ll gH/n,\qquad
+ q(T_0)\ge3/g\ \Longrightarrow\ q(S)\ge2/g
+\end{equation*}
+が十分大きな $n$ で成立する。特に (4.2) は両テストを $1/r$ 倍した後も保たれる。
+
+$y\notin i$ のとき $m_i$ は減ることしかない。$i$ の原始方向を $d$、その高さを $h$ とする。消える候補 $w$ は $w-y=j e$ と書ける。ただし座標は整数で、$e$ は高さ $H$ 以下の原始方向、$j$ は零でない整数である。
+
+\begin{equation*}
+j\det(d,e)=\det(d,x-y)\ne0.
+\end{equation*}
+右辺の絶対値は $O(nH)$ なので $j$ の候補は $n^{o(1)}$ 通りである。実際、任意の $\delta>0$ に対し、大きい素数 $p$ では $u+1\le p^{\delta u}$、残る有限個の素数では $u+1\ll_{p,\delta}p^{\delta u}$ だから、正整数 $m$ の約数個数は $O_\delta(m^\delta)$ 以下である。$j$ を固定すると、$d$ が原始的なので $e$ の候補は $d$ の整数倍の間隔で並び、$O(H/h)$ 通りとなる。$y\in i$ なら $m_i$ は不変であるから、高さごとに二乗を足して
+
+\begin{equation*}
+\sum_{i\ni x}|\Delta m_i|^2
+ \le n^{o(1)}\sum_{h\le H}O(h)(H/h)^2
+ \le H^2 n^{o(1)},\qquad
+ \|\eta\,\Delta m\|_2+|\Delta\log r|\le\epsilon_n .
+ \tag{4.4}
+\end{equation*}
+最後に $\eta\ll g/n$ と $a+\alpha<1$ を用いた。
+
+$R_i=t b_i/(1+t b_i)$ と置くと $\sum_iR_i\le D_t$ であり、
+
+\begin{equation*}
+|\Delta D_t|+\sum_i|\Delta R_i|\le\epsilon_n(1+D_t).
+ \tag{4.5}
+\end{equation*}
+右辺は追加前の値である。これを示すため、まず $\eta$ を固定する。$\sqrt{t b_i}$ は $m_i$ を一つ増すごとに $O(\eta)$ 以下しか動かない。実際 $\sqrt{m(m-1)}$ の非負整数上での増分は2以下で、分母は非減少、比も非減少である。また
+
+\begin{equation*}
+s\longmapsto\sqrt{\log(1+s^2)},\qquad
+ s\longmapsto s/\sqrt{1+s^2}
+\end{equation*}
+は $s\ge0$ 上でともに Lipschitz 定数1である。前者には $\log(1+s^2)\ge s^2/(1+s^2)$ を使う。従って $\sqrt{\log(1+t b_i)}$ と $\sqrt{R_i}$ のベクトルの変化は、それぞれ二乗和ノルムで $O(\|\eta\Delta m\|_2)$ 以下。各成分は増えないので、平方の差に Cauchy–Schwarz を使うと変化の絶対値の和は $O(\epsilon_n\sqrt{D_t})$ である。次に $m_i$ を固定して $\eta$ を変える。$\log(1+t b_i)$ と $R_i$ の $\log\eta$ 微分はともに0以上 $2R_i$ 以下なので、各量の変化は相対誤差 $O(\epsilon_n)$ 以下である。これで (4.5) が従う。
+
+特に $D_t\le L^2$ なら $e^{-D_t}$ の変化は相対誤差 $\epsilon_n$ 以下であり、$D_t>L^2$ なら変更前後とも $e^{-D_t}$ は任意の負べき以下である。また
+
+\begin{equation*}
+D_t\le\sum_i b_i\le\tfrac12\sum_i z_i^2\ll (kg/n)^2 L
+ \tag{4.6}
+\end{equation*}
+が直線の長さの上界から従う。これらは全て $t$ に一様である。
+
+\Needspace{5\baselineskip}\subsection*{4.3　二種類の占有数変化}
+
+基点を固定して添字 $x$ を適宜省く。$0<t\le1$ で
+
+\begin{equation*}
+t\partial_t G_t=G_t\Big(B_x-\sum_iR_i\Big).
+\end{equation*}
+各直線について $\mathbf{1}_j=\mathbf{1}_{\{N_i=j\}}$ と略記し、
+
+\begin{equation*}
+\begin{aligned}
+ V_i&=\frac1{2(1+t b_i)},\qquad
+ U_i=t\eta(m_i-1)_+ V_i,\qquad H_i=\frac{U_i}{1+z_i},\\
+ \Phi^+&=\sum_i(2V_i\mathbf{1}_2+H_i\mathbf{1}_1),\qquad
+ \Phi^-=\sum_i(U_i\mathbf{1}_1+R_i\mathbf{1}_0)
+ \end{aligned}
+\end{equation*}
+と置く。$z_iH_i=R_i,\ U_i=R_i+H_i,\ 2V_i=1-R_i$ なので
+
+\begin{equation*}
+t\partial_tG_t=G_t(\Phi^+-\Phi^-).
+ \tag{4.7}
+\end{equation*}
+$\Phi^+$ の各項では直線上の一点を指定して取り除く。$\Phi^-$ では除く点を指定しない。この二通りで同じ主項が現れる。
+
+係数の変化を確認する。$m_i$ が固定なら $V_i,U_i,H_i,R_i$ は全て $\log\eta$ の変化に対し相対誤差 $O(|\Delta\log\eta|)$ 以下で変わり、零の項は零のままである。$\eta$ を固定して $m=m_i$ を減らすと、$U_i,R_i$ は増えず、
+
+\begin{equation*}
+|\Delta U_i|\ll U_i\,|\Delta m_i|/m_i,\qquad
+ |\Delta R_i|\ll R_i\,|\Delta m_i|/m_i .
+ \tag{4.8}
+\end{equation*}
+$m_i\le1$ では左右を零とする。実際、$m>1$ に対して
+
+\begin{equation*}
+U_i^{-1}=\frac{2}{t\eta(m-1)}+\frac{\eta m}{1+\eta m}
+\end{equation*}
+の導関数は $-2/(t\eta(m-1)^2)+\eta/(1+\eta m)^2<0$ である。$m'\le m$ に減らしたとき $V_i$ は増加するので $U_i$ は元の $(m'-1)_+/(m-1)$ 倍以上である。$R_i=U_i z_i/(1+z_i)$ にはさらに $m'/m$ を掛ければ下界になる。これで (4.8) を得る。
+
+\Needspace{5\baselineskip}\subsection*{4.4　直線上の一点を指定して除く}
+
+以下、$T_0$ の量に印を付けず、$S=T_0+y$ の量にプライムを付ける。$S$ を一様分布から取り $y$ を一様に除いたときの $T_0$ の法則に $\omega(T_0)$ を掛けた積分を $\mathcal E$ と書く。この参照測度の総質量は (3.2) より $1+O(\epsilon_n)$ である。$T_0$ を固定して $A(T_0)$ 上で一様に $y$ を取る期待値を $\mathbb E_y$ とすれば
+
+\begin{equation*}
+\mathbb E^* F(S,y)=\mathcal E\,\mathbb E_y\!\left[
+   \frac{\omega(S)}{\omega(T_0)}F(S,y)\right]
+\end{equation*}
+が成り立つ。左辺でも $S$ の下で $y$ は一様な既存点である。右辺の比は全ての合法な追加で $1+O(\epsilon_n)$。$q(T_0)\ge q(S)$ なので、$q(T_0)<3/g$ の部分の $\mathcal E$ に関する質量は任意の負べき以下である。以下は $q(T_0)\ge3/g$ で計算し、除いた部分は $O_N(n^{-N})$ に含める。多項式上界は重みの比を含む被積分関数にだけ必要である。
+
+$x\in T_0$ なら $G_t,G'_t$ はともに零なので $x\notin T_0$ とする。$N_i=0,1$ なら $i$ 上の候補は自身の制約を戻しても追加可能だから
+
+\begin{equation*}
+k\Pr_y(y\in i\setminus\{x\})=
+ \begin{cases}
+ z_i & (N_i=0),\\
+ \eta(m_i-1)&(N_i=1),\\
+ 0 &(N_i=2).
+ \end{cases}
+ \tag{4.9}
+\end{equation*}
+$y\in i\setminus\{x\}$ なら $m_i$ は不変で、他の基点直線の占有数も不変である。従って $t^{B_x}$ の倍率は $N_i=0$ では1、$N_i=1$ では $t$ となる。
+
+$S$ の任意の関数 $F(S)$ に対し
+$\mathbb E^*[N_i' F(S)]=k\mathbb E^*[\mathbf{1}_{\{y\in i\}} F(S)]$ である。$\Phi^{+\prime}$ の $2\mathbf{1}_{\{N_i'=2\}}$ と $\mathbf{1}_{\{N_i'=1\}}$ にそれぞれこの式を使い、その後で $T_0$ を条件とする。$y=x$ は $G'_t=0$ なので寄与しない。各項からまず占有数をくくり出す。例えば $2V_i^\prime\mathbf{1}_{\{N_i^\prime=2\}}=N_i^\prime V_i^\prime\mathbf{1}_{\{N_i^\prime=2\}}$ である。次に (4.9) と上記の倍率を掛けると、
+
+\begin{equation*}
+\begin{array}{c|c|c}
+ N_i\to N_i' & \text{追加後の係数} & \text{指定して除いた後の係数}\\ \hline
+ 1\to2 & 2V'_i & \eta(m_i-1)t V_i=U_i\\
+ 0\to1 & H'_i & z_i H_i=R_i
+ \end{array}
+\end{equation*}
+となる。ここでは係数と $e^{-D_t}$ の相対誤差に第4.2〜4.3節、$P$ の誤差に (4.2) を使い、重みの比も同時に1に替える。$D_t>L^2$ の場合は全係数が多項式以下なので無視できる。従って
+
+\begin{equation*}
+\mathbb E^*[P'G'_t\Phi^{+\prime}]
+ =\mathcal E[PG_t\Phi^-]
+  +O(\epsilon_n)\mathcal E[KG_t\Phi^-]+O_N(n^{-N}).
+ \tag{4.10}
+\end{equation*}
+この計算は二行を別々に扱っても成立する。特に第2行だけに $P=K$ で使い、$\sum_iR_i\le D_t$ を用いると
+
+\begin{equation*}
+\mathbb E^*\!\left[K'G'_t\sum_i H'_i\mathbf{1}_{\{N_i'=1\}}\right]
+ \le(1+O(\epsilon_n))\mathcal E[KG_t D_t]+O_N(n^{-N}).
+ \tag{4.11}
+\end{equation*}
+\Needspace{5\baselineskip}\subsection*{4.5　除く点を指定しない場合}
+
+今度は $T_0$ を固定して $y$ を自由に選び、$\Phi^{-\prime}$ の寄与を調べる。$y=x$ または $B_x$ が増えるには、$y$ が $x$ を通る対象直線の和集合に入る必要がある。その確率は $O(nH/|A(T_0)|)=O(gH/n)$ 以下。$y=x$ なら $G'_t=0$ であり、他の場合も $t^{B_x}$ は増えない。従って (4.2),(4.5) と重みの比の評価から
+
+\begin{equation*}
+\mathbb E^*[K'G'_t]=(1+O(\epsilon_n))\mathcal E[KG_t]+O_N(n^{-N}).
+ \tag{4.12}
+\end{equation*}
+各直線 $i$ の候補 $w$ が消えるにも、$y$ が $w$ を通る対象直線の和集合に入る必要がある。この確率も同じ上界を持つ。従って
+
+\begin{equation*}
+\mathbb E_y|\Delta m_i|\ll (gH/n)m_i .
+\end{equation*}
+(4.8) と $\eta$ の変化の評価から、$U_i,R_i$ のそれぞれについて、変化の絶対値の条件付き平均は元の値の $O(\epsilon_n)$ 倍以下である。従って $\Phi^-$ の占有数の指示関数を追加前の値に固定すれば、$P'G'_t$ を掛けた期待値は (4.10) と同じ主項と誤差になる。実際、$D_t\le L^2$ のとき $|P'G'_t|\le (1+O(\epsilon_n))KG_t$ であり、$P'G'_t$ 自体を $PG_t$ に替える誤差の条件付き平均も $O(\epsilon_n)KG_t$ 以下である。
+
+占有数の変更で元の項が消える費用も、各 $i$ について $\Pr_y(y\in i)\ll g/n$ なので同じ誤差に含まれる。新しい項が現れるのは $N_i=0$ から1になるときの $U'_i$ だけである。$y=x$ の寄与は零であり、$y\in i\setminus\{x\}$ なら $U'_i=(1+O(\epsilon_n))U_i$。(4.9) により新しい項の和の条件付き上界は、定数倍を除いて
+
+\begin{equation*}
+KG_t\sum_i z_i U_i/k
+ =KG_t\sum_i(1+z_i)R_i/k
+ \ll KG_t\big(1/k+g/n\big)D_t .
+\end{equation*}
+ここで $z_iU_i=(1+z_i)R_i$ と $m_i\le n$ を用いた。$D_t\le L^2$ なら (4.6) から
+
+\begin{equation*}
+D_t/k\le \sqrt{D_t}\,(\textstyle\sum_i z_i^2)^{1/2}/k
+ \ll (g/n)L^{3/2}
+\end{equation*}
+であり、小さい $k$ にも一様に使える。$D_t>L^2$ の部分は引き続き任意の負べき以下である。以上をまとめると
+
+\begin{equation*}
+\mathbb E^*[P'G'_t\Phi^{-\prime}]
+ =\mathcal E[PG_t\Phi^-]
+  +O(\epsilon_n)\mathcal E[KG_t(1+\Phi^-)]+O_N(n^{-N}).
+ \tag{4.13}
+\end{equation*}
+\Needspace{5\baselineskip}\subsection*{4.6　誤差の吸収と積分}
+
+$U_i=R_i+H_i$ なので
+
+\begin{equation*}
+\Phi^-\le D_t+\sum_i H_i\mathbf{1}_{\{N_i=1\}}.
+\end{equation*}
+この不等式を追加後に使う。右辺の第1項には $D'_t\le L^2$ とその補集合での指数減衰、第2項には (4.11) を用いると、(4.12) より
+
+\begin{equation*}
+\mathbb E^*[K'G'_t\Phi^{-\prime}]
+ \ll L^2\mathcal E[KG_t]+O_N(n^{-N}).
+\end{equation*}
+(4.13) で $P=K$ とし、右辺の誤差のうち $\mathcal E[KG_t\Phi^-]$ の $O(\epsilon_n)$ 倍を吸収すれば、
+
+\begin{equation*}
+\mathcal E[KG_t\Phi^-]\ll (1+L^2)\mathcal E[KG_t]+O_N(n^{-N}).
+\end{equation*}
+従って (4.10) と (4.13) を引くと主項は消え、(4.7),(4.12) から、再び $S$ の量をプライムなしで書いて
+
+\begin{equation*}
+\left|t\frac{d}{dt}\mathbb E^* P_xG_t(x)\right|
+ \le \epsilon_n\mathbb E^* K_xG_t(x)+O_N(n^{-N}).
+ \tag{4.14}
+\end{equation*}
+ここで $P_x,K_x,\omega$ は $t$ に依存しない。
+
+$t_0=n^{-B}$ とする。$B$ は必要な誤差精度に応じて十分大きく取る固定数である。$B_x\ge1$ なら $G_{t_0}(x)\le t_0$、$B_x=0$ なら $1-e^{-D_{t_0}}\le t_0\sum_i b_i$ だから、
+
+\begin{equation*}
+|G_{t_0}(x)-J_x|\le t_0(1+\sum_i b_i).
+\end{equation*}
+(4.6) とテストの多項式上界により、始点を $J_x$ に替える費用は所要の負べき以下にできる。
+
+$A_*=\sup_{t_0\le t\le1}\mathbb E^* K_xG_t(x)$ と置く。(4.14) で先に $P=K$ として、長さ $BL$ の $\log t$ 区間で積分すれば
+
+\begin{equation*}
+A_*\le \mathbb E^*K_x J_x+BL\epsilon_n A_*+O_N(n^{-N}).
+\end{equation*}
+積分前の負べきは一段強く取ればよい。$BL\epsilon_n=o(1)$ なので中項を吸収できる。一般の $P$ にも同じ積分を行い、この上界を代入すれば (4.3) が従う。最後に (4.3) を $P=K$ で用いて移項すれば、右辺の $J_x$ を $G_1(x)$ にも替えられる。\hfill\(\square\)
+
+\Needspace{7\baselineskip}\section*{5　基点の重みから得られる不等式}
+
+ここでは (4.3) を二回使う。$f\ge0$ とする。まず $P_x=f/r$、$K_x=C/r$ に使えば
+
+\begin{equation*}
+\mathbb E^* f\,\overline{G_1/r}=\mathbb E^* f+o(1) .                \tag{5.1}
+\end{equation*}
+実際、$\overline J/r=q/r\le1$ は (3.3) の例外を除けば1である。$f$ を $fz$ に替えた式も成立する。次に $P_x=f\Lambda_x/r$、$K_x=C(1+\Lambda_x)/r$ とする。$C$ は十分大きい定数で、(3.1) と第4節の $D_t$ の変化評価から (4.2) が成立する。ここで $G_1=\mathbf{1}_{\{x\notin S\}}e^{-\Lambda_x}$ に対し、$-v\log v\le1/e$ から点ごとに
+
+\begin{equation*}
+\frac{G_1(x)}r\Lambda_x\le z L\,\frac{G_1(x)}r+1/e.
+\end{equation*}
+先に $f=1$ とすれば、$X=\mathbb E^*\overline{J\Lambda/r}$ に対して (4.3),(5.1) により $X\le O(L)+n^{-\Omega(1)}(1+X)$ である。従って
+
+\begin{equation*}
+X=O(L),\qquad \mathbb E^*\overline{j\Lambda}=O(L).
+\end{equation*}
+この評価で一般の $f\ge0$ に戻ると、(4.3) の誤差は $o(1)$ になり、
+
+\begin{equation*}
+\mathbb E^* f\,\overline{j\Lambda}/L\le c_n\mathbb E^* fz+o(1).
+ \tag{5.2}
+\end{equation*}
+次に第2節の滑らかな比較密度 $w$ を質量 $b\in(0,2)$ で取り、$w_x=w(p_x)$ とする。$\overline w=b+O_w(1/n)$ である。$v=Y_x/r$、$u=w_x/\overline w$ として $u\log v\le u\log u+v-u$ を使うと
+
+\begin{equation*}
+\overline w\, zL-\overline{w\Lambda}
+ \le O_w(1)+\overline w\,(\overline{Y/r}-1).
+\end{equation*}
+占有済みのマスについて $0\le Y_x\le1$ なので、$\overline{Y/r}-\overline{G_1/r}=O(g/n)$ である。(5.1) より $\mathbb E^*\overline{Y/r}=O(1)$。従って両辺に $f/L$ を掛けて期待値を取り、(5.2) を使えば
+
+\begin{equation*}
+(b-c_n)\mathbb E^* f z
+ \le \mathbb E^* f\,\frac{\overline{(w-j)\Lambda}}L+o(1).
+ \tag{5.3}
+\end{equation*}
+この段階では $Y_x$ と $J_x$ が個々の配置で近いことを仮定していない。
+
+\Needspace{7\baselineskip}\section*{6　直線ごとの入れ替え}
+
+ここでは $k\ge1,\ k=O(n),\ H=\lfloor n^\alpha\rfloor,\ g=n^a,\ a+\alpha<1$ とする。対象直線 $\ell$ の占有数を $N_\ell=|S\cap\ell|$ とし、$C_\ell$ は $\ell$ 自身の制約だけを外したときにその上に追加できる未占有マスの数とする。基点 $x$ に依存する $z_i=\eta m_i$ と区別して
+
+\begin{equation*}
+F_\ell=\mathbf{1}_{\{N_\ell\le1\}},\qquad z_\ell=\eta C_\ell,\qquad
+ p(z)=\frac{1+z}{1+z+z^2/2},\quad m(z)=zp(z),\quad
+ \psi(z)=-\log p(z)
+\end{equation*}
+と置く。$F_\ell C_\ell=|A\cap\ell|$ である。
+
+一様な $k$ 点配置での期待値を $\mathbb E_k$ とし、$\mathbb E^* X=\mathbb E_k[\omega X]$ とする。$\omega$ はサイズ $k,k-1$ で定義した正の重みで、$\mathbb E_k\omega=1$、すべての合法な追加 $T_0\mapsto T_0+y$ で $\omega(T_0+y)/\omega(T_0)=1+O(n^{-\Omega(1)})$ とする。$\Pr^*(q<3/g)=O_D(n^{-D})$ が任意の固定 $D>0$ に対して成立し、$\mathbb E^*\overline{j\Lambda}=O(L)$ と仮定する。$f$ は一様有界なスカラー関数で、$q(T_0)\ge3/g$ での合法な一点追加による変化は一様に $n^{-\Omega(1)}$ 以下とする。次のいずれかを選ぶ。
+
+
+• $\mathcal B$ は対象直線の任意の確定部分族で、$\Psi=\psi$ とする。\par
+
+• $\mathcal B$ は一つの方向の直線族で、$\Psi=1$ とする。\par
+
+一様有界な任意の確定係数 $d_\ell$ について
+
+\begin{equation*}
+\mathbb E^*\!\left[\frac f n\sum_{\ell\in\mathcal B}
+  d_\ell z_\ell\{F_\ell-p(z_\ell)\}\Psi(z_\ell)\right]=o(1).
+ \tag{6.1}
+\end{equation*}
+さらに $\widetilde\Lambda_x=\sum_{\ell\ni x}\psi(z_\ell)$ とすると
+
+\begin{equation*}
+\mathbb E^*\overline{(j+1)|\Lambda-\widetilde\Lambda|}=o(1),
+ \qquad \mathbb E^*\overline{\Lambda+\widetilde\Lambda}=O(L).
+ \tag{6.2}
+\end{equation*}
+従って $\Lambda$ を $j$ や任意の一様有界な $w$ に対して積分するときも、期待絶対誤差 $o(1)$ で置き換えられる。
+
+例えば $\omega=r^\tau/\mathbb E_k r^\tau$ は $|\tau|=O(L)$ で重み比の条件を満たす。分母は両サイズで同じものを使い、全ての追加で $|\Delta\log r|\ll gH/n$ だからである。$\tau\ge0$ なら一様分布での下側の尾の上界は重み付け後も成立する。さらに一様分布で $\Pr(q<3/g)=O_D(n^{-D})$ が全ての $D>0$ で成立すれば、$\tau=1$ の重みと $q/\mathbb E_k q$ は多項式以下の量の期待値で任意の負べき以下の差しか生じない。実際、$r\ne q$ はこの例外に限られ、$\mathbb E_k q\gg1/g$ である。
+
+\Needspace{5\baselineskip}\subsection*{6.1　基点を外す費用}
+
+$x$ を通る $\ell$ を基点表記で $i$ と書く。$C_i^x$ は $C_\ell$ の候補から $x$ を除いた個数なので、$m_i=C_i^x+|(S\setminus\{x\})\cap\ell|$ と $C_\ell$ の差は絶対値で3以下である。$z_i=\eta m_i$ に対し
+
+\begin{equation*}
+\left|\log\left(1+\frac{\eta^2 m_i(m_i-1)}{2(1+z_i)}\right)
+             -\psi(z_\ell)\right|
+ \ll \eta\min(z_i,1)+\eta^2 .
+\end{equation*}
+実際、$m_i(m_i-1)$ を $m_i^2$ に直すときの対数内の差は $\eta z_i/(2(1+z_i))$ で、次に $\psi'(u)\ll\min(u,1)$ を使える。$m_i\ge2$ なら左辺の対数項自体が定数倍を除き $\min(z_i^2,1)$ 以上であり、$m_i\le1$ なら $z_i\le\eta$ である。$x$ を通る $O(H^2)$ 本について Cauchy–Schwarz の不等式を使うと、各項の絶対誤差の和は
+
+\begin{equation*}
+\ll \eta H\sqrt{\Lambda_x}+(\eta H)^2
+ \ll (gH/n)(1+\Lambda_x).
+ \tag{6.3}
+\end{equation*}
+$\overline j=c_n q/r\le c_n$ より (6.2) の $j$ を掛けた部分が従う。特に
+
+\begin{equation*}
+\mathbb E^*\frac1n\sum_\ell z_\ell F_\ell\psi(z_\ell)
+ =\mathbb E^*\overline{j\widetilde\Lambda}=O(L).
+ \tag{6.4}
+\end{equation*}
+ここでは $z_\ell F_\ell=n^{-1}\sum_{x\in\ell}j_x$ を使った。一方向のみで $\Psi=1$ とすると、対応する和は各配置で $\overline j$ に等しい。
+
+\Needspace{5\baselineskip}\subsection*{6.2　一本の直線での相殺}
+
+$B_0=B_3=0,\ B_1(z)=(1-p(z))\Psi(z),\ B_2(z)=m(z)\Psi(z)/2$ とする。$N=0,1,2$ の三通りを代入すると、$F=\mathbf{1}_{\{N\le1\}}$ について
+
+\begin{equation*}
+z(F-p(z))\Psi(z)=-N B_N(z)+z F B_{N+1}(z).
+ \tag{6.5}
+\end{equation*}
+$0\le B_i\le\Psi$ で、$z>0$ において
+
+\begin{equation*}
+(1+z)|B_i'(z)|\ll\Psi(z),\qquad z|\Psi'(z)|\ll\Psi(z).
+\end{equation*}
+これは $z\le1$ で $1-p(z),\psi(z)\asymp z^2,\ \psi'(z)=O(z),\ m(z)=O(z)$ となること、および $z\ge1$ で $|p'(z)|+|m'(z)|=O(z^{-2}),\ \psi'(z)=O(1/z)$ となることから分かる。従って $0\le z'\le(1+\delta)z,\ 0\le\delta\le1$ なら
+
+\begin{equation*}
+\begin{aligned}
+ |B_i(z')-B_i(z)|&\ll\Psi(z)\{\delta+(z-z')_+\},\\
+ |z'B_i(z')-zB_i(z)|+|z'\Psi(z')-z\Psi(z)|
+ &\ll\Psi(z)|z'-z|.
+ \end{aligned} \tag{6.6}
+\end{equation*}
+実際、$\Psi$ は非減少で $\Psi(2z)\ll\Psi(z)$、第一式で $z'>z$ なら $(z'-z)/(1+z)\le\delta$ である。
+
+一様な $S$ から一様な一点 $y$ を除いて $T_0$ を作る。この組の期待値を $\mathbb E$ とすれば、$T_0$ を条件として $y$ は $A(T_0)$ 上一様である。以下、無印は $T_0$ で、ダッシュは $S=T_0+y$ で評価し、両方で式中の $k$ を固定する。$T_0$ の参照測度は元の周辺分布に $\omega(T_0)$ を掛けたものとする。全ての手で $\omega/\omega'=1+O(n^{-\Omega(1)})$ なので
+
+\begin{equation*}
+\mathbb E\omega=1+O(n^{-\Omega(1)}),\qquad
+ \mathbb E[\omega\mathbf{1}_{\{q<3/g\}}]
+ \le (1+o(1))\,\Pr^*(q<3/g)=O_D(n^{-D}).
+\end{equation*}
+後者には $q'\le q$ を使った。従って $\omega$ や $\omega'$ 自体の大きさによらず、それらを掛ける前の量が多項式で抑えられれば、この例外の寄与は任意の負べき以下である。
+
+$q(T_0)\ge3/g$ を固定する。各マスを通る対象直線の和集合は高さ $h$ ごとに $O(h)$ 本、各 $O(n/h)$ マスを数えて $O(nH)$ マスに収まる。従って $q'\ge2/g$、$q/q'=1+O(gH/n)$ である。$gH/n,\ |\Delta f|,\ |\omega'/\omega-1|$ をともに抑える $\epsilon_n=n^{-\Omega(1)}$ を取れば、$P=\omega f$ に対して
+
+\begin{equation*}
+|\omega'-\omega|+|P'-P|\ll\epsilon_n\omega.
+\end{equation*}
+この段落以降、一本の直線について添字 $\ell$ を省略し、例えば $z=z_\ell(T_0)$ とする。$C'\le C$ なので $z'\le(1+O(\epsilon_n))z$ である。さらに
+
+\begin{equation*}
+k\Pr(y\in\ell\mid T_0)=zF,\qquad
+ \Pr(y\in\ell\mid T_0)\ll g/n .
+ \tag{6.7}
+\end{equation*}
+$y\in\ell$ の場合は自身の制約を外しているので、$\ell$ 上の他のマスは候補から消えず、$C-C'=1$ である。よって $(z-z')_+\le\eta\ll g/n$。
+
+一方、$y$ の位置を指定しないとき、$C$ に数えた各マスが消えるには、そのマスが $y$ 自身か、$y$ と同じ対象直線上にある必要がある。その条件付き確率は $O(nH)/|A(T_0)|=O(gH/n)$ 以下である。従って
+
+\begin{equation*}
+\mathbb E[C-C'\mid T_0]\ll\epsilon_n C,\qquad
+ \mathbb E[|z'-z|\mid T_0]\ll\epsilon_n z .
+ \tag{6.8}
+\end{equation*}
+(6.5) の第一項について、まず $S$ を固定して除く点を平均することにより
+
+\begin{equation*}
+\mathbb E[P' N'B_{N'}(z')]
+ =k\mathbb E[\mathbf{1}_{\{y\in\ell\}}P' B_{N'}(z')]
+\end{equation*}
+を得る。この等式を使った後に $T_0$ を条件とする。$y\in\ell$ なら $N'=N+1$ なので、(6.6), (6.7) より
+
+\begin{equation*}
+k\mathbb E[\mathbf{1}_{\{y\in\ell\}}P' B_{N'}(z')\mid T_0]
+ =P zF B_{N+1}(z)+O(\epsilon_n\omega zF\Psi(z)).
+\end{equation*}
+第二項については (6.6)–(6.8) から
+
+\begin{equation*}
+\mathbb E[P'z'F'B_{N'+1}(z')\mid T_0]
+ =P zF B_{N+1}(z)+O(\epsilon_n\omega zF\Psi(z)).
+\end{equation*}
+実際、$F=0$ なら両辺とも0である。$F=1$ なら $N',F'$ を $N,F$ に戻す費用は、変化が $y\in\ell$ の場合に限られ、各項が $O(\omega z\Psi(z))$ なので上の誤差に入る。これで主項が相殺する。
+
+同じ第二項の評価で $P$ を $\omega$ に、$B_{N+1}$ を $\Psi$ に替えると
+
+\begin{equation*}
+\mathbb E[\omega'z'F'\Psi(z')\mid T_0]
+ \ge(1-O(\epsilon_n))\omega zF\Psi(z).
+\end{equation*}
+従って誤差を足して元の $k$ 点分布に戻すと、(6.1) の左辺の絶対値は
+
+\begin{equation*}
+\ll\epsilon_n\mathbb E^*\frac1n\sum_{\ell\in\mathcal B}
+      z_\ell F_\ell\Psi(z_\ell)+O_D(n^{-D})
+\end{equation*}
+となる。(6.4) とその直後の一方向の等式により、これは $o(1)$ である。
+
+\Needspace{5\baselineskip}\subsection*{6.3　盤全体での置換}
+
+$v_\ell=|\ell|/n$ とすると $0<v_\ell\le1$ である。$0\le v\le1$ では絶対定数 $C_0$ に対して
+
+\begin{equation*}
+(v-m(z))\psi(z)\le C_0 v^3 .
+\end{equation*}
+上界だけを求めているので $m(z)<v$ としてよい。$m$ は増加し $m(2)>1$ なので $z<2$、さらに $p(z)\ge p(2)$ より $z\ll v$ であり、$\psi(z)\le z^2/2$ を使える。(6.1) を全対象直線で $f=d_\ell=1,\ \Psi=\psi$ として使えば
+
+\begin{equation*}
+\begin{aligned}
+ \mathbb E^*\overline{\widetilde\Lambda}
+ &=\mathbb E^*\overline{j\widetilde\Lambda}
+   +\mathbb E^*\frac1n\sum_\ell
+       (v_\ell-m(z_\ell))\psi(z_\ell)+o(1)\\
+ &\le O(L)+\frac{C_0}n\sum_\ell v_\ell^3=O(L).
+ \end{aligned}
+\end{equation*}
+最後は一方向で $\sum_{\ell\parallel d}v_\ell=n$、高さ $h$ で $v_\ell\le2/h$、方向数 $O(h)$ を使った。(6.3) の盤平均を取り、右辺の $O(gH/n)\mathbb E^*\overline\Lambda$ を吸収すれば $\mathbb E^*\overline\Lambda=O(L)$ となる。再び (6.3) より残る置換誤差も $o(1)$ であり、(6.2) を得る。\hfill\(\square\)
+
+\Needspace{7\baselineskip}\section*{7　変分不等式}
+
+$k/n=c_n\to s\in[0,2)$ とする。(3.2),(3.3) の下で $(\widehat\nu,z)$ の法則の任意の部分極限を $(\nu,z_*)$ と書く。ここでは極限法則をもつ確率変数を使っている。$\widehat\nu(Q)\le c_n$、$z\in[0,a]$ なので部分極限は存在する。以下を示す。
+
+\begin{equation*}
+\nu=\mu_s,\qquad
+ z_*\in\alpha\partial J(s)\quad(s>0),\qquad
+ z_*=0\quad(s=0)
+ \quad\text{ほとんど確実に}.                                     \tag{7.1}
+\end{equation*}
+\Needspace{5\baselineskip}\subsection*{7.1　容量}
+
+$\widehat\nu(Q)=c_n q/r$ だから、(3.3) より $\nu(Q)=s$。原始方向 $d$ を固定する。十分大きな $n$ では対象方向である。非負連続なコンパクト台の切片テスト $\varphi$ と $f\ge0$ に対し (6.1) をこの一方向で使う。$\ell\parallel d$ での切片を $b'_\ell=\pi_d(p_x)$ とすると
+
+\begin{equation*}
+\mathbb E^* f\int_Q\varphi(\pi_d(p))\,d\widehat\nu(p)
+ =\mathbb E^*\frac f n\sum_{\ell\parallel d}\varphi(b'_\ell)m(z_\ell)+o(1)
+ \le 2\mathbb E^* f\int_{\mathbb R}\varphi(b')\,db'+o(1).
+\end{equation*}
+$m(z)\le2$ と切片格子の間隔 $1/n$ を使った。$f$ に左の積分から $2\int\varphi$ を引いた正部分を選ぶと、その正部分の二乗平均が $o(1)$ である。(3.1) によりこの選択は許される。可算稠密なテストと可算個の固定方向を用いれば、$\nu$ はほとんど確実に (1.2) の全容量を満たす。
+
+\Needspace{5\baselineskip}\subsection*{7.2　三乗の上界と下界}
+
+第5節で用いた滑らかな質量 $b$ の比較密度 $w$ を固定し、$v_\ell=n^{-1}\sum_{x\in\ell}w_x$ とする。(6.2) により (5.3) の右辺は $\Lambda$ を $\widetilde\Lambda$ に替えてよい。直線ごとに分けると
+
+\begin{equation*}
+\overline{(w-j)\widetilde\Lambda}
+ =\frac1n\sum_\ell (v_\ell-z_\ell F_\ell)\psi(z_\ell).
+ \tag{7.2}
+\end{equation*}
+十分大きい固定 $h_0$ をとる。高さ $h\le h_0$ の部分で $f$ を掛けて期待値を取ると、(6.1) により $z_\ell F_\ell$ を $m(z_\ell)$ に替えられる。$v_\ell\le2-\delta_w/2$ であり、$m(z)\to2$ だから $(v_\ell-m(z))\psi(z)$ は上に有界である。これらの直線は $O_{h_0}(n)$ 本であるため、低い部分の寄与は上から $O_{w,h_0}(1)$ である。
+
+$h>h_0$ では $z_\ell F_\ell$ の $2/3$ だけを (6.1) で $m(z_\ell)$ に替え、残りの $1/3$ をそのまま引く。前半では $v=v_\ell=O_w(1/h)$ を用いて
+
+\begin{equation*}
+(v-\tfrac23m(z))\psi(z)\le v^3/6+O(v^4).
+\end{equation*}
+左辺が正なら $m(z)\ge z/(1+z)$ より $z=O(v)$ である。$m(z)=z+O(z^3)$、$\psi(z)=z^2/2+O(z^3)$ と $\max_{z\ge0}(v-2z/3)z^2/2=v^3/6$ を使った。(V4),(V5) から前半を $L$ で割って得る上界は $\alpha T(w)\mathbb E^* f+o(1)$ である。
+
+残りの $1/3$ には $0<\xi<\alpha$ として $n^\xi<h\le H$ の部分だけを使う。$R_\ell=h z_\ell F_\ell$ は (V3) の $R_\ell$ と一致する。$\psi$ の単調性より、引く量は $L$ で割った後
+
+\begin{equation*}
+\frac1{3nL}\sum_{\ell:\ n^\xi<h\le H}z_\ell F_\ell\psi(z_\ell)
+ \ \ge\ \sum_{\ell:\ n^\xi<h\le H}
+       \frac{2h^2R_\ell\psi(R_\ell/h)}{6nh^3 L}.
+\end{equation*}
+固定した非負連続テスト $B$ に対し、分子は一様に
+
+\begin{equation*}
+2h^2R_\ell\psi(R_\ell/h)\ \ge\
+ 3B_\ell^2R_\ell-2B_\ell^3-o(1)(1+R_\ell).
+\end{equation*}
+実際、$R_\ell$ が固定定数 $R_0$ 以下なら Taylor 展開と三乗の接線を使う。それより大きいときは $\psi(R_\ell/h)\ge\psi(R_0/h)$ を使い、$R_0^2>3\|B\|_\infty^2$ としておけばよい。空の切片を $R_\ell=0$ で補って (V3) を使うと、(5.3) は
+
+\begin{equation*}
+\mathbb E^* f\big\{(b-c_n)z-\alpha T(w)+(\alpha-\xi)\mathcal T_B(\widehat\nu)\big\}
+ \le o(1) .                                                       \tag{7.3}
+\end{equation*}
+\Needspace{5\baselineskip}\subsection*{7.3　極限}
+
+(7.3) の中括弧の正部分を $f$ に取れる。実際、$\mathcal T_B$ は固定した連続関数の積分と定数の和なので (3.1) を使える。従って正部分の二乗平均は $o(1)$ である。部分極限では、可算個の正の $\xi\downarrow0$、(V1) の可算個の $B$、各有理 $0<b<2$ で第2節の近似から選んだ比較密度列に同時に不等式が成立する。$B=0$ も含め、(V1) で上限を取ると $T(\nu)<\infty$ であり、$J$ の連続性も用いてほとんど確実に
+
+\begin{equation*}
+(b-s)z_*\le\alpha\{J(b)-T(\nu)\}\qquad(0<b<2).
+ \tag{7.4}
+\end{equation*}
+$s>0$ なら $b=s$ と容量制約から $T(\nu)=J(s)$、さらに (7.4) の左右の割線から (7.1) を得る。$s=0$ では $\nu=0$ であり、$J(b)=O(b^3)$ より $z_*=0$。これで (7.1) が従う。\hfill\(\square\)
+
+\Needspace{7\baselineskip}\section*{8　配置数の指数の決定}
+
+\Needspace{5\baselineskip}\subsection*{8.1　帰納法}
+
+定理1の仮定の下で
+
+\begin{equation*}
+\alpha J'_+(c)<a_0<a<1-\alpha
+\end{equation*}
+を選ぶ。目標の点数 $k=k(n)$ まで一様に
+
+\begin{equation*}
+Z_j>0,\qquad F_j/M=\mathbb E_j q\ge n^{-a_0}
+ \quad(0\le j\le k)                                                \tag{8.1}
+\end{equation*}
+となることを示す。$j=0$ では明らかである。もし無限個の $n$ で破れるなら、最初の失敗サイズを $l$ とする。(1.1) により $Z_l>0$ であり、$F_l$ の不等式が失敗している。
+
+$j\le l$ でサイズ $j\ge1$ の一様除去と (3.1) により、$D=C H/n$ として
+
+\begin{equation*}
+\Pr_j(q<t)\le n^{a_0}(t+D)\Pr_{j-1}(q<t+D).
+\end{equation*}
+実際、除去後の $q$ は高々 $D$ だけ増え、その法則には $q/\mathbb E_{j-1}q$ が掛かっている。$t=3/g$ から任意の固定回数 $r_0$ まで反復すると、一回の因子は $O(n^{a_0-a})$ 以下。$D=o(1/g)$ だからである。途中でサイズ0になれば確率は0である。よって任意の $N$ について $r_0>N/(a-a_0)$ とすれば (3.3) を得る。
+
+$l/n$ の部分極限を $s\in[0,c]$ とする。サイズ $l$ で $\omega=1$ として (7.1) を使うと、任意の $\alpha J'_+(c)<a_1<a_0$ について、$J$ の凸性から $z\le a_1$ が確率 $1-o(1)$ で成立する。$a_1<a$ なのでそのとき $q=r\ge n^{-a_1}$ である。従って $\mathbb E_l q\ge(1-o(1))n^{-a_1}>n^{-a_0}$ となり、矛盾する。これで (8.1) が従う。
+
+\Needspace{5\baselineskip}\subsection*{8.2　一段の比}
+
+$1\le j\le k,\ j/n\to s>0$ とする。(8.1) と直前の反復により一様分布で (3.3) が成り立つ。$\omega=r/\mathbb E_j r$ についても、(3.1) から (3.2) を満たし、重みが高々 $g$ なので (3.3) が成り立つ。$q/\mathbb E_j q$ を重みとした法則と後者との全変動距離は任意の負べき以下である。実際、$r\ne q$ は (3.3) の例外上だけであり、分母は (8.1) で下から抑えられる。
+
+一様分布で (7.1) を使うと任意の十分小さい $\epsilon>0$ に対して
+
+\begin{equation*}
+\mathbb E_j q\ge(1-o(1))n^{-\alpha J'_+(s)-\epsilon}.
+\end{equation*}
+他方、$q/\mathbb E_j q$ 倍の法則で確率 $1-o(1)$ により $q\le n^{-\alpha J'_-(s)+\epsilon}$ となる。その事象を $D$ とすれば
+
+\begin{equation*}
+(1-o(1))\mathbb E_j q\le\mathbb E_j[q\mathbf{1}_D]\le n^{-\alpha J'_-(s)+\epsilon}.
+\end{equation*}
+これで (1.5) が従う。確率収束だけから小さい平均の上界を出す際の問題を、二つ目の分布を使って回避した。
+
+\Needspace{5\baselineskip}\subsection*{8.3　総数と典型的な配置}
+
+(1.1) の対数を足すと
+
+\begin{equation*}
+\frac{\log Z_k}{nL}
+ =\frac{2kL-\log(k!)}{nL}-\frac1n\sum_{j=0}^{k-1}
+                         \frac{-\log(F_j/M)}{L}.                  \tag{8.2}
+\end{equation*}
+第一項は $c$ に収束する。第二項の各被加数は (8.1) により $0$ と $a_0$ の間にある。$j=\lfloor ns\rfloor$ とした階段関数を $s\ge k/n$ で0に延長する。$J$ は凸なのでほとんど全ての $s\in(0,c)$ で微分可能であり、その各点で被加数は $\alpha J'(s)$ に収束する。有界収束により第二項は $\alpha\int_0^c J'(s)\,ds=\alpha J(c)$ に収束する。これで (1.4) が従う。
+
+追加候補の測度は (7.1) と (3.3) により $\mu_c$ に弱く確率収束する。配置自身の測度について、任意の連続関数 $\varphi$ に対して $X(S)=k^{-1}\sum_{x\in S}\varphi(p_x)$ とする。一点の一様除去から
+
+\begin{equation*}
+\mathbb E_k X=\mathbb E\varphi(p_y),\qquad
+ \mathbb E_k X^2=\mathbb E[X(S)\varphi(p_y)].
+\end{equation*}
+右辺で $T_0$ の法則はサイズ $k-1$ で $q/\mathbb E_{k-1}q$ 倍したものだから、上の追加候補測度の収束はこの法則でも成立する。$T_0$ を固定した $\varphi(p_y)$ の条件付き平均は、有界で $a_\varphi=c^{-1}\int\varphi\,d\mu_c$ に確率収束する。よって第一式は $a_\varphi$ に収束する。第二式では $X(S)$ を $T_0$ の標本平均に $O_\varphi(1/k)$ で替えられる。その期待値も $a_\varphi$ に近づくので、第二式は $a_\varphi^2$ に収束する。可算稠密なテストを取れば所望の収束を得る。定理1の証明を終える。\hfill\(\square\)
+
+\Needspace{7\baselineskip}\section*{9　帰納法の範囲外での上界}
+
+\Needspace{5\baselineskip}\subsection*{9.1　追加候補が多い事象}
+
+$k/n\to s\in(0,2)$、$Z_k>0$ とする。この節では (8.1) を仮定しない。
+
+\begin{equation*}
+0<u<\min\{1-\alpha,\ \alpha J'_-(s)\}
+\end{equation*}
+なら、全ての固定 $N>0$ について
+
+\begin{equation*}
+\Pr_k(q\ge n^{-u})=O_N(n^{-N}) .                                  \tag{9.1}
+\end{equation*}
+実際、ある部分列で左辺が $n^{-B}$ 以上になると仮定する。$u<a<1-\alpha$ を選び、第3節の $r=\max(q,n^{-a})$ に対して
+
+\begin{equation*}
+\omega(S)=\frac{r(S)^L}{\mathbb E_k r^L}
+\end{equation*}
+を使う。$T_0$ 上にも同じ分母で定義する。(3.1) より一点追加による対数重みの変化は $O(LgH/n)=n^{-\Omega(1)}$ なので (3.2) を満たす。分母は少なくとも $n^{-B-uL}$ である。従って $u<v<\min\{a,\alpha J'_-(s)\}$ に対し
+
+\begin{equation*}
+\Pr^*(r\le n^{-v})\le n^{B-(v-u)L}.
+\end{equation*}
+右辺は任意の負べき以下であり、十分大きい $n$ では $3/g<n^{-v}$ だから (3.3) が成り立つ。特に $z<v$ が高確率で成立する。ところが (7.1) によれば全ての部分極限で $z_*\ge\alpha J'_-(s)>v$ となる。これは矛盾である。
+
+ここでは $\omega$ 自体は固定べきよりも大きくなり得る。第4節と第6節では例外の確率を重み付き法則で評価し、残りの項では一点の変更による重みの比だけを使った。この点が (9.1) で必要となる。
+
+\Needspace{5\baselineskip}\subsection*{9.2　密度で積分する}
+
+$q\le1$ と (9.1) から、$F_k=0$ なら左辺を無限大と約束して
+
+\begin{equation*}
+\liminf_n\frac{-\log(F_k/M)}{L}
+ \ge\min\{1-\alpha,\ \alpha J'_-(s)\}.
+\end{equation*}
+$k/n\to c$ として $Z_k>0$ の部分列だけを考えれば、$j<k$ では全て $F_j>0$ である。(8.2) の非負の被加数に Fatou の補題を使い、
+
+\begin{equation*}
+\limsup_n\frac{\log Z_k}{nL}
+ \le c-\int_0^c\min\{1-\alpha,\alpha J'_-(s)\}\,ds .
+\end{equation*}
+$J'$ は単調なので積分は $\min_{0\le b\le c}\{\alpha J(b)+(1-\alpha)(c-b)\}$ である。実際、被積分関数が $\alpha J'$ から $1-\alpha$ に移る場所を $b$ に取ればよく、片方だけの場合は端点を使う。これで (1.6) を得る。
+
+\Needspace{5\baselineskip}\subsection*{9.3　全方向への帰結}
+
+$J(0)=0$、$J(c)>0$、$J$ の連続性と単調性より、$d+J(d)=c$ には $0<d<c$ の唯一の解がある。$t\in\partial J(d)$ を取り、$\alpha=1/(1+t)$ とする。$t\ge J(d)/d>0$ なので $0<\alpha<1$ である。任意の $b\in[0,c]$ に対し
+
+\begin{equation*}
+\alpha J(b)+(1-\alpha)(c-b)
+ \ge\alpha\{J(d)+t(b-d)\}+(1-\alpha)(c-b)=c-d .
+\end{equation*}
+$b=d$ では等号となる。全方向で合法ならこの $\alpha$ でも合法なので、(1.6) より (1.7) が従う。定理2の証明を終える。\hfill\(\square\)
+
+(9.1) は追加可能なマスが多数残る配置の頻度を上から抑えている。追加可能なマスがごく少ない状態でどれだけ配置数が増減するかについては、同じ精度の下界は得ていない。従って (1.4) で $\alpha=1$ とした式は、本稿の定理の範囲を超える。
+
+\Needspace{7\baselineskip}\section*{付録　数値例の証明書}
+
+本体の二定理にこの付録は不要である。数値例には同梱の checks ディレクトリで Python 3.10 以上と符号付き128ビット整数を使える GNU C++17 により、アサーションを有効にして次を実行する。
+
+{\color{accent}\ttfamily python3 -B -S check.py\par}
+
+\Needspace{5\baselineskip}\subsection*{A.1　適用範囲}
+
+以下で $c=1.6,\ b=1.644999$ とする。格子状の試験密度二個と双対多項式二個によって
+
+\begin{equation*}
+1.128959<J(c)<1.129120,\quad J(b)<1.233680,\quad
+ J(1.171617)>0.4283838
+\end{equation*}
+を得る。$j=1.128959,\ U=1.233680$ と置く。第2節の $J^{1/3}$ の凸性から
+
+\begin{equation*}
+J'_+(c)\le \frac{3(J(c)^{2/3}U^{1/3}-J(c))}{b-c}
+ \le\frac{3(j^{2/3}U^{1/3}-j)}{b-c}<2.25873 .
+\end{equation*}
+二つ目は $27j>8U$ を使った単調性。最後は $27j^2 U<(3j+2.25873(b-c))^3$ を検算する。$0.30686\cdot3.25873<1$ なので (1.4) から本文の区間が出る。また $1.171617+J(1.171617)>1.6$ なので (1.7) の $d$ は $1.171617$ 未満である。
+
+\Needspace{5\baselineskip}\subsection*{A.2　上界の検算}
+
+この節の二つの試験密度の dat ファイルは、最初の行の $K,S$ に続いて $K\times K$ の整数 $a_{ij}$ を持つ。各セルの密度は $a_{ij}/S$ とする。検算では非負性、正方形の8対称性、最大値6以下を確認した。従って高さ $h=\|d\|_\infty\ge3$ の整数方向の射影密度は $6/h\le2$ 以下である。行と列は行和で調べる。残りは対称性により $d=(1,1),(2,1)$ だけでよい。
+
+座標を $[0,K]^2$ に拡大すると、$hy-x$ による射影の折れ点は整数であり、隣り合う折れ点の間で線形である。$hy-x=l$ での元の射影値は、整数 $i$ のうち $0\le i<K$ かつ $0\le i+l<hK$ のものについて、列 $i$、行 $\lfloor(i+l)/h\rfloor$ の整数値を足し、$SKh$ で割ったもの。この全数検査で全原始方向を扱える。
+
+三次積分は対称性から $(1,t)$ 一族の4倍でよい。拡大座標の切片 $b'=y-tx$ の折れ点は格子頂点の $j-ti$ である。順序が変わり得る傾きは分母 $K$ 以下の既約分数であるから、その Farey 分割の各区間で順序を固定する。区間端 $a/b<c/d$ について $bc-ad=1$、$b+d>K$ を検査する。端の間の既約分数の分母は $b+d$ 以上であり、抜けはない。
+
+折れ線 $SKt I_\mu(t,b'/K)$ の傾きの変化量は、各セルの左下と右上で $-a_{ij}$、右下と左上で $+a_{ij}$ である。これは一本の弦が長方形の辺を横切るときの水平幅の変化から従う。左端で値と直前の傾きを0として走査すれば、各頂点での値は $t$ の一次式となる。連続する折れ点の幅を $w$、両端の値を $u,v$ として
+
+\begin{equation*}
+P(t)=\sum w(u+v)(u^2+v^2),
+ \qquad \pi^2 T(\mu)=\frac1{K^4S^3}\int_0^1\frac{P(t)}{t^3}\,dt .
+\end{equation*}
+これは線形関数の三乗を区間積分した式である。各傾き区間の多項式は次数4以下であり、{\bfseries 頂点の順序をそのまま保って} $t=-2,-1,0,1,2$ を代入した整数値で復元できる。
+
+次数2の項だけが対数を生じる。正の端点 $x<y$ に対して $z=(y-x)/(y+x)\le1/3$ とし、
+
+\begin{equation*}
+0\le \log(y/x)-2\sum_{j=0}^{15}\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{33}}{33(1-z^2)}
+\end{equation*}
+を係数の符号に応じて使う。0を端とする区間では次数0,1,2の係数がすべて0であることを検査する。各区間の寄与は上に丸め、$\pi$ には Machin の公式の交代級数を用いる。chords.cpp の積和では $|u|,|v|<10^{11}$ を検査し、$|w|\le3K$ なので一項は符号付き128ビットに収まり、加算のオーバーフローも検査している。
+
+\texttt{pr1.60001.dat} の質量は $1.60000946$ 超で、質量を $1.6$ に比例縮小した後の $T$ は $1.129120$ 未満である。\texttt{pr1.645.dat} の質量は $1.644999$ 超で、縮小前の $T$ も $1.233680$ 未満である。
+
+\Needspace{5\baselineskip}\subsection*{A.3　下界の検算}
+
+$c>0$ とし、$\rho=\nu/c$ を確率測度とする。$T$ は4族の正規化切片密度の三乗を、傾き $0\le u\le1$ と切片 $b$ について積分して足し、$\pi^2$ で割った量である。$T(\nu)<\infty$ の場合だけ示せばよい。$X=2x_1-1,\ Y=2x_2-1$ と置く。傾きと切片を
+
+\begin{equation*}
+r=\frac{2u}{1+u},\qquad a=1-r/2,\qquad q=2a(b-b_{\rm center})
+\end{equation*}
+に変換する。$b_{\rm center}$ は盤の中心に対応する切片である。4族での $q$ は全体の符号と順序を除いて
+
+\begin{equation*}
+aX\pm (r/2)Y,\qquad aY\pm (r/2)X .
+\end{equation*}
+いずれも $|q|\le1$ であり、$du=dr/(2a^2)$、傾きを固定して $db=dq/(2a)$ となる。
+
+$C(r,q)$ を $q$ について偶な実多項式とし、$t_+=\max(t,0)$ と書く。次の二量を計算する。
+
+\begin{equation*}
+P(X,Y)=\frac14\sum_{\text{4族}}\int_0^1 C(r,q)\,dr,\qquad
+ H=\int_0^1\int_0^1 C(r,q)_+^{3/2}\,dq\,dr .
+\end{equation*}
+任意の実数 $C$ と $t\ge0$ について $t^3\ge3a^2 C t-2a^3 C_+^{3/2}$。これを $\rho$ の切片密度に適用し、切片の範囲 $|q|\le1$ で積分すると
+
+\begin{equation*}
+\frac{\pi^2 T(\nu)}{2c^3}
+       \ge 3\int_Q P(X,Y)\,d\rho(x)-2H .                       \tag{A.1}
+\end{equation*}
+実際、各族の線形項には $a^2 du=dr/2$ を用いる。定数項では $2a^3du\,db=dr\,dq/2$ となり、$q$ の偶性で正の側だけにできる。測度 $\rho$ 自身が面積密度を持つ必要はない。
+
+$T_i(\cos t)=\cos(it)$ で定まる Chebyshev 多項式を使い、
+
+\begin{equation*}
+P(X,Y)=\sum_{i,j}D_{ij}T_{2i}(X)T_{2j}(Y)
+\end{equation*}
+と展開する。4族を平均したため各変数で偶、かつ $D_{ij}=D_{ji}$ である。任意の実数 $m$ について
+
+\begin{equation*}
+M=m-\sum_{i,j\ge1}|D_{ij}|,\quad
+ A(t)=\left(\frac{m-D_{00}}2-\sum_{i\ge1}D_{i0}T_{2i}(t)\right)_+,
+ \qquad A_0=\int_0^1 A(t)\,dt .
+\end{equation*}
+$|T_i|\le1$ より $P(X,Y)+A(X)+A(Y)\ge M$。行・列の制約から $\int A(X)d\rho\le 2A_0/c$ であり、$Y$ についても同様である。従って
+
+\begin{equation*}
+\boxed{\displaystyle
+ J(c)\ge \frac{2c^2}{\pi^2}\{(3M-2H)c-12 A_0\}.}          \tag{A.2}
+\end{equation*}
+これは行と列の容量だけを使った下界である。
+
+
+次の三整数を $10^{12}$ で割ると、順に $M$ の下界、$A_0,H$ の上界になる。この付録の $M,H$ は盤のマス数や高さの記号とは独立に用いる。
+
+
+• \texttt{dual\_160.dat} は $1443009338383,33129736910,1360200563417$。\par
+
+• \texttt{dual\_low.dat} は $1333001302751,6102424230,1311023052400$。\par
+
+丸める前の有理数を (A.2) に入れ、Machin の公式の交代級数から $\pi^2<9.869604402$ として付録 A.1の下界を検算した。
+
+各ファイルの第1行は整数 $s,sm$、残りは整数行列 $p_{ij}$ であり、
+
+\begin{equation*}
+C(r,q)=\frac1s\sum_{i=0}^{16}\sum_{j=0}^{28}
+              p_{ij}T_i(2r-1)T_{2j}(q)
+\end{equation*}
+を表す。証明に必要な入力は上記の整数だけである。同じディレクトリで \texttt{python3 -B -S check.py} を実行すれば、次の計算を整数と分数のみで再現できる。
+
+
+1. $P$ を求めるには $C$ を単項式に直す。$r^l q^{2z}$ で、$i+j=z$ とすると、符号の平均で偶数次だけが残る。$X^{2i}Y^{2j}$ の係数に\par
+
+\begin{equation*}
+\frac12\binom{2z}{2j}
+       \sum_{t=0}^{2i}\frac{(-1)^t\binom{2i}{t}}{2^{t+2j}(l+t+2j+1)}
+\end{equation*}
+を加え、さらに $X,Y$ を交換した項も加える。これは二項展開して $r$ を積分した値である。$x^{2i}$ の $T_{2j}(x)$ の係数は $(1+\mathbf 1_{j>0})2^{-2i}\binom{2i}{i-j}$ なので $D_{ij}$ は有理数で計算できる。
+
+
+2. $A$ の正部分を取る前の多項式と $C$ を、それぞれ1変数および2変数の Bernstein 基底に直す。次数 $d$ では $B_i^d(t)=\binom di t^i(1-t)^{d-i}$ とし、$t^j$ の $B_i^d$ の係数は $\binom ij/\binom dj$ である。$i<j$ の項は0とする。係数は $1/s$ 単位で上に丸める。\par
+
+
+3. 区間を二等分するたび、係数列の隣接二項の平均を繰り返し、最初の列も含めて左端から順に並べた列を左半分の係数、右端から集めて逆順にした列を右半分の係数とする。これは Bernstein 基底への $t/2$ と $(1+t)/2$ の代入を二項展開したものである。平均を取るごとに $1/s$ 単位で上に丸める。操作がすべて非負係数の線形結合なので負の値があっても上界は保たれる。$A_0$ では $2^{10}$ 等分、$H$ では $q$ を $2^7$ 等分、$r$ を $2^6$ 等分する。\par
+
+
+4. 各小区間または小長方形で Bernstein 基底は非負で和が1、各項の積分は等しい。従って凸な非減少関数 $F$ を作用させた多項式の平均は、上に丸めた各係数に $F$ を作用させた値の算術平均以下である。$A_0$ には $F(t)=t_+$、$H$ には $F(t)=t_+^{3/2}$ を使う。後者で正の係数 $x/s$ に対しては $x(\lfloor\sqrt{xs}\rfloor+1)/s^2$ を上界とする。これらを全区間で平均して上記の上界を得る。\hfill\(\square\)\par
+
+\end{document}
