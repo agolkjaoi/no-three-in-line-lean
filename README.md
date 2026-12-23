@@ -1,5 +1,9 @@
 # No-three-in-line on the square grid
 
+**New research draft · 23 December 2026** — [Correlated thinning for the no-three-in-line problem](docs/research-notes/layered-15716/README.md) proposes $\lceil 1.5716n\rceil$ points for every sufficiently large $n$. It combines a 52-layer candidate filter with a compensated sweep. The claim relies on Alswek123's original angular bound and two probabilistic arguments in the draft. It is AI-generated, unrefereed and outside the existing Lean proof. [English PDF](docs/research-notes/layered-15716/layered.pdf) · [Reproduce the checks](docs/research-notes/layered-15716/README.md#reproduce-the-checks) · [日本語](docs/research-notes/layered-15716/README_JA.md)
+
+## Theorem 1.1 and the 1.55045 construction
+
 How many points can you choose from an $n\times n$ integer grid with no three on a straight line? In 1975, Hall, Jackson, Sudbery and Wild constructed sets of size at least $(3/2-o(1))n$. This **unrefereed, AI-assisted manuscript** now claims **at least $\lceil 1.55045n\rceil$ points for every sufficiently large integer $n$**, assuming its analytic reduction (Theorem 1.1). [1975 paper](https://www.sciencedirect.com/science/article/pii/0097316575900436) · [1.55045 proof and replay](docs/paper/triangle-155045/README.md) · [日本語](README_JA.md)
 
 The construction increases the density near the northeast corner and moves 36 cells to a final stage with a different arrival order. The exact mass is 1.550453205372615067… and the angular covers leave zero unresolved boxes. The earlier 1.54509 construction uses a single warped square-root clock. [Two-stage input and verification](docs/paper/triangle-155045/README.md) · [Earlier 1.54509 proof](docs/paper/warped-wavefront/README.md) · [1.517 certificate](docs/paper/wavefront-1517/README.md) · [Lean status](docs/FORMALIZATION_481.md)

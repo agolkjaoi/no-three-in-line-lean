@@ -1,5 +1,7 @@
 # AI use and attribution
 
+**23 December 2026.** The maintainer supplied a GPT-generated Japanese proof draft and checkers for the 1.571403580955275 construction. OpenAI Codex combined a previous 38-cell patch with a revised schedule, modified and ran the programs, checked derivations and wrote the [English paper and reproduction guide](docs/research-notes/layered-15716/README.md). The note credits Alswek123 for the upstream input and solver and Thomas Prellberg for the compensated sweep and local replay idea. The results have not received independent human review.
+
 This research and formalization have involved substantial use of OpenAI ChatGPT/Codex and AI reviews supplied by the project maintainer.
 
 AI systems contributed mathematical proposals and derivations, proof organization, numerical programs, exact-arithmetic checks, Lean definitions and proofs, build orchestration, documentation and review. Separate AI contexts reviewed portions of the work. These reviews are not independent human peer review and do not provide an additional formal guarantee.

@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-23 — A proposed 1.5716 bound via correlated thinning
+
+Added an [English research draft](docs/research-notes/layered-15716/layered.pdf) and [finite checks](docs/research-notes/layered-15716/README.md). The new computation covers 38 modified basis cells, three early layers, 17 subsequent time bands and the terminal region. The original angular bound remains external. No Lean claims or proof sources changed.
+
 ## 2026-12-07 — Two-stage corollary for 1.55045
 
 A rescaled warped wavefront, a northeast density increase and a final 36-cell triangular region give exact mass 4961450257192368217/3200000000000000000. All three geometric covers close. Under Theorem 1.1 of the unrefereed manuscript, this yields at least ceil(1.55045 n) points for every sufficiently large integer n. The release includes the input, proof and reproduction commands. [Two-stage corollary](docs/paper/triangle-155045/README.md)

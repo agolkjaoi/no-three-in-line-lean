@@ -1,7 +1,7 @@
 {
-  "scope": "All distributed files except this manifest, including the frozen Lean snapshot, manuscripts and corollaries, the wavefront density and verifier, and the finite-grid point sets and certificates. Excludes temporary build products.",
+  "scope": "All distributed files except this manifest, including the frozen Lean snapshot, manuscripts, research notes and their distributed finite checks. Excludes temporary build products and external inputs retrieved by the preparation scripts.",
   "snapshot_id": "2026-11-10-audited-2",
-  "publication_edition": "2026-12-09-analytic-reduction",
+  "publication_edition": "2026-12-23-layered-15716",
   "files": [
     {
       "path": ".gitattributes",
@@ -15,13 +15,13 @@
     },
     {
       "path": "AI_USAGE.md",
-      "bytes": 2691,
-      "sha256": "f4327ad574fcb84ce10a0f643d6876821841f35c8433224aa39488fc3d364b69"
+      "bytes": 3237,
+      "sha256": "7cd5fc346d079abcb562b22a4844827663a332fc0daaca1b6a25a52679f65c41"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 10345,
-      "sha256": "4f0cf86a8f12f60cae5bdd7f29be50e17d68d7636cdf4ea3f37cea8e1e7fe372"
+      "bytes": 10768,
+      "sha256": "c9199392332a82d85768e428ccd664041fb767b5810ca48cc58c002a033aaab2"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -11804,9 +11804,104 @@
       "sha256": "4d74d0081dbb2dbb5e09c5c3bb5c37f2d24daf863db3ddf44a375c1d7d074fef"
     },
     {
+      "path": "docs/research-notes/layered-15716/.gitattributes",
+      "bytes": 80,
+      "sha256": "e38e0b064ca01e6ac3ef3c609be2e21556af70188f5257c602c7a8080f4cfad5"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/.gitignore",
+      "bytes": 121,
+      "sha256": "7cf290dd4346f9ac679cc09ffba0bd2725d71ea23bccea4712f0a1f994054a2d"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/README.md",
+      "bytes": 5739,
+      "sha256": "ab1d93f55ece0e8a91be390553bf730f1a0beb0a152a0d9006252784e76c092b"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/README_JA.md",
+      "bytes": 2497,
+      "sha256": "4a4f0694dadc1a082e032d3d55c00fb7d7507831d8ea7461f898a64b64110c6c"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/audit.py",
+      "bytes": 6504,
+      "sha256": "9fc5b850079a2a76009508e781214444a464ffce50a8e412f964b19681d6b231"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/base/make_local.py",
+      "bytes": 916,
+      "sha256": "d0cedb6bd6a0ad6caf56dbded60c8edc5758aeaaf4829619aad89262f77dfc63"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/base/r2040000_500.log",
+      "bytes": 823,
+      "sha256": "3d0f6cc287dd735f3344aea2137ccfb45ce8de4b7bdabec214bd4d21617dc18f"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/base/r2040000_500.patch",
+      "bytes": 290,
+      "sha256": "bf5c00955a48aa947f9063811b6352c68b338e61836fde6d746fb7095434a99c"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/base/verify.py",
+      "bytes": 8435,
+      "sha256": "33958e7ee70be8518b6f853a307ed41b4a3f4761749a3813189e340b81b3694d"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/delta.dat",
+      "bytes": 83366,
+      "sha256": "21570e9a0bff132c650cf07fc95bcacd760ab20e1685cfe25fb1ec56ab8a3461"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/early.cpp",
+      "bytes": 7421,
+      "sha256": "37406d4e08d0f80e826d4875657de842cab9ece7d4b1a9c972134e1894e7bd98"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/evidence/patch.txt",
+      "bytes": 2483,
+      "sha256": "cbbfdf421675fa7e1df079620a0fe96e8871ee4f8de47013ce5befdd1cb81a14"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/evidence/replay.txt",
+      "bytes": 2644,
+      "sha256": "79fbb1778e21ae7f13b27dfc84769e6e1611fd871ea904a9be3c3753b8ba7f61"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/late.cpp",
+      "bytes": 12542,
+      "sha256": "07b4fe65c4d12ba09ceaa826024db1d8195aaceaa6c832b91d5014bf63f535ed"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/layered.pdf",
+      "bytes": 286161,
+      "sha256": "b79422cce8f919b0bd7049b04c2cbb41255b2fd43974662ef0d03613f0927e8e"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/layered.tex",
+      "bytes": 46670,
+      "sha256": "234e82688333262555e67ab3fde2c6c928d741393a171d10a770a4337b55df8f"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/original/delta.dat",
+      "bytes": 82341,
+      "sha256": "2c808e4eeeb1943b778f7610c53c90fa5fd5815428b5177aed7c71e790b0e67b"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/prepare.py",
+      "bytes": 2512,
+      "sha256": "f7aa3b41377bc612e695e059c454f3642200515925c25598940712b7fb028c0e"
+    },
+    {
+      "path": "docs/research-notes/layered-15716/verify.py",
+      "bytes": 6279,
+      "sha256": "b99c0967d8af1aec7be8daf43f41dacdc3c82c40aad6a1f6179eb87d6528201f"
+    },
+    {
       "path": "docs/research-notes/README.md",
-      "bytes": 1307,
-      "sha256": "0485a5de8101a0fc44e97f0e143857f20e8bbe99641b006f532969b799b91275"
+      "bytes": 1628,
+      "sha256": "09729b8f620bebb0eeefe9408a696999bf44feff8e6bef23db8cf5eb13aca416"
     },
     {
       "path": "docs/research-notes/second-followup/SECOND_FOLLOWUP_FOR_REVIEW_JA.txt",
@@ -45140,18 +45235,18 @@
     },
     {
       "path": "publication.json",
-      "bytes": 3632,
-      "sha256": "b23b067f8d60648265eede1fbdfad23bedfdbdff50f87f197a3cc92b65389735"
+      "bytes": 4271,
+      "sha256": "0959b0d412569c5e90f6a4568ab91ea636874e09027a9baa5bec47918c9cf588"
     },
     {
       "path": "README.md",
-      "bytes": 4957,
-      "sha256": "f4943050f36d98dc5f7552b4d3479e70735cc74e25e3aefc95f735b56833fd61"
+      "bytes": 5674,
+      "sha256": "3e0d6d3a6461bfcb0b20b1e21f04727d7ef278199a3e262a4dddb461a3bc2bf1"
     },
     {
       "path": "README_JA.md",
-      "bytes": 5442,
-      "sha256": "99d644e76cf7c29e73d7d68a2df1e8961b9b2899fdd24237604c86878e4051f9"
+      "bytes": 6079,
+      "sha256": "5482dd9642b24f3fb69e7d9ae6412fe3f13ea4cf07449f4eaa1d6336d1f8f568"
     },
     {
       "path": "scripts/build_snapshot.py",
@@ -45180,8 +45275,8 @@
     },
     {
       "path": "STATUS.md",
-      "bytes": 13309,
-      "sha256": "185c388d8774f4fcd40c6d608d5f6d272b4e7286ed0241c0be7d1d024e1a804a"
+      "bytes": 14012,
+      "sha256": "c6266cf340365d53eaebaf6225bbea024c79260dbb4d5628587697c689163226"
     }
   ]
 }

@@ -1,5 +1,11 @@
 # Mathematical, computational and formalization status
 
+## Correlated thinning for 1.5716 · 23 December 2026
+
+The [research draft](docs/research-notes/layered-15716/README.md) proposes a liminf bound of 1.5716078471716789… under the original ordinary160 angular bound (A). The [local patch](docs/research-notes/layered-15716/evidence/patch.txt) and [new angular and arithmetic tests](docs/research-notes/layered-15716/evidence/replay.txt) were replayed. The 14,536,936 original upstream triangle evaluations were checked at transcript level only. The two probability lemmas in Sections 3–10 are unrefereed mathematical arguments. Neither the candidate filter nor the site-dependent sweep is covered by the current Lean result.
+
+## Rectangular schedules
+
 Lean proves the manuscript's Theorem 1.1 for arbitrary admissible finite rectangular schedules, including fractional rates. The theorem gives legality, convergence of the expected output density to the continuum mass, and eventual existence for every fixed $c<A$. The $1.55045$ instance still needs its own geometric certificate and mass bound in Lean. [Formal theorem](NoThreeLine481/ManuscriptReduction.lean) · [Proof and build record](docs/FORMALIZATION_481.md#theorem-11-for-finite-rectangular-schedules)
 
 ## Wavefront corollary for 1.51501

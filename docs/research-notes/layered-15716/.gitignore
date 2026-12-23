@@ -1,0 +1,12 @@
+base/input/
+base/*.dat
+base/local
+base/local.cpp
+*.aux
+*.out
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+tmp/
+!base/r2040000_500.log

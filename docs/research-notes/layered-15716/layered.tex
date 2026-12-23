@@ -1,0 +1,518 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,xcolor,newtxtext,newtxmath,microtype,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{143652}
+\definecolor{sea}{HTML}{00635E}
+\hypersetup{allcolors=sea,pdftitle={Correlated thinning for the no-three-in-line problem},pdfauthor={agolkjaoi},pdfsubject={Unrefereed AI-generated research draft}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\textsc{No three in line}\quad / \quad Correlated thinning}
+\fancyhead[R]{\small\color{ink}Research draft \quad 23 December 2026}
+\fancyfoot[L]{\small\color{sea}agolkjaoi \quad / \quad AI-generated, unrefereed}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Directions}{\mathcal V}
+\newcommand{\diffMeasure}{\,\mathrm d}
+\newcommand{\absvv}[1]{\lvert#1\rvert}
+\newcommand{\topic}[1]{\par\smallskip\textbf{\color{ink}#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\src}[1]{\texttt{#1}}
+\begin{document}
+{\color{sea}\sffamily\bfseries\small DISCRETE GEOMETRY \quad / \quad COMPUTATIONAL NOTE}\par
+\vspace{4mm}
+{\fontsize{25}{28}\selectfont\bfseries\color{ink}Correlated thinning for the\\no-three-in-line problem\par}
+\vspace{2mm}
+{\large agolkjaoi}\hfill{\small 23 December 2026}
+\par\medskip
+\textbf{Abstract.}
+We propose a lower bound for sufficiently large square grids by choosing candidates in 52 layers before running a compensated sweep. A shared random affine function makes pairs of candidate events independent while a quadratic offset suppresses some collinear triples. Conditioning on the survival of a proposed site is essential. We quantify the saving in the contribution of high primitive directions and pay for it by allowing a different point-mass exponent in each layer. A finite check uses a signed density change on the ordinary160 grid of Alswek123. The claim depends on a specified external angular bound and the probabilistic arguments in this draft.
+
+\section{Claim and scope}
+Let \(F(n)\) be the largest cardinality of a subset of \(\{0,\ldots,n-1\}^2\) containing no three distinct points on a line. The input (A) in Section~\ref{sec:base} is the all-pivot angular bound for the original ordinary160 density and clock, at the pinned revision of \cite{ordinary}.
+\begin{theorem}[Proposed bound, conditional on (A)]
+\label{thm:result}
+With the finite comparisons specified below,
+\[
+ \liminf_{n\to\infty}\frac{F(n)}n\ \ge\
+ \frac{9860909703718526490723297607}{6274408543750000000000000000}
+ =1.5716078471716789\ldots .
+\]
+In particular \(F(n)\ge\lceil1.5716n\rceil\) for every sufficiently large integer \(n\).
+\end{theorem}
+
+The argument gives no practical starting value of \(n\). The exact ratio is a liminf bound. The strict rounding in the last assertion leaves room for the asymptotic losses.
+
+\topic{What changed}
+The candidate filter leaves the target mass unchanged in expectation. A surviving site becomes heavier, so its admissible risk decreases. For example, the first layer trades a point-mass exponent of one for 0.539. This makes the usual uniform mass assumption inapplicable. Filtering is useful here because a site that can afford the cost early in the order can reduce the risk of many later sites. The proof needs a simultaneous saving for different layers with only one choice of random variables.
+
+\topic{Evidence}
+Sections~\ref{sec:reduction}--\ref{sec:retire} give the mathematical argument. Sections~\ref{sec:base}--\ref{sec:final} describe the certificate. The programs check the finite inequalities. They rely on the original angular cover and do not verify the probability lemmas. The existing Lean result on rectangular schedules does not establish this construction.
+
+\topic{Authorship}
+The maintainer supplied a GPT-generated source draft and checks. In a user-directed session OpenAI Codex developed the modification, reviewed the derivations, ran the checks and wrote this English draft. There has been no independent human review. We make no priority claim.
+
+\pg{From a continuum design to the grid}\label{sec:reduction}
+Use a bounded nonnegative density \(g\) on the unit square, zero outside. An integer site \(u\) corresponds to \(p_u=(u+(1/2,1/2))/n\), with initial mass \(m_u^0=g(p_u)/n\). Sites of positive mass have a fixed total order. Densities are constant on finitely many polygons. Each layer, and its intersection with the predecessors of any pivot, has uniformly bounded polygonal complexity. Boundaries are allowed. The order here uses affine pieces and lexicographic tie breaking.
+
+Write \(L=\log n\). The height of a line is the infinity norm \(h\) of its primitive integer direction. For an array \(m\), put
+\[
+ A_\ell=\sum_{i\in\ell}m_i,\qquad
+ R_u(m)=\sum_{\substack{j\prec i\prec u\\j,i,u\ {\rm collinear}}}m_j m_i.
+\]
+For \(0<t<1\) use the four charts \(\Directions(t)=\{(1,t),(1,-t),(t,1),(-t,1)\}\). In a direction \(w\in\Directions(t)\), write \(J_p(f)=\int_\R f(p+r w)\diffMeasure r\), and use
+\[
+ \langle X,Y\rangle=\frac3{\pi^2}\int_0^1\sum_{w\in\Directions(t)} XY\diffMeasure t,\qquad
+ \K_p(f)=\langle J_p(f),J_p(f)\rangle.
+\]
+The variables \(t,w\) in each chord are implicit. Let \(J_i\) denote the chord of the part of \(g\) in layer \(i\) preceding the pivot \(p\).
+
+\topic{Discrete approximation}
+The mass on a line in one primitive direction of height \(h\) is \(J_p(f)/h+O(1/n)\) by counting an interval at a time. When summing squared masses over directions, the total error from the interval endpoints and the subtraction of same-site pairs is \(O(1)\). Lines of ties give only finitely many exceptional directions, also costing \(O(1)\). Each chord has bounded variation in \(t\), uniformly in \(p\). For fixed \(r\), membership in one convex polygon cuts out an interval in \(t\), and \(|r|\le1\) suffices. Products have the same property by boundedness. For these functions \(G\), Möbius inversion gives
+\[
+ \sum_{h\le X}h^{-2}\sum_{\substack{0<a<h\\(a,h)=1}}G(a/h)
+ =\frac6{\pi^2}\log X\int_0^1G(t)\diffMeasure t+O(1).
+\]
+Indeed the unrestricted inner sum is \(h\int G+O(1)\), and the errors are summable against \((1+\log d)/d^2\) in the divisor variable. Thus the unordered pair contribution of heights \(h>n^{1-s}\) for fixed \(0<s\le1\) is \(s L\K_p(f)+O(1)\). The factor \(1/2\) counts unordered pairs. Polarization gives the mixed terms, counting both layer orders.
+
+\topic{Criterion}
+Give each layer \(i\) an exponent \(0<\delta_i<1/3\), and put \(\alpha_i=1-2\delta_i\). For pivot layer \(v\) define
+\[
+ M_{v;ij}=\frac{\min(\delta_i,\delta_j)}{|\{v,i,j\}|},\qquad
+ {\cal R}_v(p)=\sum_{i,j}(1-M_{v;ij}+\eta)\langle J_i,J_j\rangle ,
+ \quad 0<\eta<\min_i\delta_i/3.
+ \tag{B}
+\]
+We need all full primitive line loads strictly below 2 and \({\cal R}_v(p)<\alpha_v\) on the positive support, both with uniform slack. The next two lemmas then give \(\liminf F(n)/n\ge\int g\).
+
+\pg{One random filter for all layers}\label{sec:filter}
+Set \(a=\max\delta_i,\ e=2a\). In the next lemma indices \(v,x,y\) are layer labels. For a pivot \(z\) in layer \(v\) define
+\[
+ d=\min(\delta_x,\delta_y),\qquad
+ \lambda_{v;xy}=
+ \begin{cases}
+ d& v=x=y,\\
+ d/2&|\{v,x,y\}|=2,\\
+ \max\{d/3,\min(d,\delta_v)/2\}&|\{v,x,y\}|=3 .
+ \end{cases}
+\]
+The last line keeps the stronger exponent during the proof. It can be weakened to \(d/3\) afterwards.
+\begin{lemma}[Correlated thinning]\label{lem:filter}
+Under the criterion in Section~\ref{sec:reduction}, with a fixed finite number of positive-exponent layers, one can choose masses of total \(n\int g+o(n)\) with \(m_z=O(n^{-\alpha_v})\), with the line slack preserved up to \(o(1)\), and with
+\[
+ A_\ell=O(h^{-1}+n^{-\theta}),\qquad
+ R_z(m)\le {\cal R}_v(p_z)L+o(L)
+\]
+uniformly on surviving sites, for some fixed \(\theta>0\).
+\end{lemma}
+
+\topic{Construction}
+Let \(q\) be the fixed number of layers. Choose distinct odd primes \(n^{\delta_j}\le p_j\ll_q n^{\delta_j}\) using Bertrand's postulate a bounded number of times. Here \(p_j\) denotes a prime, not a point in the square. Let \(P=\prod p_j\), and use independent uniform \(U,V_1,V_2,\Theta\) on \(\R/P\Z\). Define
+\[
+ W(z)=U+z\cdot V,\quad r_j=\frac{j^2}{2(q+1)^3+1},\quad
+ \Theta_j=j\Theta+r_j,\quad Q_j(z)=z_1^2-\nu_j z_2^2\bmod p_j
+\]
+where \(\nu_j\) is a quadratic nonresidue. Thus \(Q_j(D)\ne0\) for primitive \(D\). Write \(\T=\R/\Z\), \(R_j^*=n^{-\delta_j}\), and use the normalized interval density \(f_t(u)=\one_{\{\|u\|_{\T}\le t\}}/(2t)\). In layer \(j\) set
+\[
+ u_j(z)=\frac{W(z)-\Theta_j-Q_j(z)}{p_j}\pmod1,\qquad
+ m'_z=m^0_z f_{R_j^*/p_j}(u_j(z)).
+\]
+The multiplier is either zero or the reciprocal of the retention probability. Conditional on \(\Theta\), any two distinct sites have independent uniform \(W\)'s. Indeed a full-row-rank integer matrix gives a surjective torus homomorphism preserving uniform measure. The mass per layer has its original mean and variance \(O(n^e)\).
+
+\topic{Two levels of conditioning}
+Condition first on retaining a specified pivot \(z\). Then \(\vartheta=\Theta\bmod1\) is uniform and independent of the representative \(s_v=(W(z)-\Theta_v)\bmod1\) in \([-R_v^*,R_v^*]\), which is uniform there. Conditioning further on \(W(z),\Theta\) leaves \(V_1,V_2\) independent uniform. The variables \(D\cdot V\) for distinct unoriented primitive directions are pairwise independent and uniform. We use this pairwise independence for fluctuations across directions, then integrate the conditional means over the retained pivot phase. All probability estimates below are uniform in the choice of pivot.
+
+\pg{Direction estimates and reduction to small integers}
+\topic{Low directions}
+Choose \(a<\kappa<1-e\), and write \(H_0=n^\kappa\). For a fixed part of a line through the pivot, excluding the pivot itself, let \(C',C^0\) be its filtered and original masses. Given the pivot phase \(W(z),\Theta\), for \(h\le H_0\) we have
+\[
+ \E C'=C^0,\qquad \E|C'-C^0|^2\ll n^{e-1}L/h . \tag{1}
+\]
+To see this, work in one layer \(j\) and write \(t=R_j^*/p_j\). Parametrize two nonzero displacements as \(giD,gbD\) with \(g\ge1,\ 0<|i|\le b,\ i\ne b,\ (i,b)=1\). The orientation makes the larger displacement positive, with a fixed tie rule. Since \(D\cdot V/p_j\bmod1\) is uniform, the absolute covariance is at most
+\[
+ \sum_{l\ne0}\big|\widehat f_t(bl)\widehat f_t(-il)\big|
+ \ll \frac1{t\sqrt{b|i|}} .
+\]
+This follows from \(|\widehat f_t(k)|\ll(1+t|k|)^{-1}\) and Cauchy--Schwarz. With \(N=\lfloor n/h\rfloor\), summing over \(i\) costs \(O(1/t)\) per \(b,g\), and \(g\le N/b\). Add the \(O(N/t)\) diagonal contribution, multiply by \(O(n^{-2})\), then use Cauchy--Schwarz across the fixed layer set. This proves (1).
+
+Since \(C^0=O(1/h)\) and \(n^{e-1}H_0 L=o(1)\), the expected absolute difference of squares is \(o(h^{-2})\) uniformly. Summing over \(O(h)\) directions per height bounds the low-direction risk above by its old value plus \(o_{\Pr}(L)\), including the \(O(1)\) original diagonal cost.
+
+\topic{High directions}
+In any block of \(\lfloor1/(8R_j^*)\rfloor\) consecutive sites in a primitive direction, at most two sites pass layer \(j\)'s test. Otherwise take the first as \(z'\) and \(0<i<b\) as above. Then
+\[
+ b u_j(z'+giD)-i u_j(z'+gbD)-(b-i)u_j(z')
+ =ib(b-i)g^2 Q_j(D)/p_j\pmod1.
+\]
+Here \(gb<p_j\). The right side has distance at least \(1/p_j\) from an integer, the left at most \(2bR_j^*/p_j<1/p_j\). Consequently \(A'_\ell\ll n^{e-1}+n^a/h\). Above \(H_0\) the contribution per direction is uniformly \(o(1)\). Given the pivot phase, the sum of the conditional variances is at most \(o(1)\) times the sum of the conditional means by pairwise independence. We show below that the latter sum averages to \(O(L)\) over the retained pivot phase. Chebyshev then permits replacing the high-direction risk by its conditional mean up to \(o_{\Pr}(L)\).
+
+\topic{Weights}
+For the high directions let \(M_{ibg}\) denote the total original pair weight for fixed displacements \(giD,gbD\), in specified predecessor layers \(x,y\), summing over \(D\). Since \(H_0<h\le Y=n/(bg)\),
+\[
+ M_{ibg}\ll(bg)^{-2},\qquad \sum_g M_{ibg}\ll b^{-2}. \tag{2}
+\]
+We need a saving for small \(b\) and a near-unit average multiplier for larger \(b\).
+
+\pg{Two predecessors in the same layer}
+Write \(k=b-i>0\), \(x=y=j\), \(p=p_j\) and \(R=R_j^*\). Define
+\[
+ {\cal D}_{ib}(w)=\sum_{l\in\Z}
+ \widehat f_{R_x^*}(bl)\widehat f_{R_y^*}(-il)\exp(2\pi\mathrm i lw).
+\]
+This periodized convolution of two uniform intervals has mean one, support in \(\|w\|_\T\le bR_x^*+|i|R_y^*\), and supremum at most \(1+1/(2bR_x^*)\). Its series converges absolutely.
+
+\topic{A uniform upper count}
+When \(p\nmid g\), put \(\sigma=g^2Q_j(D)\bmod p\), which is nonzero. The portion of \(M_{ibg}\) in any one residue satisfies
+\[
+ M_{ibg}(\sigma)\le\frac{M_{ibg}+O(\omega_n(bg)^{-2})}{p-1},
+ \qquad \omega_n=o(1). \tag{3}
+\]
+Here uniformity in the pivot and the coefficients matters. In the \(D\)-plane the direction restrictions and constant weights can be partitioned into boundedly many polygons of diameter \(O(Y)\), including degenerate pieces. In a polygon of area \(S\), count a fixed nonzero vector modulo \(p\) by excluding only common prime factors \(\le\sqrt L\). Their product is \(n^{o(1)}\) and coprime to \(p\) for large \(n\). Inclusion-exclusion with boundary error for mesh \(pl\) gives an upper count
+\[
+ (6/\pi^2+O(L^{-1/2}))S/p^2+n^{o(1)}(1+Y/p).
+\]
+There are \(p+1\) vectors per nonzero value of \(Q_j\), by the norm map on the quadratic extension. The unrestricted primitive count is \(6S/\pi^2+O(Y\log(2Y))\) by Möbius inversion. Multiplying the residue bound by \(p-1\) leaves an excess at most
+\(O(Y^2/\sqrt L+Y\log(2Y)+n^{o(1)}(p^2+pY))=o(Y^2)\), since \(p\ll n^a\) and \(Y>n^\kappa\). Multiplication by the piece weights \(O(n^{-2})\) proves (3).
+
+\topic{Conditional multiplier}
+The two unit phases \(X,Y'\) obey \(bX-iY'=ku_j(z)+ibk\sigma/p\). Given \(Y'\), the \(b\) roots for \(X\) are equiprobable by coprimality. The expected multiplier product is therefore at most \(1+p/(2bR)\). The exceptional cases \(p\mid g\) or \(p\mid ibk\) cost \(O(1)\) in total by (2). For the first, summing \(g^{-2}\) saves \(p^{-2}\). For the second, \(b\ge p/2\) and there are \(O(1+b/p+b\one_{p\mid b})\) possible \(i\)'s per \(b\). The resulting bound is \(O((1+L)/p+1/(pR))\).
+
+For the rest apply (3), adding residue zero by positivity. As \(\sigma\) varies, the \(b\) roots combine into \(bp\) equally spaced roots since \(p\nmid ibk\). Equivalently, in the uniform residue average, multiplying both phases by \(p\) gives the uniform pair with relation \(b(pX)-i(pY')=kpu_j(z)\), with independent uniform choices of the two lifts. The lift-averaged interval density is \(f_R\). Thus the contribution is bounded by
+\[
+ \frac p{p-1}\big(M_{ibg}+O(\omega_n(bg)^{-2})\big)\,
+ {\cal D}_{ib}\big(k(W(z)-\Theta_j)\big). \tag{4}
+\]
+
+\pg{Mixed layers and the small-coefficient gain}
+\topic{Pivot in the same layer}
+If \(v=x=y=j\), the nonexceptional terms vanish for \(bR<1/4\) by the three-phase identity, since \(|i|+b+k\le4b\). For \(b\ge n^{\delta_j+\xi}\), the convolution in (4) is at most \(1+o(1)\). For \(1/(4R)\le b<n^{\delta_j+\xi}\) it is bounded, so this transition costs \(O(1+\xi L)\) by (2). This proves the claimed saving for \(v=x=y\). Below, \(\xi,\zeta>0\) are arbitrarily small fixed constants.
+
+\topic{Two different predecessor layers}
+If \(x\ne y,\ p_x\nmid gi,\ p_y\nmid gb\), the exact conditional expected multiplier product given \(W(z),\Theta\) is
+\[
+ {\cal D}_{ib}(w),\qquad w=kW(z)-b\Theta_x+i\Theta_y\bmod1. \tag{5}
+\]
+Indeed, given the fractional part of \(D\cdot V\), its integer part has independent uniform residues modulo \(p_x,p_y\). These average out the integer offsets and leave the two interval densities with radii \(R_x^*,R_y^*\). Integrating their product over the fractional part gives (5). The same \(w\) applies to (4) when \(x=y\ne v\).
+
+In all remaining cases,
+\[
+ w=m\vartheta+r+ks_v\bmod1,\qquad
+ m=kv-bx+iy,\qquad r=kr_v-br_x+ir_y .
+\]
+Here \(m=0\) requires three different labels. Then \(i/b=(x-v)/(y-v)\), hence \(b\le q\), and
+\(
+ r=b(x-v)(y-x)/(2(q+1)^3+1)
+\)
+is nonzero and has magnitude less than \(1/2\). This finite set of resonances cannot meet the support inequality for large \(n\), even for exceptional coefficients, by reducing both tests modulo one.
+
+If \(m\ne0\), the three integer linear forms on \(W(z),D\cdot V,\Theta\) given by the pivot and the two sites, before constant shifts, have determinant \(\pm gm\). Thus conditional only on pivot retention, the expected product is exactly one. By (2) the excluded divisibilities in (5) cost \(O(L/p_x^2+L/p_y^2+(1+L)(1/p_x+1/p_y))=o(1)\) in expectation. In all mixed cases the terms with \(|i|<\zeta b\) or \(n^{\lambda-\xi}\le b\le n^{\lambda+\xi}\) cost \(O(1+(\zeta+\xi)L)\) in expectation. This also supplies the \(O(L)\) mean used for high directions.
+
+\topic{Small coefficients}
+Set \(J=\lfloor n^{\lambda-\xi}\rfloor\), \(R_*=\max(R_x^*,R_y^*)=n^{-d}\). A surviving pair with \(b\le J\) requires \(\|w\|_\T\le2JR_*\). When \(x=y\ne v\) a union bound over \(k\le2J\) gives \(O(J^2R_*)\). When \(v\) equals just one predecessor label, \(R_v^*\le R_*\). There are \(O_q(J)\) nonzero \(m\)'s and finitely many \(r\bmod1\), so dropping \(ks_v\) by enlarging the interval gives the same bound. For three different labels use the better of \(O(J^3R_*)\) by counting \(i,b\), and \(O_q(J^2(R_*+R_v^*))\) by counting \(m,r\). In every case the bound tends to zero at the stated \(\lambda\).
+
+\pg{Large coefficients and simultaneous pruning}
+In a dyadic block \(B\le b<2B\), \(B\ge n^{\lambda+\xi}\), keep \(|i|\ge\zeta b\) and ignore the exceptional coefficients treated above. Blocks may be truncated. After summing over \(g\), (4) or (5) gives deterministic weights \(0\le c_{ib}\ll B^{-2}\). The excess in their unmodulated sum from (4) is \(O((1/p+\omega_n)L)=o(L)\) over all blocks. Consider
+\[
+ S=\sum_{i,b}c_{ib}({\cal D}_{ib}(w)-1),\qquad
+ |\widehat f_{R_x^*}(bl)\widehat f_{R_y^*}(-il)|
+ \ll_\zeta(1+BR_*|l|)^{-1}.
+\]
+Truncate at \(|l|\le n^5\). Using both factors gives an absolute error \(O_\zeta((B^2R_x^*R_y^* n^5)^{-1})=o(n^{-3})\). The expectation below is conditional on pivot retention.
+
+\topic{When \(\lambda=d/2\)}
+Fix \(s_v\) and use Parseval in \(\vartheta\). Each output frequency \(ml\ne0\) has \(n^{o(1)}\) possible factorizations by the divisor bound. For each fixed \(m\) there are \(O_q(B)\) pairs \(i,b\), since the two coefficients of this linear form cannot both vanish. Cauchy--Schwarz and the \(O(B^2)\) total pairs give
+\[
+ \E|S|^2\ll_\zeta n^{o(1)} B\, B^{-2}
+ \sum_{l\ne0}(1+BR_*|l|)^{-2}
+ \ll_\zeta n^{o(1)}B^{-2}R_*^{-1}.
+\]
+This is at most \(n^{-2\xi+o(1)}\).
+
+\topic{Three labels with \(\delta_v<d\)}
+Now \((m,k)\) determines \((b,i)\). For fixed \(m,l\), the sum in \(s_v\) has distinct frequencies \(lk\). Cover the interval of \(ls_v\) by full periods. Its normalized mean square is bounded by \(1+1/(2|l|R_v^*)\) times the sum of squared coefficients. Combining this with the divisor estimate in \(\vartheta\) gives
+\[
+ \E|S|^2\ll_\zeta n^{o(1)}B^{-2}
+ \left((BR_*)^{-1}+(R_v^*)^{-1}\right).
+\]
+The harmonic sum in the second term is absorbed by \(n^{o(1)}\). Using \(\lambda=\max(d/3,\delta_v/2)\) controls both terms by \(n^{-2\xi+o(1)}\). This is why the stronger rate was retained. Adding the \(L^2\) norms of \(O(L)\) blocks costs \(o(1)\).
+
+\topic{Finish of Lemma~\ref{lem:filter}}
+Take \(s=M_{v;xy}-\eta\) and choose \(\xi\) so \(\lambda-\xi>s\). Heights \(h>n^{1-s}\) force \(b\le n^s\). The preceding bounds and Markov's inequality, taking \(n\to\infty\) before \(\xi,\zeta\downarrow0\), remove this whole original height contribution up to \(o_{\Pr}(L)\). Section~\ref{sec:reduction} gives (B). For \(h\le H_0\), discard candidates on lines where \(A'_\ell>A_\ell^0+n^{-c}\), with \(0<c<(1-e-\kappa)/2\). The pivot costs \(O(n^{e-1})\). Summing (1) and Chebyshev over incident lines gives conditional removal probability \(O(n^{e-1+\kappa+2c}L)=o(1)\). Take \(\theta=\min(c,1-e,\kappa-a)\).
+
+Discard risk failures too, taking the error tolerance to zero sufficiently slowly. In fact, for a site with retention probability \(p\), the expected loss is \((m_z^0/p)p\Pr(\text{failure}\mid\text{retention})=o(m_z^0)\). No independence between failures is needed. The layer variances and Markov give a single realization with all losses \(o(n)\). Discarding mass only decreases risk. \hfill\(\square\)
+
+\pg{A compensated sweep with site-dependent thresholds}
+Write \(i,v,w\) for sites again. The argument extends the compensated sweep of Prellberg \cite{prellberg} to the heavier masses produced by Lemma~\ref{lem:filter}.
+\begin{lemma}[Sweep]\label{lem:sweep}
+Suppose fixed ordered masses have total \(O(n)\), with finitely many exponents \(\alpha_i\in(0,1]\), minimum \(\alpha_*>0\), and \(0<\chi<\alpha_*/4\). Suppose for sufficiently small fixed \(\epsilon>0\)
+\[
+ m_i\le Cn^{-\alpha_i},\quad A_\ell\le 2-\epsilon,\quad
+ A_\ell\le C(h^{-1}+n^{-\chi}),\quad
+ R_i\le(\alpha_i-2\epsilon)L . \tag{6}
+\]
+Then a random legal set has expected size \(\sum_i m_i-o(n)\).
+\end{lemma}
+
+\topic{Trials}
+Drop zero masses. Start \(W_v=1\), and try each live site with probability \(p_i=m_iW_i\), writing \(X_i\) for its inclusion indicator. For each future live site multiply its weight by
+\[
+ \frac{1-a_{vi}X_i}{1-a_{vi}p_i}.
+\]
+Choose a fixed \(H_1\) so that \(h>H_1\) implies \(A_\ell\le1/2\) for large \(n\). If line \(vi\) already contains a selected point, use \(a_{vi}=1\). With none, use \(1/2\) for \(h\le H_1\) and zero otherwise. A second selection kills all future live sites on that line, which proves legality.
+
+Drop weights reaching zero and retire those reaching \(n^{\alpha_v-\epsilon}\). Skipped trials have \(p_i=X_i=0\). Freeze a weight at removal, retirement, global stopping or just before its own trial, whichever comes first. Write \(Z_v\) for this frozen weight. By conditional mean one and a one-step overshoot bound,
+\[
+ p_i\le b_*=Cn^{-\epsilon},\qquad \E Z_v=1,\qquad Z_v\le 2n^{\alpha_v-\epsilon}.
+\]
+\topic{Stopping rule}
+For each line determined by two sites track its multiplier product \(F_\ell\) up to saturation, using \(F_\ell(i)\) immediately before trial \(i\). Stop after the first trial violating either bound
+\[
+ S_\ell=\sum_{i\in\ell,\ {\rm tried}}p_i/F_\ell(i)\le A_\ell+1/L,\qquad
+ Q_{vw}\le n^{-\epsilon/2}.
+\]
+Here \(Q_{vw}\) sums \(p_i\) over trials off line \(vw\) with \(v,w\) both future and live and \(a_{vi}a_{wi}>0\). For \(h\le H_1\), up to saturation \(F_\ell=(2-N_\ell)/(2-S_\ell)\), where \(N_\ell\) counts successes. This follows by substitution at every trial. Otherwise \(F_\ell=1\) until the first success, after which each failure decreases \(1/F_\ell\) by \(p_i/F_\ell(i)\). Thus at a trial \(1/2\le F_\ell(i)\ll_\epsilon1\). Each increment of \(S_\ell\) is at most \(2b_*\). Including the stopping trial we obtain
+\[
+ \sum_{i\in\ell}p_i\ll_\epsilon A_\ell+1/L,\qquad Q_{vw}\le2n^{-\epsilon/2}. \tag{7}
+\]
+
+\pg{Products and the probability of stopping}
+\topic{Mixed moments}
+For each of a fixed list of distinct sites choose in advance one factor
+\[
+ Y_v=Z_v,\quad p_v/m_v,\quad X_v/m_v,\quad
+ \text{or}\quad p_v/(m_vF_\ell(v))\qquad(v\in\ell).
+\]
+The last three are zero for skipped trials. The last factor omits the updates on one designated line. Let \(D_{vw}=1\) if neither factor omits line \(vw\), and zero otherwise. Then
+\[
+ \E\prod_vY_v\le
+ \exp\!\left(C'\sum_{v<w}\left[n^{-\epsilon/2}+
+ (A_{vw}+1/L)D_{vw}\right]\right). \tag{8}
+\]
+Here \(A_{vw}\) denotes the mass of line \(vw\). Track the factors from one, omitting designated line updates and zeroing factors requiring a skipped trial. Let \(r_i\) count future factors receiving a positive-coefficient update just before trial \(i\). Include those about to retire. For \(r_i\le1\) the product has conditional mean multiplier at most one. Otherwise it increases by at most \((1-p_i)^{-r_i}\le\exp(4p_i\binom{r_i}2)\). If the current factor becomes \(X_i/m_i\), only success contributes, and all future multipliers on success are at most one. Thus multiplication by \(\exp(-4\sum_i p_i\binom{r_i}2)\) gives a supermartingale. Apply (7) to each pair. This works also for a list of length growing with \(n\).
+
+\topic{Line monitor}
+Take \(k=\lceil L^3\rceil\) in the expansion of \(S_\ell^k\). Every distinct factor omits the common line. Repeated indices cost at most \(2b_*\) each with at most \(k\) choices. Thus
+\[
+ \E S_\ell^k\le\exp(O(k^2n^{-\epsilon/2}))(A_\ell+2kb_*)^k.
+\]
+Markov's inequality bounds the failure probability by \(\exp(-\Omega(L^2))\).
+
+\topic{Off-line monitor}
+Expand \(Q_{vw}^k\) for fixed \(k\). A trial \(i\prec v,w\) off \(vw\) costs \(p_i\) and requires a witness \(X_j\) with \(j\prec i\) on each line \(ui\) of height \(>H_1\), \(u=v,w\). Bound existence by a sum of indicators. Fix each full tuple first. Keep the first factor at each distinct site in tuple order, bounding later \(p\)'s by \(b_*\) and later \(X\)'s by one. By (8) the remaining expectation costs at most \(O_k(1)\) times the product of the distinct masses.
+
+Sum one trial group at a time. A repeated \(i\) costs \(O_k(b_*)\) including witnesses. For new \(i\), designate at each center the \(O_k(1)\) lines of height \(\le H_1\) or through a previously used site. On them use a sufficiently large constant \(B_{ui}=O_k(1)\) for the witness cost, elsewhere use \(B_{ui}=\sum_{j\prec i,\ j\in ui}m_j\). The two witness lines meet only at \(i\), so costs multiply. A repeated witness from an earlier group is charged to a designated line. Importantly
+\(\sum_{i\prec u}m_i B_{ui}\le R_u+O_k(1)=O_k(L)\).
+A nondesignated line above height \(n^\chi\) saves \(O(n^{-\chi})\), giving \(O_k(n^{-\chi}L)\) by the other center's sum. Otherwise each center offers \(O_k(n^{2\chi})\) lines, giving intersection cost \(O_k(n^{4\chi-\alpha_*})\). For \(\epsilon<\min(\chi,\alpha_*-4\chi)\) these bounds imply \(\E Q_{vw}^k=O_k(n^{-k\epsilon})\). Markov and a union bound over \(O(n^4)\) pairs and lines yield stopping probability \(O_A(n^{-A})\) for every fixed \(A\).
+
+\pg{Retirement and the use of the two lemmas}\label{sec:retire}
+\topic{Loss in the tilted measure}
+For site \(v\) use the probability measure \(Z_v\diffMeasure\Pr\). This is legitimate since \(\E Z_v=1\). Define
+\[
+ I_v=\sum_{\substack{j\prec i\prec v\\ j,i,v\ {\rm collinear}}}X_j p_i.
+\]
+The lines through \(v\) of height at most \(H_1\) are bounded in number, and each has bounded multiplier product until retirement. All other increases require a previous selection on the same line. A single log-increase is \(-\log(1-p_i)\le(1+O(b_*))p_i\). Thus retirement forces \(I_v\ge(\alpha_v-\epsilon-o(1))L\).
+
+For each fixed positive integer \(k\) we claim
+\[
+ \E[Z_v I_v^k]\ \le\ R_v^k+o(L^k). \tag{9}
+\]
+Expand the ordered list of pairs \((j,i)\). Handle repeated factors as for \(Q_{vw}\). Call a step exceptional if it repeats a site or creates any connection of height at most \(L^{1/4}\) among the new endpoints, previous endpoints and \(v\). For a list without exceptions (6) and (8) give a factor \(1+o(1)\) uniformly. Each step costs at most \(R_v\) in the deterministic sum.
+
+At an exceptional step with a repeated endpoint there are \(O_k(1)\) choices for the repeat and the other endpoint is confined to its line through \(v\). If both endpoints are new, one lies on one of \(O_k(L^{1/2})\) lines through an earlier endpoint or \(v\). Indeed if the short connection joins the new endpoints, their line already contains \(v\). Given the first new endpoint, the second is confined to its line through \(v\). Bounded line masses thus give \(O_k(1+L^{1/2})\) per exceptional step, even counting repeated factors by one. The global multiplier bound in (8) is \(O_k(1)\) for fixed \(k\). The total for lists with an exception is \(o(L^k)\), proving (9).
+
+The limiting upper bound on the tilted probability of retirement, uniformly over sites, is at most
+\[
+ \max_{\alpha\in\{\alpha_i\}}
+ \left(\frac{\alpha-2\epsilon}{\alpha-\epsilon}\right)^k.
+\]
+Take \(n\to\infty\) first, then \(k\to\infty\). Stopping also costs \(o(1)\) in this measure since \(Z_v\le2n\). A killed site has \(Z_v=0\), and at a live trial \(p_v=m_v Z_v\). Hence \(\E X_v=(1-o(1))m_v\) uniformly. Summing proves Lemma~\ref{lem:sweep}. \hfill\(\square\)
+
+\topic{How the finite tests are used}
+A design with slack in (B) and the full line bounds first yields the fixed thinned masses of Lemma~\ref{lem:filter}. All its \(o(L)\) risk errors are absorbed by the fixed slack for sufficiently large \(n\). With \(\chi<\min(\theta,\alpha_*/4)\), choose \(\epsilon\) small enough to retain (6). Lemma~\ref{lem:sweep} gives a legal set of expected size \(n\int g-o(n)\). Some outcome is at least as large as the expectation. The remaining task is to specify a single design with the claimed integral and to verify the strict inequalities.
+
+\pg{The basis table and the external input}\label{sec:base}
+\topic{Conventions}
+Set \(K=160\). Cell \((i,j)\) has \(i<Kp_1<i+1,\ j<Kp_2<j+1\), with zero-based indices. Densities vanish on cell boundaries and off the square. The first integer of \src{v160.dat} is \(K\), followed by \(K^2\) heights \(H^0\) and \((K+1)^2\) clock vertices, first coordinate outermost. Divide vertex values by \(10^6\) and interpolate affinely on each half-cell cut by the rising diagonal. This gives a continuous clock \(\tau\) with no constant triangle. The table, the clock and all modifications are symmetric under transposition.
+
+\topic{External input}
+Use the specific revision of Alswek123 \cite{ordinary} with
+\[
+ \gamma=\frac{25097652704}{25097634175},\quad f^0=\gamma H^0/10^5,\qquad
+ \K_p(f^0\one_{\{\tau\le\tau(p)\}})\le1\quad (f^0(p)>0). \tag{A}
+\]
+The original construction's numerical lower bound alone would not imply (A). The 32 sector summaries partition pivot positions. They report 14,536,936 triangle evaluations. Before the factor \(3\gamma^2/\pi^2\), the largest accepted bound on the sum of squared chords is \(1842323432599/560000000000\). The arithmetic checker verifies its rescaling, the recorded refinement counts and the acceptance inequalities. The original all-pivot cover remains external.
+
+\topic{Local modification}
+The file \src{base/r2040000\_500.patch} specifies triples of indices and signed increments. Add each increment also at its transpose when off the diagonal. This raises 22 entries and lowers 16, keeping all heights nonnegative and creating no new positive cell. The new table \(H\) has sum \(4\,015\,668\,928\), up by \(47\,460\). Put \(f=\gamma H/10^5\).
+
+The first possible change occurs at \(t_*=2.040646\), the minimum vertex time among modified cells. For \(\tau(p)\le t_*\) the earlier chords agree almost everywhere in direction. Equality at the cutoff can only affect a finite union of line segments. For the rest, use the integer enclosure of \cite{ordinary}, changing its initial work list while retaining its scoring rule. This restriction to affected pivots was suggested by \href{https://github.com/ThomasPrellberg/no-three-in-line-wavefront-certificate/tree/c6e3a84531843ae1889be87dad06ce40acc25dfb/prime-tail}{Prellberg's prime-tail note} for a different table. Start with 16 subdivisions per edge and 2,560 slope bins per chart. Keep each triangle with a vertex above \(t_*\), using symmetry. An affine function attains its maximum at a vertex, so these triangles cover every required pivot. Split unresolved triangles into four.
+
+The resulting 14,346 roots require 89,134 evaluations and 70,437 accepted leaves. At resolution \(N\) a score \(V\) bounds the unnormalized squared chord sum by \(V/(N10^{12})\), and acceptance requires \(303964 V<N10^{18}\). The largest accepted quotient is
+\[
+ \frac{6737639887238249}{2048000000000000}
+ <\frac{1842323432599}{560000000000}.
+\]
+Thus (A) holds also for \(f\). This is the only use of the external angular bound. The auxiliary patch check also prints a slightly increased multiplier from an earlier experiment. Only \(\gamma\) above enters the present construction.
+
+\pg{Mass redistribution and processing order}
+\topic{Signed correction}
+Set \(s=1.000475\), \(D=d_{ij}/10^5\) on each cell and \(g_0=sf+D\). Start with the GPT-generated integer correction \src{original/delta.dat}, whose sum is \(5\,261\,313\). In the two cells \((152,154),(154,152)\) that the patch emptied, replace \(-1\) by zero. In this intermediate table the axes of load below \(1.99\) are exactly indices 52 through 153. Restrict the next adjustment to positive cells of \(H\) with both indices in this range.
+
+Let \(t\) be the least of the cell's four clock values. Add the increment at the largest breakpoint \(\le t\), using zero for \(t<1\).
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Breakpoint &1.00&1.15&1.25&1.35&1.45&1.50&1.55&1.60\\
+Increment &190&140&100&80&70&60&48&30\\
+\midrule
+Breakpoint &1.65&1.70&1.75&1.80&1.85&1.90&2.00&\\
+Increment &20&14&5&0&\(-10\)&\(-15\)&\(-15\)&\\
+\bottomrule
+\end{tabular}
+\end{center}
+This changes 9,822 cells by a net \(465\,781\), producing \src{delta.dat}. We have \(H+d\ge0\), \(d=0\) when \(H=0\), and \(s\gamma>1\). Thus the support is unchanged relative to \(f\). Before the final scaling the mass is
+\[
+ A_0=\int g_0=\frac{s\gamma\cdot4\,015\,668\,928+5\,727\,096}{2\,560\,000\,000}
+ =\frac{7888708830073629015869}{5019526835000000000000}.
+\]
+
+\topic{Full lines}
+In cell coordinates write \(by=ax+c\), \(|a|\le b,\ (a,b)=1\). By symmetry this suffices. Divide the horizontal cell-coordinate integral by \(Kb\). For a nonhorizontal direction, overlap lengths are piecewise affine in \(c\), with knots at integer intercepts through grid vertices. Check all knots for \(1\le b\le4\), and use the maximum row sum for axes. For \(b\ge5\) the largest density divided by five suffices. The largest bound before final scaling is
+\(1003899821640652130143/501952683500000000000<1.999989\).
+The second implementation sums at subinterval midpoints between crossings for each integer intercept.
+
+\topic{Order and layers}
+Process \(E=\{\tau<0.915\}\) first, in increasing \(X+Y\) with \(X=Kp_1,\ Y=Kp_2\), then use increasing \(\tau\). Break ties lexicographically. The first three layers split \(E\) at \(X+Y=76,80\), assigning equality to the later layer. Put \(z_i=2000\delta_i\). These layers have \(z_i=461,273,143\).
+
+Split \([0.915,1.25)\) into 16 consecutive bands of width 0.020 and one of width 0.015, all left closed and right open. In each cell and band choose one integer \(z\in\{0,\ldots,48\}\) by Section~\ref{sec:credit}. For \(z>0\) use layer \(3+z\) with exponent \(z/2000\). For \(z=0\) or \(\tau\ge1.25\) use layer 52 with \(\delta_{52}=5\cdot10^{-8}\). Use \(\eta=10^{-8}\) throughout (B). Layer assignments are deterministic and precede the random choices.
+
+\pg{Certification of the first three layers}
+For an early pivot \(p\), define
+\[
+ B_p=\K_p\!\left(f\one_E\one_{\{X+Y<K(p_1+p_2)\}}\right).
+\]
+The correction is nonpositive throughout \(E\). Earlier sites belong to layers \(1,\ldots,v\) for a pivot in layer \(v\). The table gives certified \(B_p\le b_v\) and the coefficients used to convert this to (B).
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Layer & \(z_v\) & \(\delta_v\)&\(\alpha_v\)& \(b_v\)& \(\mu_v\)& Slack at \(g_0\), rounded down\\
+\midrule
+1&461&0.2305&0.539&0.699000&0.2304&0.000538355\\
+2&273&0.1365&0.727&0.802750&0.0960&0.000624354\\
+3&143&0.0715&0.857&0.902000&0.0510&0.000188518\\
+\bottomrule
+\end{tabular}
+\end{center}
+The matrices \((M_{v;ij}-\mu_v)_{i,j\le v}\) are positive definite by their leading minors. Thus \(\sum M_{v;ij}J_iJ_j\ge\mu_v(\sum J_i)^2\). The risk is at most \(s^2 b_v(1-\mu_v+10^{-7})\), where \(10^{-7}\) allows more error than \(\eta\).
+
+\topic{Ray enclosure}
+Except at a null direction, only the ray of decreasing coordinate sum is earlier. After exchanging axes and reflecting the minor coordinate if needed, the major coordinate decreases and the slope lies in \([l,l+1]/N\). Use cell units, with pivot box \([X,X+1]\times[Y,Y+1]\) divided by \(D_0\). In column \(i\le\lfloor X/D_0\rfloor\) take \(r=X-iD_0\), \(w=\min(D_0,r+1)\), and \(x'=i+u/D_0\), \(0\le u\le w\). Then
+\[
+ A+(l+1)u\le ND_0(y'+K)\le B-l(w-u),
+ \quad
+ \begin{aligned}
+ A&=(Y+KD_0)N-(l+1)(r+1),\\
+ B&=(Y+1+KD_0)N-l(r-w).
+ \end{aligned}
+\]
+These follow by bounding the ray equation at the endpoints. Integrate row heights starting from the lowest row at \(u=0\). Include a positive jump as soon as the upper envelope meets its boundary and a negative jump only when the lower envelope reaches it. Round each sum upwards. Overextending a ray at the pivot only adds nonnegative mass.
+
+\topic{Columns meeting the clock cut}
+For vertex values \(a,b,c,d\) in southwest, southeast, northwest, northeast order the two planes have gradients \((b-a,d-b)\), \((d-c,c-a)\) and common value \(a\) at the origin. The clock is their maximum if \(b+c\ge a+d\), their minimum otherwise. Intersect the candidate row with the two ray bounds. For each plane test whether its minimum over the available ordinate interval is below the cut. These are linear inequalities in \(u\). Use the intersection for a maximum or the hull of the union for a minimum, rounding outwards in units \(1/16384\). Sum each feasible interval length times its height. Subtract the smaller height on overlaps of adjacent intervals. This still dominates the pointwise maximum, since on each consecutive run one can charge every subtraction away from a maximal row.
+
+Divide the resulting bound by \(10^5 K D_0\), square, sum all bins and charts and multiply by \(0.303965/N>3\gamma^2/(\pi^2 N)\). Use the earliest possible layer for a box and \(N=80D_0\). The 965 starting cells give 14,810, 5,861, 8,502 and 6,500 tests at \(D_0=4,8,16,32\), respectively, with none unresolved at 32.
+
+\pg{Crediting earlier pairs in the later bands}\label{sec:credit}
+A pivot in band \([a,b)\) can count all of \(\tau<a\) as earlier. We take credit only on that set, omitting layer 52. Define
+\[
+ H^-_{ij}=H_{ij}+
+ \begin{cases}d_{ij}&d_{ij}<0,\\ \lfloor d_{ij}/s\rfloor& d_{ij}\ge0,\end{cases}
+ \qquad f_-=H^-/10^5,\qquad g_0\ge s f_-.
+\]
+Let \(u_i\) be the chords of those pieces of \(f_-\) in layer \(i\) before the time cut. Put
+\[
+ N_{ij}=2\min(z_i,z_j)+z_i\one_{i=j},\qquad
+ {\cal C}_p=\frac3{12000\pi^2}\int_0^1\sum_{w\in\Directions(t)}u^\top N u\diffMeasure t.
+\]
+The matrix is positive definite by the Gram matrix of \(\one_{[0,z_i]}\) and a positive diagonal. For every later pivot layer \(v\),
+\(s^2(M_{v;ij}-10^{-7})\ge N_{ij}/12000\).
+Indeed the number of distinct labels is at most two on the diagonal and three off it. The check enumerates all \(49\cdot51^2=127449\) cases. Thus (B) for \(g_0\) is bounded by the ordinary unfiltered risk minus \({\cal C}_p\). This bound does not require knowing the current layer in advance.
+
+\topic{Lower bounds without sampling chords}
+Parametrize unoriented directions modulo 4 by \(t=1+y/x\) for \(|x|\ge |y|\) and \(t=3-x/y\) otherwise, for displacement \((x,y)\). The four charts have measure \(\diffMeasure t\), with area element \(|r|\diffMeasure r\diffMeasure t\) for signed major coordinate \(r\). In bins of width \(1/B\), choose nonnegative integer test vectors \(h_j\) and write \(b_j=Nh_j,\ Q=\sum_j h_j^\top N h_j\). Let \(b(t)\) denote the bin value and \(\mathbf f\) the vector of credited densities. For \(Q>0\), Cauchy--Schwarz gives
+\[
+ \int_0^4 u^\top N u\diffMeasure t\ \ge\ \frac BQ
+ \left(\int_{[0,1]^2}\frac{b(t(z-p))^\top\mathbf f(z)}{\|z-p\|_\infty}\diffMeasure z\right)^2.
+\]
+If \(Q=0\) use zero. The trial vectors can vary by box. The program bins mass divided by distance at the center direction, smooths with adjacent bins, normalizes and floors. Only the displayed inequality is needed.
+
+\topic{Mass elements}
+Set \(U=4,\ V=64,\ P=KUV\). A mass element certifies at least \(h/[10^5(KU)^2]\) in a square of a given layer. For \(E\), split a cell into \(U^2\) squares, each into \(8^2\) pieces. Count pieces completely before the cutoff using vertex clocks. A crossing of a layer boundary bisects such a piece. For \(r\) half-pieces set \(h=\lfloor H^-r/128\rfloor\). In each later band count the \(r\) whole pieces of the \(32\times32\) cell subdivision whose four times lie in the closed band and set \(h=\lfloor H^-r/64\rfloor\) for the full cell. The denominators convert to the same mass unit. Times on boundaries have area zero.
+
+\pg{Uniform bounds for boxes of pivots}
+\topic{Lower enclosure}
+Use integer units \(1/P\). For a mass square and pivot box take their difference rectangle. Ignore it if it contains the origin. Otherwise a coordinate has fixed sign and the direction parameter lifts continuously to an interval of length at most four. Its extreme values occur at corners, by monotonicity of direction on each edge. Take the minimum \(b_{\min}\) of the relevant component over all bins from the lowest to the highest corner bin. Overly wide intervals may be discarded. If \(M\) bounds the largest infinity distance in the rectangle, its contribution inside the squared integral is at least \(b_{\min}\lfloor1000hV/M\rfloor/(10^8 KU)\). With \(A\) the sum of these numerators, \(\pi^2<9.87\) gives the integer lower bound
+\[
+ C=\min\left(100000,\left\lfloor
+ \frac{25000 B A^2}{987 Q(10^8 KU)^2}\right\rfloor\right)
+ \le 10^6{\cal C}_p .
+\]
+
+\topic{Signed upper enclosure}
+At a late pivot let \(F,D'\) be the chords of \(f,D\) up to its clock time. Earlier reordering inside \(E\) does not change these chords. By (A) transferred to \(f\), \(\|F\|\le1\) in the norm from Section~\ref{sec:reduction}. For each bin get \(0\le F_-\le F\le F_+\) and \(D'\le A\), reusing \(A\) for a signed step function. Then \(0\le sF+D'\le sF+A\), even for negative \(A\). For \(T\ge\|A\|^2,\ \rho>0\) and \(G\le\|\operatorname{dist}(A,[\rho F_-,\rho F_+])\|^2\),
+\[
+ \|sF+D'\|^2\le\min\left((s+\sqrt T)^2,\ s^2+T+s\left(\rho+\frac{T-G}{\rho}\right)\right).
+\]
+Expand \(\|A-\rho F\|^2\ge G\) for the second bound. No optimality of the choice of \(\rho\) is assumed.
+
+Bound the pivot time from both sides using the vertices of its intersections with clock triangles. A cell is certain if its latest time is below or equal to the lower bound, possible if its earliest time is at most the upper bound. In units \(10^{-5}\), use \(H\) on certain cells for the lower chord and \(H+1\) on possible positive cells for the upper, since \((\gamma-1)H<1\). Include positive corrections on possible cells and negative ones only on certain cells.
+
+\topic{Strip calculation}
+After reflection and axis exchange let the pivot box be \([X,X+u]\times[Y,Y+u]\) in units \(1/P\), \(w=UV\), and \(x=iw+v,\ 0\le v\le w\). In slope bin \([l,l+1]/N_0\) one has \(a+lv\le N_0(y+P)\le b+lv\) with
+\[
+ \begin{aligned}
+ a&=(Y+P)N_0+l(iw-X-u)+\min(0,iw-X-u),\\
+ b&=(Y+u+P)N_0+l(iw-X)+\max(0,(i+1)w-X).
+ \end{aligned}
+\]
+For \(l=0\) take row extrema. Otherwise integrate jumps as in the early enclosure, reversing the choices for lower bounds. The resulting chord bounds are rounded outwards to \(10^{-6}\) for \(F\) and upwards to \(10^{-7}\) for the correction. Integer division towards zero rounds a negative numerator upwards.
+
+\pg{The last comparisons}\label{sec:final}
+For squared norms use \(0.303963<3/\pi^2<0.303964\), verified by the alternating series in Machin's formula. Round \(T\) up and \(G\) down in units \(10^{-12}\). For \(G\), enclose both the scaled interval and signed correction outwards to \(10^{-6}\) before taking their distance. The program tries positive multiples of a rounded \(\sqrt T\), keeping the least upper bound. Denote the resulting integer upper bound in units \(10^{-12}\) by \(U_0\).
+
+\topic{Layer assignment}
+Divide each cell into four boxes. Among boxes that may meet the band, take the minimum of
+\[
+ m=C-\operatorname{trunc}\big((U_0-999995000000+999999)/10^6\big),
+ \qquad z=\min(48,\lfloor\min m/1000\rfloor).
+\]
+Truncation towards zero after the addition rounds the subtracted quantity conservatively. Here \(B=32,\ N_0=256\). The smallest margin over the 17 bands is 3,146. The test proves
+\({\cal R}_v(p)\le0.999995-z/1000\) at \(g_0\).
+Append only the positive-\(z\) mass elements of the completed band to the list for later pivots. Its length grows from 30,066 to 41,226.
+
+For \(\tau\ge1.25\) use \(z=0\) and bisect each unresolved box in each coordinate, starting from the whole square and using transposition symmetry. At depth \(d\) use \(B=4\cdot2^{\min(\lfloor d/2\rfloor,4)}\) and \(N_0=4B\) through depth 9, then \(N_0=512\) through depth 11. Exclude boxes with no possible positive pivot in the terminal region. All remaining boxes must satisfy \(U_0-10^6 C\le999995000000\). At depth 11 the last 56,988 boxes leave zero unresolved.
+
+\topic{Final dilation}
+Fix the assigned layers and order, and take \(g=r g_0\), \(r=1.0000024\). Line loads are linear and (B) is quadratic, so the largest line bound is below \(1.999994\). The early slack exceeds \(10^{-4}-(r^2-1)>10^{-7}\). For \(z>0\) the remaining slack is at least \(1-z/1000-r^2(0.999995-z/1000)>10^{-7}\). For layer 52 it is at least
+\[
+ 1-2\delta_{52}-0.999995r^2=1.000182400288\cdot10^{-7}.
+\]
+Take \(\kappa=0.4,\ c=0.02,\ \chi=0.01\), with \(a=0.2305,\ \alpha_*=0.539\). These satisfy the strict inequalities in the lemmas. Choose \(\epsilon>0\) sufficiently small, at most \(10^{-8}\). Section~\ref{sec:retire} gives the conclusion of Theorem~\ref{thm:result} with \(rA_0\). \hfill\(\square\)
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ordinary} Alswek123. \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/sweeps/ordinary160}{\emph{A lower bound of 1.568603294 for the no-three-in-line constant}}. Density, clock, angle solver and transcripts, revision \src{cd104994c78e}. See \src{Square.pdf}, pp.~6--9.
+\bibitem{prellberg} T. Prellberg. \href{https://arxiv.org/abs/2612.12629v1}{\emph{A discrete wavefront construction for the no-three-in-line problem}}. arXiv:2612.12629v1, Theorem 2 and Lemmas 3--4. We adapt the compensation and moment arguments.
+\end{thebibliography}
+\endgroup
+\end{document}

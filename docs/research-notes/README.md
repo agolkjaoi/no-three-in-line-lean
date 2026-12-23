@@ -1,5 +1,7 @@
 # Mathematical research notes
 
+[Correlated thinning and a proposed bound of 1.5716](layered-15716/README.md) uses 52 candidate layers followed by a compensated sweep. The draft depends on an external angular bound and unformalized probability arguments. [English paper](layered-15716/layered.pdf) · [Replay record](layered-15716/evidence/replay.txt)
+
 A 40 by 40 candidate for the asymptotic construction has exact mass 1.552030375. Its terminal capacities and eleven local angular bounds have been checked. Its whole-board angular cover is open. [Candidate and local verifier](warped-density-40/README.md)
 
 The December finite-grid note gives coordinates, independent exchange certificates and sharp bounds for nine two-ring unions. [Read the note and run its verifier](finite-exchanges/README.md)

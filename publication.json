@@ -1,6 +1,6 @@
 {
-  "edition": "2026-12-07-public-18-two-stage-155045",
-  "prepared_utc": "2026-12-07T00:02:55.160407+00:00",
+  "edition": "2026-12-23-layered-15716",
+  "prepared_utc": "2026-12-23T06:51:28.282869+00:00",
   "repository": "agolkjaoi/no-three-in-line-lean",
   "repository_url": "https://github.com/agolkjaoi/no-three-in-line-lean",
   "visibility": "public",
@@ -12,7 +12,7 @@
   "original_lean_source_files_unchanged": true,
   "publication_authorized_by_maintainer": true,
   "note": "See docs/FORMALIZATION_481.md for incremental Lean results and their explicit premises. The frozen source snapshot and the 481-phase manuscript bundle retain their own versioned records.",
-  "previous_edition": "2026-12-05-public-17-wavefront-corollary",
+  "previous_edition": "2026-12-07-public-18-two-stage-155045",
   "git_history": "The privacy-corrected history is retained. Author and committer use the approved GitHub noreply identity.",
   "final_target_proved_scope": "Lean proof of NoThreeLine.Target; not the status of the ordinary mathematical manuscript.",
   "manuscript": {
@@ -76,6 +76,18 @@
     "scope": "Every sufficiently large integer side, conditional on Theorem 1.1 of the unrefereed manuscript",
     "base_boxes": 100016588,
     "unresolved_boxes": 0,
+    "complete_lean_formalization": false,
+    "independent_human_peer_review": false
+  },
+  "layered_research_note": {
+    "directory": "docs/research-notes/layered-15716",
+    "exact_liminf_lower_bound": "9860909703718526490723297607/6274408543750000000000000000",
+    "status": "Unrefereed AI-generated conditional claim for all sufficiently large n",
+    "external_input": "Alswek123 ordinary160 angular bound (A), cd104994c78e1ee00438546f65556e89fe9f1cdb",
+    "probability_argument": "English research draft, Sections 3-10",
+    "local_patch_triangles": 89134,
+    "original_upstream_triangles_recomputed": false,
+    "terminal_unresolved_boxes": 0,
     "complete_lean_formalization": false,
     "independent_human_peer_review": false
   }
