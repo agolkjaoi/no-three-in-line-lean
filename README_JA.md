@@ -1,6 +1,8 @@
 # 正方格子の no-three-in-line 問題
 
-**2026年12月23日の研究稿**　[52層の候補選択と補償付き抽選](docs/research-notes/layered-15716/README_JA.md)を使い、十分大きいすべての $n$ で $\lceil 1.5716n\rceil$ 点を選べるという下界案を追加しました。Alswek123 の元の角度上界と新稿の確率論の議論が前提です。GPT生成の原稿をもとにCodexが構成と検算を進めた未査読稿で、既存のLean証明の対象外です。[英語PDF](docs/research-notes/layered-15716/layered.pdf) · [再計算手順](docs/research-notes/layered-15716/README.md#reproduce-the-checks)
+**2026年12月23日の研究稿**　[二重フィルタによる下界案](docs/research-notes/double-filter/README_JA.md)では、十分大きいすべての $n$ で、共線三点を含まないちょうど $\lceil1.57163016n\rceil$ 点の集合が少なくとも $n^{0.03312n}$ 個あると主張しています。[52層版](docs/research-notes/layered-15716/README_JA.md)を拡張したもので、Alswek123 の角度上界と両稿の確率論の議論が前提です。いずれもAI生成の未査読稿で、既存のLean証明の対象外です。
+
+[英語PDF](docs/research-notes/double-filter/double-filter.pdf) · [検算手順](docs/research-notes/double-filter/README_JA.md#検算方法) · [計算記録](docs/research-notes/double-filter/evidence/replay.txt)
 
 ## 定理1.1と1.55045の構成
 

@@ -1,0 +1,363 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{graphicx,amsmath,amsthm,booktabs,xcolor,newtxtext,newtxmath,microtype,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{143652}
+\definecolor{sea}{HTML}{00635E}
+\hypersetup{allcolors=sea,pdftitle={A double filter for the no-three-in-line problem},pdfauthor={agolkjaoi},pdfsubject={Unrefereed AI-generated research draft}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\textsc{No three in line}\quad / \quad A double filter}
+\fancyhead[R]{\small\color{ink}Research draft \quad 23 December 2026}
+\fancyfoot[L]{\small\color{sea}agolkjaoi \quad / \quad AI-generated, unrefereed}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Directions}{\mathcal V}
+\newcommand{\diffMeasure}{\,\mathrm d}
+\newcommand{\absvv}[1]{\lvert#1\rvert}
+\newcommand{\topic}[1]{\par\smallskip\textbf{\color{ink}#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\src}[1]{\texttt{#1}}
+\begin{document}
+
+{\color{sea}\sffamily\bfseries\small DISCRETE GEOMETRY \quad / \quad COMPUTATIONAL NOTE}\par
+\vspace{3mm}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}A double filter for the\\no-three-in-line problem\par}
+\vspace{2mm}
+{\large agolkjaoi}\hfill{\small 23 December 2026}\par
+\medskip
+How many points can we keep in an \(n\times n\) integer grid without any three on one line? The first points in a sweep face few obstructions. We impose a second randomized test on a small initial region. This makes the surviving candidates there heavier, but reduces the contribution of pairs from that region to the risk at later sites.
+
+\section{Two conditional bounds}
+Write \(F(n)\) for the maximum size of a legal set and \(N(n,k)\) for the number of such subsets of size \(k\), with no ordering of the points. Put
+\[
+ m_*=\frac{78888397687207421244749920636938973466837}
+ {50195268350000000000000000000000000000000}
+ =1.571630161176485\ldots .
+\]
+\begin{theorem}[Proposed, conditional on the angular input]
+Under the ordinary160 angular bound (A) of \cite[\S11]{base}, with the local patch and finite checks described below, we obtain
+\[
+ \liminf_{n\to\infty}F(n)/n\ge m_*,
+ \qquad N(n,\lceil1.57163016n\rceil)\ge n^{0.03312n}
+\]
+where the counting inequality holds for all sufficiently large integers \(n\).
+\end{theorem}
+\begin{center}
+\includegraphics[width=.87\linewidth]{regions.pdf}\par
+\small\color{ink}The same \(160\times160\) grid in all three panels. The first panel uses cell centers. The proof splits cells at the actual boundaries.
+\end{center}
+
+\topic{Scope}
+This unrefereed extension uses the probability arguments and computation in \cite{base}. We give a shorter proof specialized to these parameters. The software checks finite inequalities. The upstream angular cover remains an input. The two claims are outside the repository's Lean theorem. We give no effective threshold for \(n\).
+
+\pg{What the second test changes}
+Use the order and polygonal conventions of \cite[\S\S2,12]{base}. The density \(f\) on the unit square is nonnegative, bounded and constant on finitely many polygons. The initial mass of grid site \(z\) is \(f((z+(1/2,1/2))/n)/n\). Each part of the density restricted to the predecessors of any given pivot has uniformly bounded polygonal complexity. Write \(J_i(w)=\int_{\R} f_i(p+rw)\,dr\) for the chord at pivot \(p\) through its predecessors in part \(i\). Use
+\[
+ \langle J_i,J_j\rangle=\frac3{\pi^2}\int_0^1
+ \sum_{w=(1,\pm u),(\pm u,1)}J_i(w)J_j(w)\,du .
+\]
+The squared norm is the leading coefficient of unordered pair risk in units of \(L=\log n\). For a mixture the two orders of different parts both occur.
+
+\topic{Parameters}
+There are 112 labels. Split the first layer into an initial part \(A\) and its remainder \(B\), both retaining label 1. Let \(\ell(i)\) be the label of part \(i\). Take
+\[
+ d=\delta_1=.2305,\quad t=.1633,\quad a=d+t=.3938,\quad
+ 0<\delta_j\le d,\quad \eta=10^{-8}<\min_j\delta_j/3 .
+\]
+The cost exponent is \(\beta_A=a\), and \(\beta_i=\delta_{\ell(i)}\) elsewhere. The budget of a pivot in part \(v\) is \(\alpha_v=1-2\beta_v\). Our coefficient for a pair of predecessors is
+\[
+ M_{v;ij}=
+ \begin{cases}
+ (d+t)/3 & i=j=A,\ \ell(v)\ne1,\\
+ \min(\delta_{\ell(i)},\delta_{\ell(j)})/|\{\ell(v),\ell(i),\ell(j)\}|&
+ \text{otherwise}.
+ \end{cases}
+\]
+For an external pivot the \(AA\) saving rises from \(d/2=.11525\) to
+\((d+t)/3=.1312666\ldots\). The \(AB\) and \(BB\) savings stay at \(d/2\). At an internal pivot the saving is \(d\) for all three pairs. Only \(A\) pays the additional cost \(2t\) in its own budget.
+
+\topic{Sufficient conditions}
+Require all full line integrals with primitive integer velocity to be strictly below 2 and, on the positive support, require
+\[
+ {\cal R}_v(p)=\sum_{i,j}(1+\eta-M_{v;ij})\langle J_i,J_j\rangle<\alpha_v .
+ \tag{1}
+\]
+Both inequalities must hold with uniform slack. Sections 3--9 justify (1). Sections 9--11 specify the design. Section 12 counts outputs and Sections 13--14 describe the finite enclosures.
+
+\pg{Random phases and conditioning}
+Choose distinct primes \(p_j\asymp n^{\delta_j}\) and \(q\asymp n^t\) from disjoint fixed-factor intervals with lower endpoints at least the respective powers of \(n\). Choose \(p=p_1\) and \(q\) independently and uniformly among the primes in their intervals. Put \(X=n^d,\ Y=n^t,\ P=XY\). Each interval for these two primes contains at least \(Xn^{-o(1)}\) or \(Yn^{-o(1)}\) primes by the prime number theorem.
+
+\topic{The tests}
+On the circle of circumference \(\prod_j p_j\) take independent uniform \(U,V_1,V_2,\Theta\). For each \(j\), choose an independent uniform anisotropic homogeneous binary quadratic form \(Q_j\) modulo \(p_j\). This means \(Q_j(x)\ne0\) for all nonzero vectors modulo \(p_j\). Set
+\[
+ W(x)=U+x\cdot V,\qquad \Theta_j=j\Theta+j^2/(2\cdot113^3+1).
+\]
+In label \(j\) require \(\|W(x)-\Theta_j-Q_j(x)\|_{p_j}\le n^{-\delta_j}\), with distance to the nearest multiple of the subscript. In \(A\) also require \(\|W'(x)-Q'(x)\|_q\le 1/Y\), using an independent affine function on the circle of circumference \(q\) and an independent anisotropic form there. Multiply passing masses by the reciprocal of their passage probability given the primes, and put the others to zero.
+
+For fixed primes and forms, distinct sites pass pairwise independently. Indeed each pair of affine evaluations is uniform on the product torus, even given \(\Theta\). Masses are \(O(n^{-\alpha_v})\), and the variance of the mass on any fixed region is \(O(n^{2a})\).
+
+\topic{Centering at a specified site}
+Fix \(z\). By the Chinese remainder theorem choose an integer \(c\) and vector \(b\) simultaneously satisfying
+\[
+ c\equiv Q_j(z),\qquad b\cdot x\equiv Q_j(z+x)-Q_j(z)-Q_j(x)\pmod {p_j}.
+\]
+The substitution \(U_*=U+z\cdot V-c,\ V_*=V-b\) preserves product uniform measure for each choice of forms. In the tests at \(z+x\) we may now use \(U_*+x\cdot V_*-\Theta_j-Q_j(x)\). Center the second test likewise. Thus we can fix the full residuals at the pivot without biasing the forms. In the original coordinates the residual includes \(-Q_j(z)\), even for a test the pivot does not take. This change of variables is used separately in each probability estimate.
+
+\pg{Four points on a primitive line}
+Consider \(N\) consecutive sites on a primitive line containing a specified site in \(A\). Conditional on its passage, let \(Z\) count the other sites passing both tests, applying them throughout the block. We claim
+\[
+ \E[Z(Z-1)(Z-2)]\ \ll\ \frac{n^{o(1)}}{P^6}
+ \left(N^3+N^2(X^3+Y^3)+NP^3\right).
+ \tag{2}
+\]
+Conditioning changes the prime weights by at most constant factors. Write three distinct nonzero step displacements as \(g r_i\) with \(g>0\), \(r\in\Z^3\) primitive and \(B\le\|r\|_\infty<2B\) dyadic. Put \(r^{[2]}=(r_i^2)_i\).
+
+\topic{One test}
+Subtract the pivot condition in the first test and divide by \(p\). Passage requires
+\[
+ \|r_i u-g^2 r_i^2 \sigma/p\|_{\R/\Z}\ll X^{-2}
+ \quad (1\le i\le3)
+\]
+for uniform \(u\) independent of the uniform nonzero residue \(\sigma=Q_1(D)\), where \(D\) is primitive. Uniformity follows by scaling the form. For an upper bound include residue zero at constant cost. Majorize each interval by a constant times \(X^{-2}\) times a Fej\'er kernel of degree \(\lfloor c X^2\rfloor\), for small fixed \(c>0\). The kernel is \(\gg X^2\) on the interval and its Fourier coefficients are at most one. Integration over \(u\) kills modes with \(h\cdot r\ne0\), and averaging \(\sigma\) leaves a divisibility condition. The probability divided by \(X^{-6}\), denoted by \(F_p\), satisfies
+\[
+ F_p\ll \#\{h\in\Z^3:\|h\|_\infty\ll X^2,\ h\cdot r=0,\
+                  p\mid g^2h\cdot r^{[2]}\}.
+\]
+Let \(\lambda\) be the shortest nonzero length in the first orthogonal lattice, and \(M\) the shortest also orthogonal to \(r^{[2]}\). The plane lattice has area \(\|r\|_2\asymp B\) by primitivity. Lines along a shortest vector have spacing \(\asymp B/\lambda\), with \(\lambda\ll\sqrt B\) by basis reduction. Thus a ball of radius \(T\) contains \(O(1+T/\lambda+T^2/B)\) points. Each nonzero integer in the divisibility condition has polynomial size in \(n\), hence is divisible by the random prime with probability \(\ll n^{o(1)}/X\). Consequently
+\[
+ \E_p F_p\ll n^{o(1)}(1+X/\lambda+X^3/B+X^2/M).                 \tag{3}
+\]
+
+\pg{Removing mass from heavy lines}
+\topic{Proof of (2)}
+In one dyadic block there are \(O(B^2 T^2)\) possible \(r\) with \(\lambda\le T\ll\sqrt B\). Indeed for each primitive normal of length \(\asymp H\) the same plane count gives \(O(B^2/H)\) vectors, and there are \(O(H^3)\) such normals. There are \(O(T^3)\) possible \(r\) with \(M\le T\). For fixed nonzero \(h\), the equations \(h\cdot r=h\cdot r^{[2]}=0\) give at most two projective solutions with distinct nonzero coordinates. If all entries of \(h\) are nonzero, eliminate one variable and the mixed term is nonzero. Otherwise no such solution exists. Primitivity leaves two signs per projective solution.
+
+Dyadic summation, splitting at \(M=B\), gives
+\(\sum_r\lambda^{-2}\ll B^2\log(2B)\) and \(\sum_r M^{-2}\ll B\).
+The \(\ell^2\) norm of (3) over \(r\) is therefore at most
+\(n^{o(1)}B^{3/2}(1+X^3/B)\).
+Use independence of the two tests and Cauchy--Schwarz with the analogous bound for \(Y\). Summing
+\(n^{o(1)}B^3(1+X^3/B)(1+Y^3/B)\)
+over \(B\le N/g\) and then \(g\le N\), and dividing by \(P^6\), proves (2).
+
+\topic{Two tests}
+Fix \(\kappa=.1,\ \theta=.005,\ c=.02\). On lines of height \(h=\|D\|_\infty>n^\kappa\), discard the \(A\) candidates if their mass on that line exceeds \(n^{-\theta}\). For a specified passing site to be affected we need
+\(Z\gg n^{1-\theta}/P^2\to\infty\).
+As \(N\ll n/h\), this forces \(h\ll P^2 n^\theta\). Apply (2) and sum over \(O(h)\) directions for each height up to this cutoff. The removal probability is at most
+\[
+ n^{3\theta+o(1)}
+ \left(n^{-\kappa}+\frac{X^3+Y^3}{n}+\frac{P^5 n^\theta}{n^2}\right)
+ =o(1).
+\]
+In particular the last exponent is \(4\theta+5a-2=-.011\). This cutoff is why we can retain the \(NP^3\) term in (2).
+
+\topic{One test}
+Apply only the first test provisionally everywhere. Its maximum exponent is \(d\). For \(n^\kappa<h\le n^{.3}\) use \cite[eq.~(1)]{base} to discard single-test candidates on lines exceeding their original load by \(n^{-c}\). The conditional cost per site is \(O(n^{2d-1+.3+2c}L)=o(1)\). Above \(n^{.3}\), the deterministic block bound in \cite[\S4]{base} gives \(O(n^{2d-1}+n^{d-.3})\). Both ranges leave \(O(n^{-\theta})\) load from these candidates.
+
+\pg{From line loads to conditional risk}
+\topic{Low directions}
+For \(h\le n^\kappa\) and a given portion of a line, exclude the pivot. Conditional on the centered pivot phases, primes and forms, the filtered mass has its original mean and variance \(O(n^{2a-1}L/h)\). To see the two-test case write the steps as \(gi,gb\), with \(g\ge1,\ 0<|i|\le b,\ i\ne b,\ (i,b)=1\), choosing the sign of the direction and resolving ties consistently. The two normalized interval indicators have product \(f_*\) on the unit two-torus. Their Fourier coefficients in each coordinate are bounded by constants times \((1+|l|/X^2)^{-1}\) and \((1+|l|/Y^2)^{-1}\), respectively. Thus
+\[
+ \sum_{l\in\Z^2\setminus\{0\}}|\widehat f_*(bl)|^2
+ \ll (X^2+Y^2)/b+P^2/b^2\ll P^2/b .
+\]
+Only frequencies \((bl,-il)\) across the two sites survive slope integration. Cauchy--Schwarz gives covariance \(O(P^2/\sqrt{b|i|})\) for their multipliers. Summing over \(i,b,g\) with \(bg\le n/h\), adding the diagonal and multiplying by \(O(n^{-2})\) gives the variance bound. Combine the finitely many parts by Cauchy--Schwarz.
+
+As \(2a+\kappa+2c<1\), discarding candidates on low lines exceeding the original load by \(n^{-c}\) costs \(o(1)\) conditionally, by Chebyshev and a union bound. The pivot costs \(O(n^{2a-1})\). The mean absolute difference of squared loads is \(o(h^{-2})\), by comparison with the original \(O(1/h)\) load. Hence low risk is bounded by original risk plus \(o_{\Pr}(L)\), including \(O(1)\) for the original diagonals.
+
+\topic{High directions}
+Before deletion let \(Z_D\) denote the sum of products of masses of distinct unordered predecessor pairs on the pivot line in direction \(D\). After deletion this is bounded by \(\min(Z_D,Cn^{-2\theta})\). Given the variables fixed above, the pairs of slopes for distinct unoriented directions are pairwise independent by the full-rank torus map. The conditional variance of the sum of the truncated terms is therefore at most
+\(Cn^{-2\theta}\sum_D\E(Z_D\mid\cdot)\).
+The following estimates give \(O(L)\) for the expectation of this last sum of means conditional only on pivot passage. Thus Chebyshev allows us to use the untruncated conditional means as an upper bound up to \(o_{\Pr}(L)\).
+
+\pg{The extra saving on pairs from the prefix}
+\topic{Other pairs}
+If at most one predecessor takes the second test, averaging its multiplier over the second slope gives exactly one, even for a passing pivot in \(A\). Apply \cite[\S\S4--7]{base} to the first test with cutoff \(n^{.3}\), retaining the two polygons \(A,B\) with the same label. Between \(n^{.1}\) and \(n^{.3}\), the one-test line variance gives mean absolute product error \(o(h^{-2})\) as on the previous page. The heights used for the saving all exceed \(n^{.3}\).
+
+\topic{Pairs from \(A\)}
+Use \(k=b-i\). For fixed \(i,b,g\) the original weights of pairs are \(O(n^{-2})\) per direction with sum \(O((bg)^{-2})\). In the first test, the expected multiplier product over the direction slope is a function \(F\) of \(\sigma=g^2Q_1(D)\bmod p\) with the centered residual fixed. The root count in \cite[\S5]{base} gives, for \(p\nmid gibk\),
+\[
+ 0\le F\le 1+CX^2/b,\quad
+ p^{-1}\sum_{\sigma\bmod p}F(\sigma)=D^X_{ib}(k w_1),\qquad
+ |D^X_{ib}-1|\le X/(2b).
+\]
+Here \(w_1=(U_*-\Theta_1)\bmod1\), and \(D^X_{ib}\) is the periodic convolution of uniform densities of radii \(b/X,|i|/X\). Use \(q,Y,w_2=U'_*\bmod1\) for the second test. The conditional multipliers multiply. If the pivot shares a test, nonexceptional pairs vanish for \(b<X/4\) in that test, since the three residuals give an error at most \(4b/X<1\) against a nonzero integer modulo \(p\). Above this cutoff the mean over nonzero residues is bounded. For a test external to the pivot, the mean conditional only on pivot passage is one.
+
+\topic{Exceptional terms}
+The first upper bound holds even for \(p\mid gibk\). In \(B\le b<2B\), the weight sum with \(p\mid g\) gains \(O(X^{-2})\), and \(p\mid ibk\) requires \(B\gg X\) with \(O(B^2/X)\) pairs. Thus a single exceptional factor \(O(X^2/B)\) costs \(O(1)\) after summing dyadic blocks. For the product of two exceptional factors, both primes dividing \(g\) cost \(O(B^{-2})\) per block. The case \(p\mid g,\ q\mid ibk\) costs \(O(Y/B^2)\) for \(B\gg Y\), and conversely. If both divide \(ibk\), there are \(O(B^2/P)\) pairs since any two of \(i,b,k\) give integer coordinates, or one is divisible by \(pq\). The cost \(O(P/B^2)\) for \(B\gg X\) sums to \(O(1)\).
+
+\pg{Averaging over directions and phases}
+Take arbitrarily small fixed \(0<\xi<.01\). Nonexceptional \(g>n^\xi\) costs \(O(L n^{-\xi})\) in expectation. For \(b>X^2n^\xi\) the product of the two pointwise upper bounds is \(1+O(n^{-\xi})\). In the remaining range
+\[
+ U_0=n/(bg),\qquad U_0/(pq)\gg n^{1-2d-a-2\xi}=n^{.1452-2\xi}.
+\]
+Thus we can use the primitive direction count of \cite[eq.~(3)]{base} throughout this range with modulus \(pq\). Each pair of nonzero values has \((p+1)(q+1)\) preimages by the norm map and the Chinese remainder theorem. After multiplying the count per value by \((p-1)(q-1)\), the excess is
+\[
+ O(U_0^2/\sqrt L+U_0\log(2U_0)+n^{o(1)}(P^2+PU_0))=o(U_0^2).
+\]
+Adding zero residues by positivity therefore bounds the sum by the original weight plus \(o((bg)^{-2})\), multiplied by the two convolutions. Use shared-test vanishing first. The remaining product has bounded mean, so the errors sum to \(o(L)\). With label 1 at the pivot, \(X/4\le b\le Xn^\xi\) costs \(O(1+\xi L)\) in expectation and larger \(b\) has convolution product at most \(1+o(1)\).
+
+\topic{External pivot}
+Now \(w_1,w_2\) are independent uniform, since the first shift difference has nonzero integer slope in \(\Theta\). Put \(\lambda=(d+t)/3\). Any pair with \(b\le J=n^{\lambda-\xi}\) requires \(\|kw_j\|_\T\le 2J/X_j\) for \(X_1=X,X_2=Y\). The union over \(k\le2J\) has probability \(O(J^3/P)=o(1)\).
+
+For \(B\le b<2B,\ B\ge n^{\lambda+\xi},\ |i|\ge\zeta b\), sum over \(g\) first. The weights are \(O(B^{-2})\). Fourier coefficients of each convolution are \(O_\zeta((1+B|l|/X_j)^{-2})\) by the two interval factors. Truncation at \(n^6\) costs \(O_\zeta(n^{-3})\) uniformly in the product. Each nonzero output frequency \(k(l_1,l_2)\) has \(n^{o(1)}\) possible \(k\) by divisibility and \(O(B)\) pairs per \(k\). Parseval and Cauchy--Schwarz bound the mean square of the weighted excess over one by
+\[
+ \ll_\zeta n^{o(1)}B\,B^2B^{-4}
+ \big(X/B+Y/B+P/B^2\big)+O_\zeta(n^{-6})=o(1).
+\]
+The decay is polynomial as \(2\lambda>d\) and \(3\lambda=d+t\). Blocks may be truncated. The bound follows by summing the squared coefficients first in each coordinate, using \(O_\zeta(X_j/B)\) for its nonzero modes. The terms with one zero coordinate account for \(X/B+Y/B\). Summing the resulting \(L^2\) norms over \(O(\log n)\) blocks costs \(o(1)\).
+
+
+\pg{Closing the filter argument}
+The omitted external terms near the threshold \(n^{\lambda\pm\xi}\) and those with \(|i|<\zeta b\) cost \(O(1+(\xi+\zeta)L)\) in expectation, by unit mean and the original weights. These estimates also give the \(O(L)\) mean required for truncation in Section 6. For each pair type let \(s=M_{v;ij}-\eta>0\) and choose \(\xi<\eta\). Heights \(h>n^{1-s}\) force \(b\le n^s\). Thus the small-coefficient exclusions save this whole height range in probability up to the stated errors. Its original contribution is \(sL\) times the corresponding chord product plus \(O(1)\), by polarization of \cite[\S2]{base}. Sum over the fixed number of types, use Markov's inequality and let \(\xi,\zeta\downarrow0\) after \(n\to\infty\).
+
+Uniformly for a specified passing pivot, the risk after line deletion is at most \({\cal R}_v(p)L+o_{\Pr}(L)\). Delete risk failures with a tolerance tending to zero sufficiently slowly. Expected lost mass is \(o(n)\), since a passing site's multiplier cancels its passage probability given the primes. The same estimate holds after averaging the primes, whose conditional law given passage has bounded density relative to the prior. By Section 3 and Markov, choose one realization with these losses \(o(n)\) and mass \(n\int_E f+o(n)\) in each of any fixed finite list of polygons \(E\).
+
+The surviving masses satisfy \cite[eq.~(6)]{base} with \(\chi=.002<\min(\theta,.2124/4)\) and sufficiently small fixed \(\epsilon>0\). The compensated sweep of \cite[\S\S8--10]{base} then yields a legal set of expected size \(n\int f-o(n)\).
+
+\topic{Design}
+In the cell coordinates \((x,y)\in[0,160]^2\), take the patched heights \(H\), clock \(\tau\), signed correction \(D\) in integer units, and original 52 labels of \cite[\S\S11--16]{base}. In particular the input (A) bounds the squared chord norm for the original density up to the pivot clock by one. The local replay in \cite[\S11]{base} transfers this bound to \(\gamma H/10^5\) after the 38 changes. Write
+\[
+ \begin{aligned}
+ g&=r(s_0\gamma H+D)/10^5,\qquad \gamma=25097652704/25097634175,\\
+ r&=1.0000024,\qquad s_0=1.000475 .
+ \end{aligned}
+\]
+Densities are zero on cell boundaries. First process \(\tau<.915\) by increasing \(x+y\), then by increasing \(\tau\), breaking ties lexicographically. In the first region the label cuts are 76 and 80. Take \(A=\{x+y<66\}\) on the positive support. The table verifies that this is an initial part of label 1. The remaining changes are in Sections 10--11.
+
+\pg{Sixty additional labels}
+\topic{Assigning labels}
+In the base design the part with \(\tau\ge1.25\) has label 52 with exponent \(\delta_0=5\cdot10^{-8}\). For each positive cell whose four vertex times lie in \([1.25,1.45]\), subdivide into \(4\times4\) boxes. Compute the earlier-pair credit \(C\) in units \(10^{-6}\) and signed upper bound \(U\) in units \(10^{-12}\) as in \cite[\S\S14--16]{base}, with 32 and 512 slope bins per chart, respectively. Use only credits through the 17 completed bands. Let
+\[
+ m=\min_{\rm boxes}\left(C-\operatorname{trunc}
+          \frac{U-999995000000+999999}{10^6}\right),
+ \qquad z=\max(0,\min(60,\lfloor m/100\rfloor)).
+\]
+The truncation is towards zero. For \(z>0\) give points with \(\tau<1.45\) the new label \(52+z\) and exponent \(z/20000\). Elsewhere take \(z=0\) for this assignment. This changes 4,592 cells. The old credit uses only earlier labels, distinct from the new one. Hence at \(g\), before the extra \(AA\) saving, the bound on each changed pivot is
+\(r^2(.999995-z/10^4)<1-z/10^4-10^{-7}\).
+
+\topic{Unchanged pivots}
+For a pivot retaining label 52 the loss of old savings on pairs containing a relabeled point is at most \(\delta_0\|G\|^2\), where \(G\) is the total predecessor chord at \(g\). By the patched (A), \(D_+=\max(D,0)/10^5\le.06\) and
+\(\|G\|\le r(s_0+1.104\cdot.06)\).
+The loss is below \(6\cdot10^{-8}\), within the old slack. Earlier pivots are unaffected.
+
+For a pivot with \(\tau\ge1.45\), all relabeled mass is earlier. In each positive cell with maximum time at most 1.25 take the minimum of \(2000\delta_j\) over possible earlier labels, capped at 6, as \(w\). Use zero elsewhere. Times equal to a boundary affect a null set of angles. With \(P_1=w(H+D)/10^5,\ P_2=z(H+D)/10^5\), the new savings on these pairs are at least
+\[
+ C_*=\frac{20\langle J(P_1),J(P_2)\rangle+\|J(P_2)\|^2}{3600000}.
+ \tag{4}
+\]
+Indeed \(g\ge(H+D)/10^5\), \(\min(10w,z)\ge wz/6\), and \(\min(z,z')\ge zz'/60\). Count both orders of the mixed pair and use at most three distinct labels.
+
+\pg{Paying for the added mass}
+\topic{Final density}
+Use \(a_0=1.000003\) and \(u_0=66\cdot10^{-6}\). Let \(S\) consist of positive cells with both indices in \([52,153]\) and minimum vertex time in \([1.45,1.95)\). There are 7,794 such cells. Take \(f=a_0g(1+u_0\one_S)\). The intermediate value \(1.571616646735912\ldots\) in the checker uses only the additional labels of Section 10, \(a_0=1\) and \(u_0=33\cdot10^{-6}\).
+
+On \(A\) the initial angular bound of \cite[\S13]{base} restricted to \(x+y<66\) is .2755. The correction there is nonpositive, so
+\[
+ (1-d+\eta)(a_0rs_0)^2\cdot.2755<.212201<1-2a .
+\]
+On the rest of the early region \(\tau<.915\), the old slack of \(10^{-4}\) absorbs \(a_0^2\). No earlier-pair coefficient decreases there.
+
+\topic{All subsequent pivots}
+For \(T=x+y\ge66\) and \(\tau\ge.915\), the earlier part \(A\) has mass at least \(m=.062945365625\) at \(g\), by integrating \((H+D)/10^5\) over \(A\). Its support has coordinate sum between 57 and 66. Take the convex hull of the pivot and the nonnegative triangle of sum at most 66, cutting away sums below 57. In unit coordinates twice its area is \((66T-57^2)/160^2\). Seen from the pivot, almost every chord of the hull lies on one ray. If \(R\) is its maximum major-coordinate distance, the area element is \(|r|\,dr\,du\), hence \(\int\sum_w R^2du\) is twice the area and \(m\le\int\sum_w R J_A\,du\). The additional \(AA\) saving is therefore at least
+\[
+ C(T)=\frac{961}{60000}\frac{.303963\,m^2\,160^2}{66T-57^2},
+ \qquad \frac{961}{60000}=\frac{d+t}3-\frac d2 .
+\]
+Here \(C(320)>.0000276>1-a_0^{-2}\), enough before time 1.45. For later pivots write \(Y_S\) for the predecessor chord of \(g\one_S\). Since all risk coefficients are at most one, the cost before dilation is at most
+\(u_0\|Y_S\|(2r(s_0+\|J(D_+)\|)+u_0\|Y_S\|)\).
+The parenthesis is below 2.016. In each pivot cell \((i,j)\) we verify
+\[
+ C(i+j+2)+C_*-6\cdot10^{-8}-2.016u_0\|Y_S\|-(1-a_0^{-2})
+ >1.8\cdot10^{-7}.                                                     \tag{5}
+\]
+The two savings use disjoint pair classes. For any budget \(\alpha\le1\),
+\(a_0^2(\alpha-(1-a_0^{-2}))\le\alpha\). This proves (1).
+
+\pg{Counting unordered outputs}
+Fix a successful realization of the candidate masses \(m_i\) as in Section 9, using also the half-boxes on the next page. Use the random sweep of \cite[\S\S8--10]{base}. Write \(S'\) for its output and \(p_i\) for its trial probabilities, taking zero at skipped trials. Write \(Z_i\) for the frozen weight and \(R_i\) for the sum of \(m_jm_h\) over collinear predecessor pairs \(j\prec h\prec i\). For these same pairs put
+\(I_i=\sum\one_{\{j\in S'\}}p_h\).
+Whenever the trial occurs, \(p_i=m_iZ_i\) and
+\[
+ \log Z_i\le O(1)+(1+o(1))I_i,\qquad
+ \E[Z_i I_i]\le R_i+o(L).
+\]
+The first estimate uses the bounded product on the finitely many low lines and the fact that all other increases require an earlier success. The second is \cite[eq.~(9)]{base} with \(k=1\). All errors are uniform.
+
+The trial probabilities are determined by earlier membership indicators. This binary vector specifies the unordered set exactly. By the entropy chain rule, \(m_i\ll n^{-\alpha_i}\) and \(\E p_i=(1-o(1))m_i\),
+\[
+ H(S')\ \ge\ \sum_i\E[-p_i\log p_i]
+ \ \ge\ L\sum_i m_i(\alpha_i-R_i/L)-o(nL).                      \tag{6}
+\]
+Indeed the expected positive log-weight cost at a trial is bounded by \(m_i(O(1)+(1+o(1))\E[Z_i I_i])\). Use \(0\log0=0\). By (1) all summands in the last sum are nonnegative for large \(n\).
+
+By \cite[eq.~(8)]{base} for two sites, \(\operatorname{Var}|S'|=o(n^2)\). Pairs on directions of height at most \(L^{1/4}\) have total mass product \(O(n\sqrt L)\) by bounded line loads. Other pairs have expected multiplier product at most \(1+o(1)\). Thus \(|S'|=m_*n+o(n)\) with probability \(1-o(1)\). Atypical outputs have size at most \(2n\), so the atypical contribution to entropy is \(o(nL)\), including the entropy of this split.
+
+Trim each typical output deterministically to \(k_n=\lceil1.57163016n\rceil\) points. With \(\Delta=m_*-1.57163016>0\), each trimmed set has at most
+\(\sum_{j\le(\Delta+o(1))n}\binom{n^2}j\le n^{(\Delta+o(1))n}\)
+preimages. Since entropy is at most log support size, it suffices to verify that the coefficient from (6) less \(\Delta\) strictly exceeds .03312.
+
+\pg{Finite enclosures and the entropy sum}
+\topic{The first layer}
+The program \src{initial.cpp} uses the early ray enclosure of \cite[\S13]{base}, discarding boxes whose minimum coordinate sum is at least 66. At subdivisions 4, 8, 16 and 32 it visits 3,714, 285, 342 and 285 boxes. The numbers still exceeding the target upper bound .2755 are 85, 105, 95 and 0. Only unresolved boxes are split.
+
+\topic{The counting check}
+For \(\tau<.915\), use the following uniform savings \(\mu\) against the total early chord. For each original label \(v=1,2,3\), the leading principal minors of \((M_{v;ij}-\mu)_{i,j\le v}\) are positive by rational arithmetic, merging \(A,B\) and ignoring the extra saving. Thus the weighted squared chord is at least \(\mu\) times the squared total chord. Early signed corrections are nonpositive.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Part & Budget \(\alpha\) & Saving \(\mu\) & Half-boxes & Contribution at least\\
+\midrule
+\(A\) & .2124 & .2304 & 58,240 & .00749011\\
+\(B\) & .5390 & .2304 & 90,496 & .01865754\\
+2 & .7270 & .0960 & 38,272 & .00314575\\
+3 & .8570 & .0510 & 44,690 & .00382826\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \src{prefix.cpp} computes upper bounds \(q/10^6\) on the early angular quantity of \cite[\S13]{base} for 58,780 boxes up to transposition, using eight subdivisions per cell edge and 640 slope bins per chart. Keep only boxes whose maximum vertex time is at most .915. The affine pieces of the clock have their extrema at these vertices. A cut at sum 66, 76 or 80 through the interior bisects a box on its descending diagonal. For each half-box use
+\[
+ \frac{f_{\rm cell}}{2(160\cdot8)^2}
+ \max\{0,\alpha-(1-\mu+\eta)(rs_0a_0)^2 q/10^6\}.
+\]
+Round the maximum down to units of \(10^{-9}\), accounting for transposes only off the diagonal. The sum less \(\Delta\) exceeds .03312167. By Section 9 the surviving mass in each of these fixed half-boxes has the required asymptotics. The estimate for (6) follows, with positive slack after trimming.
+
+\topic{Line loads and mass}
+Write \(by=ax+c\) in cell coordinates after exchanging axes so \(|a|\le b\), \((a,b)=1\). For \(b\le4\) check the axes and all integer intercept knots, since the non-axial loads are piecewise affine between them. For \(b\ge5\) use \(\max f/5\). The maximum is below 1.99999975238088. Direct summation over cells gives \(m_*\).
+
+\pg{How to check the late inequalities}
+\topic{Enclosing (4) and (5)}
+The file \src{late/mask.cpp} constructs the label and weight arrays. The file \src{late/difference.cpp} uses 768 intervals per slope chart. For upper bounds on \(Y_S\), include every cell of \(S\) with minimum time at most the maximum pivot-cell time. Use all of \(D_+\) for its upper bound. For the lower bounds use the two complete regions from (4).
+
+After reflection and axis exchange the pivot box is \([X_0,X_0+r_0]\times[Y_0,Y_0+r_0]\) and the slope is in \([k,k+1]/N\). For column \(x=i+u\), \(0\le u\le1\), the ray satisfies
+\[
+ \begin{aligned}
+ a+ku&\le Ny\le b+ku,\\
+ a&=NY_0+k(i-X_0-r_0)+\min(0,i-X_0-r_0),\\
+ b&=N(Y_0+r_0)+k(i-X_0)+\max(0,i+1-X_0).
+ \end{aligned}
+\]
+The actual line crosses at most one row boundary in a column, aside from endpoints. The fraction above boundary \(j\) lies between \((a+k-Nj)/k\) and \((b+k-Nj)/k\), clipped to \([0,1]\). For \(k=0\) take the full range. Bound adjacent row mixtures at the endpoints of these intervals and take extrema over possible boundaries. A single row contributes its own value, also covered by a feasible endpoint if the envelope reaches a boundary. Round lower chords down and upper chords up.
+
+The resulting 4,861 rows of \src{late/bounds.txt} give cell indices, maximum time in millionths, and a lower bound on \(C_*\) with upper bounds on \(\|Y_S\|^2,\|J(D_+)\|^2\) in billionths. Use \(0.303963<3/\pi^2<0.303964\), round square roots up to \(10^{-9}\), and check (5) before dilation. The smallest certified margin is \(1.82147989968\ldots\cdot10^{-7}\) at zero-based cell \((153,136)\).
+
+\topic{Provenance}
+The maintainer supplied GPT-generated drafts and checks for both extensions. OpenAI Codex adapted the programs, replayed the finite tests and wrote this English version with the specialized probability argument. The upstream 32-sector calculation is used through its recorded bounds. See the \href{https://github.com/agolkjaoi/no-three-in-line-lean/tree/main/docs/research-notes/double-filter}{reproduction guide} for scope and commands.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{base} agolkjaoi. \href{https://github.com/agolkjaoi/no-three-in-line-lean/blob/cfa8e586529c836bf44811b58d5cd030fc41628a/docs/research-notes/layered-15716/layered.pdf}{\emph{Correlated thinning for the no-three-in-line problem}}. Unrefereed 52-layer base manuscript, 23 December 2026. Uses the compensated sweep of \href{https://arxiv.org/abs/2612.12629v1}{T. Prellberg} and the \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/sweeps/ordinary160}{ordinary160 table and angular solver of Alswek123}.
+\end{thebibliography}
+\endgroup
+\end{document}

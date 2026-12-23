@@ -1,5 +1,7 @@
 # AI use and attribution
 
+**23 December 2026 · Double filter.** The maintainer supplied additional GPT-generated drafts and computation files for the 112-label construction, the second test on the prefix and the counting argument. OpenAI Codex adapted the checks to the shared data, reran the finite calculations, developed a shorter argument for these exponents and wrote the [English extension](docs/research-notes/double-filter/README.md). The second arithmetic implementation uses the same angular bounds. These checks do not constitute independent human review.
+
 **23 December 2026.** The maintainer supplied a GPT-generated Japanese proof draft and checkers for the 1.571403580955275 construction. OpenAI Codex combined a previous 38-cell patch with a revised schedule, modified and ran the programs, checked derivations and wrote the [English paper and reproduction guide](docs/research-notes/layered-15716/README.md). The note credits Alswek123 for the upstream input and solver and Thomas Prellberg for the compensated sweep and local replay idea. The results have not received independent human review.
 
 This research and formalization have involved substantial use of OpenAI ChatGPT/Codex and AI reviews supplied by the project maintainer.

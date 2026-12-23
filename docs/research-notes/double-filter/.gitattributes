@@ -1,0 +1,4 @@
+*.cpp text eol=lf
+*.tex text eol=lf
+*.dat -text
+*.txt -text

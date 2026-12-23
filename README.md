@@ -1,6 +1,8 @@
 # No-three-in-line on the square grid
 
-**New research draft · 23 December 2026** — [Correlated thinning for the no-three-in-line problem](docs/research-notes/layered-15716/README.md) proposes $\lceil 1.5716n\rceil$ points for every sufficiently large $n$. It combines a 52-layer candidate filter with a compensated sweep. The claim relies on Alswek123's original angular bound and two probabilistic arguments in the draft. It is AI-generated, unrefereed and outside the existing Lean proof. [English PDF](docs/research-notes/layered-15716/layered.pdf) · [Reproduce the checks](docs/research-notes/layered-15716/README.md#reproduce-the-checks) · [日本語](docs/research-notes/layered-15716/README_JA.md)
+**New research draft · 23 December 2026** — [A double filter for the no-three-in-line problem](docs/research-notes/double-filter/README.md) proposes at least $n^{0.03312n}$ distinct legal sets of exactly $\lceil1.57163016n\rceil$ points for every sufficiently large $n$. It extends the [52-layer construction](docs/research-notes/layered-15716/README.md). Both drafts are AI-generated and unrefereed. The claims rely on Alswek123's angular bound and the probability arguments in the drafts. They are outside the existing Lean proof.
+
+[English PDF](docs/research-notes/double-filter/double-filter.pdf) · [Reproduce the checks](docs/research-notes/double-filter/README.md#reproduce-the-checks) · [日本語](docs/research-notes/double-filter/README_JA.md)
 
 ## Theorem 1.1 and the 1.55045 construction
 

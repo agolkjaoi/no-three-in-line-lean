@@ -1,0 +1,6 @@
+cut 915000 bound 275500 initial 246
+D=4 N=320 visits=3714 unresolved=85 max=296843
+D=8 N=640 visits=285 unresolved=105 max=284558
+D=16 N=1280 visits=342 unresolved=95 max=278421
+D=32 N=2560 visits=285 unresolved=0 max=275352
+PASS

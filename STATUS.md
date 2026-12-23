@@ -1,5 +1,9 @@
 # Mathematical, computational and formalization status
 
+## Double filter and configuration counts · 23 December 2026
+
+The [extension](docs/research-notes/double-filter/README.md) proposes a liminf bound of 1.571630161176485… and at least $n^{0.03312n}$ distinct legal subsets with exactly $\lceil1.57163016n\rceil$ points for all sufficiently large $n$. It inherits the ordinary160 input (A) and the compensated sweep below. The new probability argument is specialized to the stated exponents. The [replay](docs/research-notes/double-filter/evidence/replay.txt) reproduced the 52-layer early and late checks, extra label assignments, 4,861 late cells and 58,780 early boxes. The upstream cover and the patch have the same status as below. Neither claim has been formally verified or independently refereed.
+
 ## Correlated thinning for 1.5716 · 23 December 2026
 
 The [research draft](docs/research-notes/layered-15716/README.md) proposes a liminf bound of 1.5716078471716789… under the original ordinary160 angular bound (A). The [local patch](docs/research-notes/layered-15716/evidence/patch.txt) and [new angular and arithmetic tests](docs/research-notes/layered-15716/evidence/replay.txt) were replayed. The 14,536,936 original upstream triangle evaluations were checked at transcript level only. The two probability lemmas in Sections 3–10 are unrefereed mathematical arguments. Neither the candidate filter nor the site-dependent sweep is covered by the current Lean result.

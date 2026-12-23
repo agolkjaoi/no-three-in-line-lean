@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-23 — A double filter and a lower bound on the number of configurations
+
+Added a [conditional extension](docs/research-notes/double-filter/README.md) of the 52-layer draft. It gives a proposed mass of 1.571630161176485… and a counting argument for sets of exactly $\lceil1.57163016n\rceil$ points. The [reproduction package](docs/research-notes/double-filter/README.md#reproduce-the-checks) reuses the original inputs. The 52-layer paper, Lean sources and formal claims are unchanged.
+
 ## 2026-12-23 — A proposed 1.5716 bound via correlated thinning
 
 Added an [English research draft](docs/research-notes/layered-15716/layered.pdf) and [finite checks](docs/research-notes/layered-15716/README.md). The new computation covers 38 modified basis cells, three early layers, 17 subsequent time bands and the terminal region. The original angular bound remains external. No Lean claims or proof sources changed.

@@ -1,0 +1,21 @@
+total=5727096
+prior 30066
+cut=935000 bad=0 margin=19307
+cut=955000 bad=0 margin=18234
+cut=975000 bad=0 margin=17181
+cut=995000 bad=0 margin=15952
+cut=1015000 bad=0 margin=14666
+cut=1035000 bad=0 margin=12736
+cut=1055000 bad=0 margin=11489
+cut=1075000 bad=0 margin=10768
+cut=1095000 bad=0 margin=10558
+cut=1115000 bad=0 margin=8670
+cut=1135000 bad=0 margin=7105
+cut=1155000 bad=0 margin=6212
+cut=1175000 bad=0 margin=5624
+cut=1195000 bad=0 margin=5159
+cut=1215000 bad=0 margin=4980
+cut=1235000 bad=0 margin=4064
+cut=1250000 bad=0 margin=3146
+charge=46114190726757 dots=41226
+mask cells=4592 total=15570792150 density integer sum=633520298

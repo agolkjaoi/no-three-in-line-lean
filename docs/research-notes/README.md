@@ -1,5 +1,7 @@
 # Mathematical research notes
 
+[A double filter for the no-three-in-line problem](double-filter/README.md) extends the 52-layer construction below. The conditional claims are a liminf bound of 1.571630161176485… and at least $n^{0.03312n}$ unordered configurations at size $\lceil1.57163016n\rceil$ for all sufficiently large $n$. [English paper](double-filter/double-filter.pdf) · [Replay record](double-filter/evidence/replay.txt) · [日本語](double-filter/README_JA.md)
+
 [Correlated thinning and a proposed bound of 1.5716](layered-15716/README.md) uses 52 candidate layers followed by a compensated sweep. The draft depends on an external angular bound and unformalized probability arguments. [English paper](layered-15716/layered.pdf) · [Replay record](layered-15716/evidence/replay.txt)
 
 A 40 by 40 candidate for the asymptotic construction has exact mass 1.552030375. Its terminal capacities and eleven local angular bounds have been checked. Its whole-board angular cover is open. [Candidate and local verifier](warped-density-40/README.md)
