@@ -1,0 +1,288 @@
+// Eight-layer certificate. Adapted from Alswek123 sector.cpp, including a lower enclosure.
+// Compile with signed overflow traps as specified in the README.
+// @sector 3 35
+    int old[K+1][K+1],g[K][K]; int k,h[K][K],t[K+1][K+1];
+// @sector 37 41
+        for(int i=0;i<=k;i++)for(int j=0;j<=k;j++)require(bool(in>>t[i][j])&&abs(I(t[i][j]))<=2100000000,"clock");
+        for(int i=0;i<=k;i++)for(int j=0;j<=k;j++)require(bool(in>>old[i][j]));
+        for(int i=0;i<k;i++)for(int j=0;j<k;j++)require(bool(in>>g[i][j])&&0<=g[i][j]&&g[i][j]<=h[i][j]);
+        for(int i=0;i<=k;i++)for(int j=0;j<=k;j++)require(t[i][j]==t[j][i]&&(i==k||j==k||h[i][j]==h[j][i]),"symmetry");
+        for(int f=0;f<=1;f++)for(int i=0;i<k;i++)for(int j=0;j<k;j++){
+            auto &c=a[f][i][f?k-1-j:j];
+            c.rho=h[i][j];
+            c.high=-2100000001;c.low=2100000001;
+// @sector 48 62
+            p.t[s]=(I(d)-max(l,r))*t[a][b]+min(l,r)*t[a+1][b+1]+(l>=r?(l-r)*t[a+1][b]:(r-l)*t[a][b+1]);
+// @sector 64 141
+                    I val=B==1?u*n:narrow(ceildiv<W>(W(u)*n,B));
+                    set(0,i,val);set(1,i,val);
+                }else{
+                    set(0,i,narrow(ceildiv<W>(W(u)*j,v.a)));
+                    set(1,i,narrow(ceildiv<W>(W(u)*(j+1),v.a)));
+// @sector 147 188
+        for(int i=0;i<3;i++)edge[3].u[i]=p.t[i]-I(q.t)*d+A*(I(q.x)*d-p.x[i])+B*(I(q.y)*d-p.y[i]);
+// @sector 190 288
+    static constexpr int L=7;
+    static constexpr I cost[8]={29700000,18100000,11711484,5769433,3912332,1854900,287583,5};
+    static constexpr I cuts[9]={-4000000,-4000000,-4000000,915000,956000,1008000,1063000,1120000,4000000};
+    array<Triple,8> pay{};
+    vector<array<Triple,L>> small;
+    int v0=0,v1=0;
+    // -t times the length of intersection with a fixed clipped triangle.
+    void clipped(const Pivot &p,const Cell& c,int s,int flip,int lo,int hi,int m){
+        const Vertex *v[3]={&c.v[s],&c.v[s+1],&c.v[(s+2)%4]};
+        auto &q=*v[0];auto &r=*v[1];auto &w=*v[2];
+        Bound edge[7]; int cnt=0;
+        auto append=[&](I a,I b,I base){
+            require(cnt<7);
+            Bound &h=edge[cnt++];h.a=a;h.b=b;
+            for(int i=0;i<3;i++)h.u[i]=base+a*(I(q.x)*d-p.x[i])+b*(I(q.y)*d-p.y[i]);
+        };
+        for(int l=0;l<3;l++){
+            auto &a=*v[l];auto &b=*v[(l+1)%3];
+            I ax=b.y-a.y,ay=a.x-b.x;
+            if(flip){ax=-ax;ay=-ay;}
+            append(ax,ay,d*(ax*(a.x-q.x)+ay*(a.y-q.y)));
+        }
+        auto old=[&](const Vertex &z){return I(F.old[z.x][flip?k-z.y:z.y]);};
+        auto cut1=[&](I a,I b,I c0,I c1,I c2,I z){
+            if(min({c0,c1,c2})>=z)return false;
+            if(max({c0,c1,c2})>z)append(a,b,z-c0);
+            return true;
+        };
+        I threshold=max({p.t[0],p.t[1],p.t[2]})-d;
+        I zmin=min({p.t[0],p.t[1],p.t[2]})-d;
+        if(min({q.t,r.t,w.t})*I(d)>=threshold)return;
+        if(max({q.t,r.t,w.t})*I(d)>zmin){
+          append((I(r.t)-q.t)*(r.x-q.x),(I(w.t)-r.t)*(w.y-r.y),-I(q.t)*d-d);
+          for(int i=0;i<3;i++)edge[cnt-1].u[i]+=p.t[i];
+        }
+// @empty-comment
+        auto ocut=[&](I sign,I z){
+            return cut1(sign*(old(r)-old(q))*(r.x-q.x),sign*(old(w)-old(r))*(w.y-r.y),sign*old(q)*d,sign*old(r)*d,sign*old(w)*d,sign*z*d);
+        };
+        if(!ocut(1,cuts[max(3,m+1)]))return;
+        if(m>=3 && !ocut(-1,cuts[m]))return;
+        auto scut=[&](I sign,I z){
+            auto sum=[&](const Vertex& v){return sign*(v.x+(flip?k-v.y:v.y))*d;};
+            return cut1(sign,(flip?-sign:sign),sum(q),sum(r),sum(w),sign*z*d);
+        };
+        if((m==0&&!scut(1,76))||(m==1&&(!scut(-1,76)||!scut(1,80)))||(m==2&&!scut(-1,80)))return;
+        for(int j=lo;j<hi;j++){
+            I bnd[2][2][3];bool seen[2]={};bool ok=true;
+            for(int l=0;l<cnt;l++){
+                auto &h=edge[l];
+                I x=h.a*n+h.b*j,y=x+h.b;
+                if(min(x,y)<=0&&max(x,y)>=0){ok=false;break;}
+            }
+            if(!ok)continue;
+            for(int l=0;l<cnt;l++){
+                auto &h=edge[l];int t=(h.a*n+h.b*j<0);
+                Arc neg{t?-h.a:h.a,t?-h.b:h.b,{-h.u[0],-h.u[1],-h.u[2]}};
+                I tmp[2][3];
+                apply<true>(neg,j,tmp);
+                for(int e=0;e<2;e++)for(int i=0;i<3;i++)if(!seen[t]||tmp[e][i]>bnd[t][e][i])bnd[t][e][i]=tmp[e][i];
+                seen[t]=true;
+            }
+            require(seen[0]&&seen[1]);
+            I sum=0;
+            for(int e=0;e<2;e++)for(int i=0;i<3;i++)sum+=bnd[0][e][i]+bnd[1][e][i];
+            if(sum>=0)continue;
+            for(int e=0;e<2;e++)for(int i=0;i<3;i++)
+                mov[j][e][i]+=c.rho*(bnd[0][e][i]+bnd[1][e][i]);
+        }
+    }
+    void credits(Pivot p,int flip){
+        if(flip)for(auto &z:p.y)z=k*d-z;
+        I low=min({p.t[0],p.t[1],p.t[2]})-d;
+        I xl=min({p.x[0],p.x[1],p.x[2]}),yl=min({p.y[0],p.y[1],p.y[2]});
+        for(int m=0;m<L;m++){
+            fill(mov.begin(),mov.end(),array<Triple,2>{});
+            for(int i=0;i<=k;i++)fill_n(corners[i],k+1,0LL);
+            for(int x=0;x<k;x++){
+                I lower=yl+min<I>(0,I(x)*d-xl-1);
+                I upper=yl+1+max<I>(0,I(x+1)*d-xl);
+                int y0=max(0,int(lower/d)-2),y1=min(k-1,int(upper/d)+1);
+                for(int y=y0;y<=y1;y++){
+                    Cell c=F.a[flip][x][y];
+                    int yy=flip?k-1-y:y;c.rho=F.g[x][yy];
+                    if(!c.rho||I(c.low)*d>=max({p.t[0],p.t[1],p.t[2]})-d)continue;
+                    auto &t=F.old;
+                    I a0=min({t[x][yy],t[x+1][yy],t[x][yy+1],t[x+1][yy+1]});
+                    I a1=max({t[x][yy],t[x+1][yy],t[x][yy+1],t[x+1][yy+1]});
+                    I s0=x+yy,s1=s0+2;
+                    I smin=m==1?76:(m==2?80:0),smax=m==0?76:(m==1?80:1000);
+                    if(a1<=cuts[m]||a0>=cuts[max(3,m+1)]||s1<=smin||s0>=smax)continue;
+                    if(I(c.high)*d<=low&&a0>=cuts[m]&&a1<=cuts[max(3,m+1)]&&s0>=smin&&s1<=smax){
+                        corners[x+1][y]-=c.rho;corners[x+1][y+1]+=c.rho;
+                        corners[x][y]+=c.rho;corners[x][y+1]-=c.rho;
+                    }else{
+                        I a=x*d-xl-1,b=(x+1)*d-xl,f=y*d-yl-1,g=(y+1)*d-yl;
+                        int j0=1,j1=n;
+                        if(b<=0){swap(a,b);a=-a;b=-b;swap(f,g);f=-f;g=-g;}
+                        if(b>0)j0=max(1,int(clamp<I>(f*n/b,0,n)));
+                        if(b==0&&f>0)continue;
+                        if(a>0)j1=min(n,int(clamp<I>(g*n/a,-1,n))+1);
+                        if(a<0)j0=max(j0,int(clamp<I>(g*n/a,0,n)));
+                        if(a==0&&g<0)continue;
+                        if(j0>=j1)continue;
+                        clipped(p,c,0,flip,j0,j1,m);clipped(p,c,2,flip,j0,j1,m);
+                    }
+                }
+            }
+            rect(p);
+            for(int j=1;j<n;j++){
+                // Average the signed lower chords in angle. Negative entries at individual
+                // vertices must NOT be clamped, since their affine extension is used.
+                for(int i=0;i<3;i++){
+                    I a=-ceildiv<I>(mov[j][0][i]*10,I(j)*d*k*R);
+                    I b=-ceildiv<I>(mov[j][1][i]*10,I(j+1)*d*k*R);
+                    I v=-ceildiv<I>(-a-b,2)-ceildiv<I>(max<I>(a-b,0),6*j);
+                    small[j][m][i]=min<I>(v,16000000);
+                }
+            }
+        }
+        for(int m=v0;m<=v1;m++){
+            W totals[3]={};
+            for(int j=1;j<n;j++){
+                auto &a=small[j]; I h[L],mh[L]={};
+                for(int i=0;i<L;i++){
+                    h[i]=max<I>(0,(a[i][0]+a[i][1]+a[i][2])/3);
+                    mh[i]=h[i]*cost[i]*(m==i?6:3);
+                    for(int l=0;l<i;l++){
+                        I coeff=cost[i]*(m==i||m==l?3:2);
+                        mh[i]+=coeff*h[l];
+                        mh[l]+=coeff*h[i];
+                    }
+                }
+                for(int i=0;i<L;i++)if(mh[i]){
+                    I sum=a[i][0]+a[i][1]+a[i][2];
+                    for(int l=0;l<3;l++)
+                        totals[l]+=W(mh[i])*(2*(sum>0?a[i][l]:0)-h[i]);
+                }
+            }
+            for(int i=0;i<3;i++)pay[m][i]+=narrow(-ceildiv<W>(-totals[i],600000000));
+        }
+    }
+    void credit(Pivot p,int lo,int hi){
+        d=p.d;small.resize(n);pay={};v0=lo;v1=hi;
+        for(int s=0;s<2;s++){
+            credits(p,0);credits(p,1);swap(p.x,p.y);
+        }
+    }
+    Triple upper(Pivot p){
+        d=p.d;Triple res={};
+        for(auto &z:p.t)z+=d;
+        for(int s=0;s<2;s++){
+            chart(p,0,res);chart(p,1,res);swap(p.x,p.y);
+        }
+        return res;
+    }
+};
+struct Node{int x,y,u,d;};
+using Clock=chrono::steady_clock;
+struct Credit{
+    Node parent{};
+    array<Triple,8> pay{};
+    int nc=0;
+    void make(Node a,int lo,int hi,int n){
+        nc=n;parent=a;
+        Solver z(n);z.credit(F.get(a.x,a.y,a.u,a.d),lo,hi);
+        pay=z.pay;
+    }
+    I get(const Pivot &p,int m,int i) const{
+        int r=p.d/parent.d;
+        I x=p.x[i]-parent.x*r,y=p.y[i]-parent.y*r;
+        require(x>=0&&x<=r&&y>=0&&y<=r&&p.d==r*parent.d);
+        if(parent.u){x=r-x;y=r-y;}
+        require(x>=y);
+        auto &b=pay[m];
+        W total=W(r-x)*b[0]+W(x-y)*b[1]+W(y)*b[2];
+        return I(-ceildiv<W>(-total*303963,W(nc)*1000000000*r));
+    }
+};
+bool labels(const Pivot &p,int &lo,int &hi){
+    I tl=4000000LL*p.d,th=-tl;int d=p.d,k=160;
+    for(int i=0;i<3;i++){
+        I a=p.x[i],b=p.y[i];int xx=min(int(a/d),k-1),yy=min(int(b/d),k-1);
+        I l=a-xx*d,r=b-yy*d;
+        auto &t=F.old;
+        I h=(d-max(l,r))*t[xx][yy]+min(l,r)*t[xx+1][yy+1]+(l>=r?(l-r)*t[xx+1][yy]:(r-l)*t[xx][yy+1]);
+        tl=min(tl,h);th=max(th,h);
+    }
+    if(th<915000LL*d)return false;
+    lo=hi=3;
+    while(lo<7&&tl>=Solver::cuts[lo+1]*d)++lo;
+    while(hi<7&&th>=Solver::cuts[hi+1]*d)++hi;
+    return true;
+}
+struct Stats{
+    long long nv=0,nc=0,skip=0,leaf=0,fail=0;
+    I worst=0,area=0,peak=0;
+    int dmax=0;
+    double upper=0,cred=0;
+    void visit(Node a,const Credit &parent){
+        auto [x,y,u,d]=a;
+        int lo,hi;
+        Pivot p=F.get(x,y,u,d);
+        dmax=max(dmax,d);
+        if(!labels(p,lo,hi)){skip++;area+=(2048/d)*(2048/d);return;}
+        if(d>=2){
+            int n=min(32768,max(368,128*d));
+            auto t=Clock::now();
+            Triple top=Solver(n).upper(p);
+            upper+=chrono::duration<double>(Clock::now()-t).count();nv++;
+            I basic[3];
+            for(int i=0;i<3;i++)basic[i]=I(ceildiv<W>(W(top[i])*303964*100000001,W(n)*100000000000000000LL));
+            auto check=[&](const Credit &c){
+                for(I z:top)if(z>=(I(1)<<61)){peak=(I(1)<<61);return false;}
+                I score=0;
+                for(int m=lo;m<=hi;m++)for(int i=0;i<3;i++)
+                    score=max(score,basic[i]+20*(Solver::cost[m]+1)-c.get(p,m,i));
+                peak=score;
+                if(score>=1000000000LL)return false;
+                worst=max(worst,score);leaf++;area+=(2048/d)*(2048/d);
+                return true;
+            };
+            if(parent.nc&&check(parent))return;
+            if(!parent.nc||d>=parent.parent.d*4||d==2048){
+                Credit c;
+                auto tt=Clock::now();
+                c.make(a,lo,hi,min(32768,max(575,112*d)));
+                cred+=chrono::duration<double>(Clock::now()-tt).count();nc++;
+                if(check(c))return;
+                if(d==512){
+                    fail++;
+                    #pragma omp critical
+                    {cerr<<"unresolved "<<x<<" "<<y<<" "<<u<<" "<<d<<" "<<peak<<endl;}
+                    return;
+                }
+                split(a,c);return;
+            }
+        }
+        split(a,parent);
+    }
+    void split(Node a,const Credit &c){
+        auto [x,y,u,d]=a;
+        visit({2*x,2*y,u,2*d},c);
+        visit({2*x+1,2*y+1,u,2*d},c);
+        visit({2*x+1-u,2*y+u,0,2*d},c);
+        visit({2*x+1-u,2*y+u,1,2*d},c);
+    }
+};
+int main(int argc,char**argv){
+    F.load("board.dat");
+    int x,y;
+    vector<pair<int,int>> tasks;
+    while(cin>>x>>y){require(x>=0&&x<160&&y>=0&&y<=x&&F.h[x][y]>0);tasks.emplace_back(x,y);}
+    auto start=Clock::now();
+    #pragma omp parallel for schedule(dynamic,1)
+    for(int i=0;i<(int)tasks.size();i++){
+        auto [x,y]=tasks[i];
+        Stats a;
+        for(int u:{0,1})a.visit({x,y,u,1},{});
+        if(!a.fail)require(a.area==2*2048*2048);
+        #pragma omp critical
+        {cout<<x<<" "<<y<<" "<<a.fail<<" "<<a.worst<<" "<<a.dmax<<" "<<a.nv<<" "<<a.nc<<" "<<a.skip<<" "<<a.leaf<<" "<<a.area<<" "<<a.upper<<" "<<a.cred<<" "<<chrono::duration<double>(Clock::now()-start).count()<<endl;}
+    }
+}

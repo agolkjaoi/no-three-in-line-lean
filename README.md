@@ -1,5 +1,11 @@
 # No-three-in-line on the square grid
 
+**Research draft · 24 December 2026.** [Eight layers for the no-three-in-line problem](docs/research-notes/structural-1573/README.md) proposes **at least $\lceil1.573008n\rceil$ points** on every sufficiently large $n\times n$ grid with no three collinear. The direct angular check covered all 10,954 later cells up to symmetry. The draft uses the [correlated thinning argument](docs/research-notes/layered-15716/layered.pdf), without assuming the earlier angular bound (A). It is AI-generated, unrefereed and outside the Lean formalization.
+
+[Illustrated summary](docs/research-notes/structural-1573/structural-1573.pdf) · [Proof](docs/research-notes/structural-1573/PROOF.md) · [Reproduce the checks](docs/research-notes/structural-1573/README.md#reproduce-the-checks) · [日本語](docs/research-notes/structural-1573/README_JA.md)
+
+## Earlier bound on the number of configurations
+
 **Research draft · 23 December 2026** — [Three local orders for the no-three-in-line problem](docs/research-notes/three-orders/README.md) proposes a lower bound of **$\lceil1.572234n\rceil$ points** for every sufficiently large $n$, with at least $n^{0.05101n}$ distinct legal sets of that size. It changes the order within the first three layers of the [52-layer construction](docs/research-notes/layered-15716/README.md). This AI-generated, unrefereed draft assumes Alswek123's angular bound and the probabilistic arguments in the papers. The existing Lean theorem does not cover it.
 
 [English PDF](docs/research-notes/three-orders/three-orders.pdf) · [Reproduce the checks](docs/research-notes/three-orders/README.md#reproduce-the-checks) · [日本語](docs/research-notes/three-orders/README_JA.md) · [Earlier double-filter bound of 1.57163016](docs/research-notes/double-filter/README.md)

@@ -1,0 +1,31 @@
+Mass 402690119080084075584587/256000000000000000000000 1.5730082776565784 added 1/6250
+Capacity bounds by primitive height [1.9999800000000003, 1.409265886749142, 1.0224170870092517, 0.6611871929382753, 1.8284678182606746]
+PASS mass, capacity and scalar checks using the three early targets
+PASS pinned files, reconstructed solvers and inputs
+covered 10954 of 10954 remaining 0
+depths [(2, 1), (4, 48), (8, 1119), (16, 2888), (32, 4286), (64, 2025), (128, 547), (256, 40)]
+max accepted ppb and location (999999999, (157, 102))
+upper calls, credit calls, early skips, accepted leaves, area units 10002907 1503377 1001 7523838 91888812032
+data digest 0b4e0d79b270e29401b9f7603e71a6eb1c5c1c5b8e590d550ea94ad952a8eeb9
+PASS all eligible cells and cover accounting
+1 131072 484781576 515260000 full lower 1.0000364738719307 ppb 36473
+2 131072 660159042 339880000 full lower 1.0000320940957375 ppb 32094
+3 131072 764962172 235080000 full lower 1.000034121085603 ppb 34121
+4 131072 883943186 116100000 full lower 1.0000338828590307 ppb 33882
+5 131072 920927086 79120000 full lower 1.00003739361859 ppb 37393
+6 131072 962138837 37900000 full lower 1.0000287108817445 ppb 28710
+7 131072 993557554 6480000 full lower 1.0000270972125815 ppb 27097
+8 2097152 1000013087 0 full lower 1.0000025622707336 ppb 2562
+PASS eight-layer obstruction
+PASS first
+PASS second_weighted
+PASS third
+PASS comparison 1
+PASS comparison 2
+PASS comparison 3
+PASS comparison 4
+PASS comparison 5
+PASS comparison 6
+PASS comparison 7
+PASS comparison 8
+PASS cell 117 56 0 999999999 32 980 136 0 737 8388608 8.15155 2.55495 10.7117

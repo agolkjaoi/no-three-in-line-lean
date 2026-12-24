@@ -1,0 +1,220 @@
+// Eight-layer certificate. Adapted from Alswek123 sector.cpp, including a lower enclosure.
+// Compile with signed overflow traps as specified in the README.
+// @sector 3 21
+constexpr I scale=100000, unit=1000000, R_dummy=128;
+I R;
+// @sector 23 35
+    int old[K+1][K+1],g[K][K]; int k,h[K][K],t[K+1][K+1];
+// @sector 37 41
+        for(int i=0;i<=k;i++)for(int j=0;j<=k;j++)require(bool(in>>t[i][j])&&abs(I(t[i][j]))<=2100000000,"clock");
+        for(int i=0;i<=k;i++)for(int j=0;j<=k;j++)require(bool(in>>old[i][j]));
+        for(int i=0;i<k;i++)for(int j=0;j<k;j++)require(bool(in>>g[i][j])&&0<=g[i][j]&&g[i][j]<=100*h[i][j]);
+        for(int i=0;i<=k;i++)for(int j=0;j<=k;j++)require(t[i][j]==t[j][i]&&(i==k||j==k||h[i][j]==h[j][i]),"symmetry");
+        for(int f=0;f<=1;f++)for(int i=0;i<k;i++)for(int j=0;j<k;j++){
+            auto &c=a[f][i][f?k-1-j:j];
+            c.rho=h[i][j];
+            c.high=-2100000001;c.low=2100000001;
+// @sector 48 62
+            p.t[s]=(I(d)-max(l,r))*t[a][b]+min(l,r)*t[a+1][b+1]+(l>=r?(l-r)*t[a+1][b]:(r-l)*t[a][b+1]);
+// @sector 64 68
+struct Add {W a[3]={},b[3]={};};
+// @sector 70 76
+    vector<array<array<W,3>,2>> mov;
+// @sector 78 94
+                    inc[l].a[i]+=a[i]*W(c);inc[l].b[i]+=b[i]*W(c);
+                    inc[r].a[i]-=a[i]*W(c);inc[r].b[i]-=b[i]*W(c);
+// @sector 97 106
+                    inc[l].a[i]+=a[i]*W(c);inc[l].b[i]+=b[i]*W(c);
+                    inc[r].a[i]-=a[i]*W(c);inc[r].b[i]-=b[i]*W(c);
+                    // inc represents endpoint indices [l,r). Right values need the tangent of the bin to their left.
+                    if(l>1)mov[l-1][1][i]-=(l*a[i]+b[i])*W(c)*R;
+                    mov[r-1][1][i]+=(r*a[i]+b[i])*W(c)*R;
+// @sector 112 117
+            W val=(z.a[i]*j+z.b[i])*R;
+// @sector 119 130
+    template<bool Init> inline void apply(const Arc &v,I j,W (&tmp)[2][3]){
+        I A=v.a*n,B=v.b;
+        I z=2*j+1,h=2*A+B*z;
+        for(int e=0;e<2;e++){
+            I t=j+e,den=A+B*t;
+            I u=v.u[0];
+            W w=W(u)*n*R;
+            W val;
+            if(A&&B&&((A>0)==(B>0)?u>0:u<0)){
+                val=ceildiv<W>(2*w*t,h)+ceildiv<W>(w*B*z*(z-2*t),W(h)*h);
+            }else val=ceildiv<W>(w*t,den);
+            for(int i=0;i<3;i++)tmp[e][i]=val;
+        }
+    }
+    static constexpr int L=8;
+    static constexpr I cost[8]={25763000,16994000,11754000,5805000,3956000,1895000,324000,0};
+    static constexpr I cuts[9]={-4000000,-4000000,-4000000,915000,956000,1008000,1063000,1120000,4000000};
+    I pay[8]{};
+    vector<array<int,L>> small;
+    int v0=0,slimit=1000;
+    // -t times the length of intersection with a fixed clipped triangle.
+    void clipped(const Pivot &p,const Cell& c,int s,int flip,int lo,int hi,int m){
+        const Vertex *v[3]={&c.v[s],&c.v[s+1],&c.v[(s+2)%4]};
+        auto &q=*v[0];auto &r=*v[1];auto &w=*v[2];
+        Bound edge[7]; int cnt=0;
+        auto append=[&](I a,I b,I base){
+            require(cnt<7);
+            Bound &h=edge[cnt++];h.a=a;h.b=b;
+            for(int i=0;i<3;i++)h.u[i]=base+a*(I(q.x)*d-p.x[i])+b*(I(q.y)*d-p.y[i]);
+        };
+        for(int l=0;l<3;l++){
+            auto &a=*v[l];auto &b=*v[(l+1)%3];
+            I ax=b.y-a.y,ay=a.x-b.x;
+            if(flip){ax=-ax;ay=-ay;}
+            append(ax,ay,d*(ax*(a.x-q.x)+ay*(a.y-q.y)));
+        }
+        auto old=[&](const Vertex &z){return I(F.old[z.x][flip?k-z.y:z.y]);};
+        auto cut1=[&](I a,I b,I c0,I c1,I c2,I z){
+            if(min({c0,c1,c2})>=z)return false;
+            if(max({c0,c1,c2})>z)append(a,b,z-c0);
+            return true;
+        };
+        I threshold=min({p.t[0],p.t[1],p.t[2]})-d;
+        if(!cut1((I(r.t)-q.t)*(r.x-q.x),(I(w.t)-r.t)*(w.y-r.y),I(q.t)*d,I(r.t)*d,I(w.t)*d,threshold))return;
+        auto ocut=[&](I sign,I z){
+            return cut1(sign*(old(r)-old(q))*(r.x-q.x),sign*(old(w)-old(r))*(w.y-r.y),sign*old(q)*d,sign*old(r)*d,sign*old(w)*d,sign*z*d);
+        };
+        if(!ocut(1,cuts[max(3,m+1)]))return;
+        if(m>=3 && !ocut(-1,cuts[m]))return;
+        auto scut=[&](I sign,I z){
+            auto sum=[&](const Vertex& v){return sign*(v.x+(flip?k-v.y:v.y))*d;};
+            return cut1(sign,(flip?-sign:sign),sum(q),sum(r),sum(w),sign*z*d);
+        };
+        if(slimit<1000&&!scut(1,slimit))return;
+        if((m==0&&!scut(1,76))||(m==1&&(!scut(-1,76)||!scut(1,80)))||(m==2&&!scut(-1,80)))return;
+        for(int j=lo;j<hi;j++){
+            W bnd[2][2][3];bool seen[2]={};bool ok=true;
+            for(int l=0;l<cnt;l++){
+                auto &h=edge[l];
+                I x=h.a*n+h.b*j,y=x+h.b;
+                if(min(x,y)<=0&&max(x,y)>=0){ok=false;break;}
+            }
+            if(!ok)continue;
+            for(int l=0;l<cnt;l++){
+                auto &h=edge[l];int t=(h.a*n+h.b*j<0);
+                Arc neg{t?-h.a:h.a,t?-h.b:h.b,{-h.u[0],-h.u[1],-h.u[2]}};
+                W tmp[2][3];
+                apply<true>(neg,j,tmp);
+                for(int e=0;e<2;e++)for(int i=0;i<3;i++)if(!seen[t]||tmp[e][i]>bnd[t][e][i])bnd[t][e][i]=tmp[e][i];
+                seen[t]=true;
+            }
+            require(seen[0]&&seen[1]);
+            W sum=0;
+            for(int e=0;e<2;e++)for(int i=0;i<3;i++)sum+=bnd[0][e][i]+bnd[1][e][i];
+            if(sum>=0)continue;
+            for(int e=0;e<2;e++)for(int i=0;i<3;i++)
+                mov[j][e][i]+=W(c.rho)*(bnd[0][e][i]+bnd[1][e][i]);
+        }
+    }
+    void credits(Pivot p,int flip){
+        if(flip)for(auto &z:p.y)z=k*d-z;
+        I low=min({p.t[0],p.t[1],p.t[2]})-d;
+        I xl=min({p.x[0],p.x[1],p.x[2]}),yl=min({p.y[0],p.y[1],p.y[2]});
+        for(int m=0;m<L;m++){
+            fill(mov.begin(),mov.end(),array<array<W,3>,2>{});
+            for(int i=0;i<=k;i++)fill_n(corners[i],k+1,0LL);
+            for(int x=0;x<k;x++){
+                if(v0<3&&m>v0)break;
+                I lower=yl+min<I>(0,I(x)*d-xl-1);
+                I upper=yl+1+max<I>(0,I(x+1)*d-xl);
+                int y0=max(0,int(lower/d)-2),y1=min(k-1,int(upper/d)+1);
+                for(int y=y0;y<=y1;y++){
+                    Cell c=F.a[flip][x][y];
+                    int yy=flip?k-1-y:y;c.rho=F.g[x][yy];
+                    if(!c.rho||I(c.low)*d>=low)continue;
+                    auto &t=F.old;
+                    I a0=min({t[x][yy],t[x+1][yy],t[x][yy+1],t[x+1][yy+1]});
+                    I a1=max({t[x][yy],t[x+1][yy],t[x][yy+1],t[x+1][yy+1]});
+                    I s0=x+yy,s1=s0+2;
+                    I smin=m==1?76:(m==2?80:0),smax=m==0?76:(m==1?80:1000);
+                    smax=min<I>(smax,slimit);
+                    if(a1<=cuts[m]||a0>=cuts[max(3,m+1)]||s1<=smin||s0>=smax)continue;
+                    if(I(c.high)*d<=low&&a0>=cuts[m]&&a1<=cuts[max(3,m+1)]&&s0>=smin&&s1<=smax){
+                        corners[x+1][y]-=c.rho;corners[x+1][y+1]+=c.rho;
+                        corners[x][y]+=c.rho;corners[x][y+1]-=c.rho;
+                    }else{
+                        I a=x*d-xl-1,b=(x+1)*d-xl,f=y*d-yl-1,g=(y+1)*d-yl;
+                        int j0=1,j1=n;
+                        if(b<=0){swap(a,b);a=-a;b=-b;swap(f,g);f=-f;g=-g;}
+                        if(b>0)j0=max(1,int(clamp<I>(f*n/b,0,n)));
+                        if(b==0&&f>0)continue;
+                        if(a>0)j1=min(n,int(clamp<I>(g*n/a,-1,n))+1);
+                        if(a<0)j0=max(j0,int(clamp<I>(g*n/a,0,n)));
+                        if(a==0&&g<0)continue;
+                        if(j0>=j1)continue;
+                        clipped(p,c,0,flip,j0,j1,m);clipped(p,c,2,flip,j0,j1,m);
+                    }
+                }
+            }
+            rect(p);
+            for(int j=1;j<n;j++){
+                for(int e=0;e<=1;e++){
+                    W a=mov[j][e][0];
+                    require(mov[j][e][1]==a&&mov[j][e][2]==a);
+                    I z=narrow(-W(a)/(I(j+e)*d*k*R));
+                    small[2*j+e][m]=a>0?-1:int(clamp<I>(z,0,160000000));
+                }
+                if(small[2*j][m]<0||small[2*j+1][m]<0)small[2*j][m]=small[2*j+1][m]=0;
+            }
+        }
+        for(int j=1;j<n;j++){
+            const auto &a=small[2*j],&b=small[2*j+1];
+            W poly=0,err=0;
+            I s=0,r=0,z=0;
+            for(int i=0;i<8;i++){
+                s+=a[i];r+=b[i];z+=max(a[i]-b[i],0);
+                for(int h=0;h<8;h++){
+                    I charge=cost[max(i,h)]*(i==h?(i==v0?6:3):((i==v0||h==v0)?3:2));
+                    poly+=(600000000-charge)*(W(2)*a[i]*a[h]+W(a[i])*b[h]+W(b[i])*a[h]+W(2)*b[i]*b[h]);
+                }
+            }
+            // Integral of the linear interpolant's product, minus a rigorous change of variable error.
+            err=ceildiv<W>(W(2)*600000000*z*max(s,r),j);
+            integral+=max<W>(0,poly-err);
+        }
+    }
+    W integral=0;
+    void witness(int id){
+        v0=id;
+        // Coordinates on the 160 by 160 board
+        int pts[8][3]={{103,49,2},{263,57,4},{82,5,1},
+        {95860886,2860886,1000000},{76626061,23000000,1000000},
+        {96000000,16213060,1000000},{96000000,24072291,1000000},{147,48,1}};
+        d=pts[id][2];R=(d==1?512:(d==2?256:(d==4?128:1)));
+        int x=pts[id][0],y=pts[id][1];
+        auto p=F.get(x,y,0,d);
+        require(F.h[x/d][y/d]>0);
+        auto &o=F.old;int a=x/d,b=y/d;
+        I l=x%d,r=y%d;
+        I tau=(d-max(l,r))*o[a][b]+min(l,r)*o[a+1][b+1]+(l>=r?(l-r)*o[a+1][b]:(r-l)*o[a][b+1]);
+        if(id<=2){
+            slimit=id==0?76:(id==1?80:87);
+            require(tau<915000LL*d&&x+y==slimit*d);
+            require(F.h[(x-1)/d][(y-1)/d]>0);
+            p.t[0]=2100000000LL*d;
+        }else require(tau>=cuts[id]*d&&tau<cuts[id+1]*d);
+        for(int i=1;i<3;i++){
+            p.x[i]=p.x[0];p.y[i]=p.y[0];p.t[i]=p.t[0];
+        }
+        small.resize(2*n);
+        for(int s=0;s<2;s++){
+            credits(p,0);credits(p,1);swap(p.x,p.y);
+        }
+        W den=W(100000000000000LL)*n*600000000*6;
+        I bound=I((integral*30396355)/(den/10));
+        cout<<id+1<<" "<<n<<" "<<bound<<" "<<20*cost[id]<<endl;
+    }
+};
+int main(int argc,char**argv){
+    F.load("fineboard.dat");
+    require(argc==3);
+    int id=atoi(argv[1]),n=atoi(argv[2]);
+    require(id>=0&&id<8&&n>=16&&n<=2097152);
+    Solver solver(n);
+    solver.witness(id);
+}

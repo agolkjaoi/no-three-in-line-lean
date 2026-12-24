@@ -1,5 +1,11 @@
 # 正方格子の no-three-in-line 問題
 
+**2026年12月24日の研究稿**　[八層の順序を使った下界案](docs/research-notes/structural-1573/README_JA.md)では、十分大きいすべての $n$ について、$n\times n$ 格子に共線三点を含まない **少なくとも $\lceil1.573008n\rceil$ 点** を置けると主張しています。転置対称性を使って後続の全10,954セルを直接検査しました。従来の角度上界 (A) を仮定せず、[52層版の確率論的帰着](docs/research-notes/layered-15716/layered.pdf)を使います。AIを用いた未査読稿で、Lean証明の対象外です。
+
+[図解PDF](docs/research-notes/structural-1573/structural-1573.pdf) · [英語の証明](docs/research-notes/structural-1573/PROOF.md) · [検算手順](docs/research-notes/structural-1573/README_JA.md#検算) · [補償の下界の計算](docs/research-notes/structural-1573/METHOD_JA.md)
+
+## 前稿の配置数の下界
+
 **2026年12月23日の研究稿**　[先頭三層の処理順を変えた下界案](docs/research-notes/three-orders/README_JA.md)では、十分大きいすべての $n$ で、共線三点を含まない **ちょうど $\lceil1.572234n\rceil$ 点** の集合が少なくとも $n^{0.05101n}$ 個あると主張しています。[52層版](docs/research-notes/layered-15716/README_JA.md)の先頭三層で処理順を変えた、AI生成の未査読稿です。Alswek123 の角度上界と両稿の確率論の議論が前提です。既存のLean証明の対象外です。
 
 [英語PDF](docs/research-notes/three-orders/three-orders.pdf) · [検算手順と記録](docs/research-notes/three-orders/README_JA.md#検算方法) · [以前の二重フィルタ版 1.57163016](docs/research-notes/double-filter/README_JA.md)

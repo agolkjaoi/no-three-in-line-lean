@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-24 — An eight-layer certificate for a proposed bound of 1.573008
+
+Added an [illustrated summary](docs/research-notes/structural-1573/structural-1573.pdf), [proof](docs/research-notes/structural-1573/PROOF.md) and [replay package](docs/research-notes/structural-1573/README.md) with direct coverage of the later layers. The new certificate bypasses the previously assumed angular maximum and includes a comparison of local orders. Earlier counts and Lean statements are unchanged.
+
 ## 2026-12-23 — Three local orders and a conditional bound of 1.572234
 
 Added a [15-page paper](docs/research-notes/three-orders/three-orders.pdf), [reproduction package](docs/research-notes/three-orders/README.md) and [Japanese guide](docs/research-notes/three-orders/README_JA.md). The new design reorders the first three layers of the single-filter construction and gives two proposed bounds on configuration counts. Added an independent line integration check. The earlier double-filter draft and Lean sources are unchanged.

@@ -1,5 +1,7 @@
 # Mathematical research notes
 
+[Eight layers for the no-three-in-line problem](structural-1573/README.md) proposes a liminf lower bound of 1.573008277656578420… using the correlated thinning reduction. This unrefereed AI-generated note checks the entire angular domain directly and isolates an obstruction for increasing coordinate sum. [Illustrated summary](structural-1573/structural-1573.pdf) · [Proof](structural-1573/PROOF.md) · [Replay](structural-1573/README.md#reproduce-the-checks) · [日本語](structural-1573/README_JA.md)
+
 [Three local orders for the no-three-in-line problem](three-orders/README.md) changes the order within the first three layers of the 52-layer construction. This AI-generated, unrefereed draft gives conditional bounds of 1.572234023874828… for the liminf and $n^{0.05101n}$ for the number of legal sets of exactly $\lceil1.572234n\rceil$ points for sufficiently large $n$. [English paper](three-orders/three-orders.pdf) · [Reproduce the checks](three-orders/README.md#reproduce-the-checks) · [日本語](three-orders/README_JA.md)
 
 [A double filter for the no-three-in-line problem](double-filter/README.md) extends the 52-layer construction below. The conditional claims are a liminf bound of 1.571630161176485… and at least $n^{0.03312n}$ unordered configurations at size $\lceil1.57163016n\rceil$ for all sufficiently large $n$. [English paper](double-filter/double-filter.pdf) · [Replay record](double-filter/evidence/replay.txt) · [日本語](double-filter/README_JA.md)

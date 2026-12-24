@@ -1,0 +1,7 @@
+cut 915000 scale 16 kink 30 bound 765700 initial 286
+D=4 N=320 visits=3328 max=821916 x=337 y=15 unresolved=1238
+D=8 N=640 visits=4856 max=791804 x=674 y=31 unresolved=1465
+D=16 N=1280 visits=5860 max=776708 x=1347 y=63 unresolved=1903
+D=32 N=2560 visits=7612 max=769165 x=2694 y=127 unresolved=1831
+D=64 N=5120 visits=7324 max=765397 x=5384 y=256 unresolved=0
+PASS

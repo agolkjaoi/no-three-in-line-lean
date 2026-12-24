@@ -1,8 +1,14 @@
 # Mathematical, computational and formalization status
 
+## Eight layers · 24 December 2026
+
+The [eight-layer note](docs/research-notes/structural-1573/README.md) proposes a liminf bound of 1.573008277656578420… . It uses Sections 2–10 of the correlated thinning paper and a direct angular certificate. The upstream clock and solver are pinned inputs. No old sector maximum is assumed. The [comparison](docs/research-notes/structural-1573/PROOF.md#6-what-changing-the-order-buys) only excludes increasing coordinate sum within the three early layers for this fixed density shape, label assignment and late clock.
+
+The [complete late run](docs/research-notes/structural-1573/evidence/verified.log) accepted 7,523,838 triangles across 10,954 cells with zero unresolved. The [publication audit](docs/research-notes/structural-1573/evidence/replay.txt) checked the input and solver hashes and all integer records, then reran the three early covers, the eight comparison witnesses and cell (117, 56). The probabilistic argument and interpretation of the enclosures remain unrefereed and outside Lean. No configuration count is claimed for this design.
+
 ## Three local orders · 23 December 2026
 
-The [new draft](docs/research-notes/three-orders/README.md) proposes a liminf bound of 1.572234023874828… and at least $n^{0.05101n}$ legal sets of exactly $\lceil1.572234n\rceil$ points for all sufficiently large $n$. A second design gives $n^{0.05274n}$ at size $\lceil1.572219n\rceil$. Both use the 52-layer probability argument, the external ordinary160 angular bound (A) and its local patch. They do not use the double filter. The claims are unrefereed and outside the Lean formalization.
+The [three-order draft](docs/research-notes/three-orders/README.md) proposes a liminf bound of 1.572234023874828… and at least $n^{0.05101n}$ legal sets of exactly $\lceil1.572234n\rceil$ points for all sufficiently large $n$. A second design gives $n^{0.05274n}$ at size $\lceil1.572219n\rceil$. Both use the 52-layer probability argument, the external ordinary160 angular bound (A) and its local patch. They do not use the double filter. The claims are unrefereed and outside the Lean formalization.
 
 The [early and integral run](docs/research-notes/three-orders/evidence/angles-integral.txt) reproduced the angular bounds, the 7,504 terminal-cell comparisons and the counting integral. The [later run](docs/research-notes/three-orders/evidence/late.txt) reproduced the 17 bands and the [terminal cover](docs/research-notes/three-orders/late.log) with zero unresolved boxes. A [second implementation](docs/research-notes/three-orders/evidence/capacity.txt) verified the maximum line load. The 32 upstream summaries and 38-cell patch record were checked against the shared inputs. The probability lemmas and the geometric reductions are mathematical arguments.
 
