@@ -2,7 +2,7 @@
 
 **Research draft · 25 December 2026.** [Shared moduli and two clocks](docs/research-notes/shared-157802/README.md) proposes **at least $\lceil1.57802n\rceil$ points** with no three collinear on every sufficiently large $n\times n$ grid, conditional on a [probability lemma for shared moduli](docs/research-notes/shared-157802/source/theory/shared_ja.md). The first table failed. After correcting two clock entries, we recomputed all 15,074,340 terminal bounds. The AI-generated draft is unrefereed and outside the Lean formalization.
 
-[Derivation](docs/research-notes/shared-157802/PROOF.md) · [Full replay log](docs/research-notes/shared-157802/source/review/replay.log) · [Reproduce the checks](docs/research-notes/shared-157802/README.md#reproduce-the-checks) · [Download ZIP](https://raw.githubusercontent.com/agolkjaoi/no-three-in-line-lean/main/docs/research-notes/shared-157802/ntl_157802_full_replay_20261225.zip) · [日本語](docs/research-notes/shared-157802/README_JA.md)
+[Derivation](docs/research-notes/shared-157802/PROOF.md) · [Full replay log](docs/research-notes/shared-157802/source/review/replay.log) · [Reproduce the checks](docs/research-notes/shared-157802/README.md#reproduce-the-checks) · [Download ZIP](https://raw.githubusercontent.com/agolkjaoi/no-three-in-line-lean/main/docs/research-notes/shared-157802/ntl_157802_full_replay_20261225.zip) · [日本語](docs/research-notes/shared-157802/README_JA.md) · [Cross-checks](docs/research-notes/shared-157802/independent/README.md)
 
 ## Earlier eight-layer construction
 

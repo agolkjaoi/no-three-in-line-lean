@@ -1,0 +1,10 @@
+e* = 218130072321/250000000000 min discount = 1/40000000 eta = 1/100000000
+kappa, theta, s, chi = 3/50 3/200 3/100 1/100
+cushion 0 all 21 roles, inertia (+,-,0) [(1, 17, 3), (1, 18, 2), (1, 19, 1), (1, 20, 0)]
+cushion 1/100000000 all 21 roles, inertia (+,-,0) [(1, 17, 3), (1, 18, 2), (1, 19, 1), (1, 20, 0)]
+m=0, ordered distinct-label cases 268
+denominator 4 integral offsets 126 minimum distance 0
+denominator 11 integral offsets 0 minimum distance 1/11
+denominator 2001 integral offsets 0 minimum distance 2/2001
+Support transition checked at R=1/1000 and R=1/10000
+EXACT PARAMETER CHECKS PASSED

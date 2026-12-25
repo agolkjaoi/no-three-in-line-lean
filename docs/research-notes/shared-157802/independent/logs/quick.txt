@@ -1,0 +1,33 @@
+== table
+mass 4039731200025609/2560000000000000 1.5780200000100035
+line load (1, -1) offset 93 = 319938318399637/160000000000000 1.9996144899977313
+line load (2, -1) offset 111 = 26623851990229/20000000000000 1.33119259951145
+line load (1, 1) offset -35 = 2785440878529/2500000000000 1.1141763514116
+axis load 39992290621767/20000000000000 1.99961453108835  height >= 8 at most 1.099576968845
+max a+w = 0.872520289284  max a = 0.436260144642  discounts from 2.5e-08 to 0.436260144642
+kappa=0.06 theta=0.015 s=0.03 chi=0.01 eta=1e-8 satisfy every inequality; 1-e* = 0.127479710716
+the older ranges a<kappa<1-2a (cluster_ja) and a<kappa<1-e, e=2a (layered.tex) are empty for a = 0.436260144642
+== identities
+average over sigma equals D_ib exactly in 159 cases; F vanishes for sigma != 0 in 89 cases below the threshold
+== forest
+roots 23949 leaves 15074340 no open leaf, every split complete; methods {'A': 1430, 'B': 12380, 'C': 87066, 'D': 222357, 'E': 263787, 'F': 33758, 'G': 8756, 'H': 26, 'a': 3151243, 'b': 2192668, 'c': 1629054, 'd': 43397, 'e': 17370, 'f': 335, 'i': 5855876, 'j': 194902, 'q': 1118691, 'r': 108694, 's': 123139, 't': 8977, 'u': 434}
+== peaks
+H includes the 1e-8 cushion. Slopes per chart: 65536.
+First probe, without and with cushion: 0.999838060674 0.999838070866
+H = 0.9998381  role 20  at (152.9999999, 10.1500000)
+H = 0.9997558  role 20  at (154.0000001, 16.7200000)
+H = 0.9997168  role 20  at (152.0595000, 151.1900000)
+H = 0.9996389  role 20  at (159.2530000, 114.0000001)
+H = 0.9995916  role 20  at (154.0000001, 56.8100000)
+H = 0.9995612  role 20  at (157.0000001, 54.7300000)
+H = 0.9995540  role 20  at (158.0000001, 54.2500000)
+at (137.999999, 2.865): old without cushion 1.000239914020, corrected with cushion 0.998986184414
+== chords
+envelopes: 512 triangles, 838560 slopes, 21 roles each. Smallest (envelope - chord): per role -1.8e-16, total chord 1.3e-09
+== leaves
+random leaves (seed 11): 400 leaves recomputed, all below 1, largest bound 0.999999471834
+  smallest (bound - H) over 810 random points of these leaves: 5.95e-05, after refining close points to 4096 and 32768 slopes; 7 s
+== rare
+every leaf with method H, f or u: 795 leaves recomputed, all below 1, largest bound 0.999998895306
+  smallest (bound - H) over 828 random points of these leaves: 7.37e-05, after refining close points to 4096 and 32768 slopes; 13 s
+ALL QUICK CHECKS FINISHED

@@ -2,7 +2,7 @@
 
 **2026年12月25日の研究稿**　[法を共有し、二つの時計を使う下界案](docs/research-notes/shared-157802/README_JA.md)では、[法を共有する場合の確率補題](docs/research-notes/shared-157802/source/theory/shared_ja.md)を前提に、十分大きいすべての $n$ について、$n\times n$ 格子に共線三点を含まない **少なくとも $\lceil1.57802n\rceil$ 点** を置けると主張しています。元の表に反例が見つかったため、時計の2か所を修正し、末端三角形15,074,340個の上界を全件再計算しました。AIを用いた未査読稿で、Lean証明の対象外です。
 
-[証明の流れ（英語）](docs/research-notes/shared-157802/PROOF.md) · [全件再検算ログ](docs/research-notes/shared-157802/source/review/replay.log) · [再現方法](docs/research-notes/shared-157802/README_JA.md#再現方法) · [再現用ZIP](https://raw.githubusercontent.com/agolkjaoi/no-three-in-line-lean/main/docs/research-notes/shared-157802/ntl_157802_full_replay_20261225.zip)
+[証明の流れ（英語）](docs/research-notes/shared-157802/PROOF.md) · [全件再検算ログ](docs/research-notes/shared-157802/source/review/replay.log) · [再現方法](docs/research-notes/shared-157802/README_JA.md#再現方法) · [再現用ZIP](https://raw.githubusercontent.com/agolkjaoi/no-three-in-line-lean/main/docs/research-notes/shared-157802/ntl_157802_full_replay_20261225.zip) · [確率補題の統合稿](docs/research-notes/shared-157802/FILTER_LEMMA_JA.md) · [監査と追試](docs/research-notes/shared-157802/AUDIT_JA.md)
 
 ## 前稿の八層構成
 

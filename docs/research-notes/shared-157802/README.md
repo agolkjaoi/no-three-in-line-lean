@@ -12,6 +12,8 @@ $$
 
 The strict excess over 1.57802 gives **at least $\lceil 1.57802n\rceil$ points for every sufficiently large $n$** under those assumptions. The finite geometric tests have been replayed in full. The probability argument, the enclosure proofs and their implementations still need independent review. The repository's Lean results do not establish this claim. We give no effective starting size or count of configurations.
 
+**Audit follow-up.** The [consolidated argument](FILTER_LEMMA_JA.md) and [comparison with earlier proofs](AUDIT_JA.md) are in Japanese. The [second evaluator and test logs](independent/README.md) include exact checks on the finite parameters and sample comparisons of chord lengths and risks. The all-terminal replay uses the original enclosure code. The second evaluator samples points in floating point.
+
 ## What changed
 
 The design uses nine moduli across 21 roles. In the early part of the sweep, distance from the diagonal determines the role, while a separate clock determines when the point is processed. This lets nearby points exchange priority without changing their filter widths. The [earlier eight-layer note](../structural-1573/README.md) used a different construction.

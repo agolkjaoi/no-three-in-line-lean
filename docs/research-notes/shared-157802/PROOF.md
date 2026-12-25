@@ -8,6 +8,8 @@ This note spells out the implication being claimed and the finite checks support
 
 Write $F(n)$ for the maximum size of a no-three-in-line subset of the square grid of side $n$. Consider a bounded nonnegative density $g$ on the unit square, a finite polygonal partition, and a piecewise affine order with no constant clock on a positive-area piece. Each role $i$ has a modulus group $C_i$ with exponent $a_{C_i}$ and a width exponent $w_i$. Different roles may share a modulus and have different widths.
 
+The [consolidated filtering argument in Japanese](FILTER_LEMMA_JA.md) derives the mass, line and risk bounds for the present exponents and states precisely which sweep result it invokes. The [dependency table](AUDIT_JA.md) lists the earlier restrictions that cannot be used here. The [parameter checks](independent/README.md) test the current input. They do not justify the asymptotic estimates.
+
 The proposed reduction in [Sections 1–6 of the shared-modulus note](source/theory/shared_ja.md) assumes $0<w_i\le a_{C_i}$ and $\max_i(a_{C_i}+w_i)<1$. Its two geometric tests require uniform slack.
 
 1. Every line in a primitive integer direction $d$ has load $\int g(z+sd)\,ds<2$, with $g$ extended by zero.
