@@ -1,5 +1,11 @@
 # Mathematical, computational and formalization status
 
+## Shared moduli and two clocks · 25 December 2026
+
+The [new draft](docs/research-notes/shared-157802/README.md) proposes $\liminf F(n)/n \ge 1.578020000010003515625$, conditional on the [shared-modulus lemma](docs/research-notes/shared-157802/source/theory/shared_ja.md) and its dependencies. The argument allows modulus exponents above $1/3$. The [derivation](docs/research-notes/shared-157802/PROOF.md) identifies where the extension is needed.
+
+The [first table fails on a square of positive area](docs/research-notes/shared-157802/source/original/witness/note_ja.md). Two transpose-related clock entries were changed without changing the density. For the corrected input the maximum primitive line load was 1.99961453108835. The [full replay](docs/research-notes/shared-157802/source/review/replay.log) recomputed all 15,074,340 terminal bounds covering 23,949 root triangles up to symmetry. All passed. This checks the finite certificate using the same enclosure method as the search. The probabilistic proof, geometric estimates and implementation still require independent review. No Lean statement or count of configurations was updated.
+
 ## Eight layers · 24 December 2026
 
 The [eight-layer note](docs/research-notes/structural-1573/README.md) proposes a liminf bound of 1.573008277656578420… . It uses Sections 2–10 of the correlated thinning paper and a direct angular certificate. The upstream clock and solver are pinned inputs. No old sector maximum is assumed. The [comparison](docs/research-notes/structural-1573/PROOF.md#6-what-changing-the-order-buys) only excludes increasing coordinate sum within the three early layers for this fixed density shape, label assignment and late clock.

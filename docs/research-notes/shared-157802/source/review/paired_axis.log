@@ -1,0 +1,8 @@
+workers 10 samples 256 seed 12124 pool 20346
+wall 27.73117249400002 open 0 capped 0
+original worker seconds [88.139112326, 69.92522839399987] visits leaves inherited hits misses [6284, 4777, 437, 6215, 597] hist [0, 0, 0, 0, 435, 1955, 1346, 1029, 12, 0, 0, 0, 0, 0, 0]
+late hours [12.45332208  9.87985206]
+strip worker seconds [55.43472268699989, 44.133416650000385] visits leaves inherited hits misses [3700, 2839, 219, 3666, 466] hist [0, 0, 0, 0, 548, 1781, 486, 24, 0, 0, 0, 0, 0, 0, 0]
+late hours [7.83246436 6.23568399]
+speed ratio 1.587499191734539
+fewer/same/more leaves 106 150 0

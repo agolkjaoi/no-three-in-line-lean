@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-25 — Proposed 1.57802 bound with shared moduli and two clocks
+
+Added the [conditional derivation](docs/research-notes/shared-157802/PROOF.md), [counterexample to the first table](docs/research-notes/shared-157802/source/original/witness/note_ja.md) and [corrected table with the complete replay package](docs/research-notes/shared-157802/README.md#reproduce-the-checks). The correction preserves the mass. The full replay passed on all 15,074,340 terminal triangles. The probability argument remains unrefereed. The Lean code is unchanged.
+
 ## 2026-12-24 — An eight-layer certificate for a proposed bound of 1.573008
 
 Added an [illustrated summary](docs/research-notes/structural-1573/structural-1573.pdf), [proof](docs/research-notes/structural-1573/PROOF.md) and [replay package](docs/research-notes/structural-1573/README.md) with direct coverage of the later layers. The new certificate bypasses the previously assumed angular maximum and includes a comparison of local orders. Earlier counts and Lean statements are unchanged.

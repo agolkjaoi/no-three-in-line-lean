@@ -1,5 +1,7 @@
 # Mathematical research notes
 
+[Shared moduli and two clocks for the no-three-in-line problem](shared-157802/README.md) proposes at least $\lceil1.57802n\rceil$ points for all sufficiently large $n$, conditional on a probability lemma for sharing moduli. The AI-generated, unrefereed draft documents a failure of the original clock and a full replay of the corrected table. [Derivation](shared-157802/PROOF.md) · [Replay](shared-157802/README.md#reproduce-the-checks) · [日本語](shared-157802/README_JA.md)
+
 [Eight layers for the no-three-in-line problem](structural-1573/README.md) proposes a liminf lower bound of 1.573008277656578420… using the correlated thinning reduction. This unrefereed AI-generated note checks the entire angular domain directly and isolates an obstruction for increasing coordinate sum. [Illustrated summary](structural-1573/structural-1573.pdf) · [Proof](structural-1573/PROOF.md) · [Replay](structural-1573/README.md#reproduce-the-checks) · [日本語](structural-1573/README_JA.md)
 
 [Three local orders for the no-three-in-line problem](three-orders/README.md) changes the order within the first three layers of the 52-layer construction. This AI-generated, unrefereed draft gives conditional bounds of 1.572234023874828… for the liminf and $n^{0.05101n}$ for the number of legal sets of exactly $\lceil1.572234n\rceil$ points for sufficiently large $n$. [English paper](three-orders/three-orders.pdf) · [Reproduce the checks](three-orders/README.md#reproduce-the-checks) · [日本語](three-orders/README_JA.md)

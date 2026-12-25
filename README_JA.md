@@ -1,5 +1,11 @@
 # 正方格子の no-three-in-line 問題
 
+**2026年12月25日の研究稿**　[法を共有し、二つの時計を使う下界案](docs/research-notes/shared-157802/README_JA.md)では、[法を共有する場合の確率補題](docs/research-notes/shared-157802/source/theory/shared_ja.md)を前提に、十分大きいすべての $n$ について、$n\times n$ 格子に共線三点を含まない **少なくとも $\lceil1.57802n\rceil$ 点** を置けると主張しています。元の表に反例が見つかったため、時計の2か所を修正し、末端三角形15,074,340個の上界を全件再計算しました。AIを用いた未査読稿で、Lean証明の対象外です。
+
+[証明の流れ（英語）](docs/research-notes/shared-157802/PROOF.md) · [全件再検算ログ](docs/research-notes/shared-157802/source/review/replay.log) · [再現方法](docs/research-notes/shared-157802/README_JA.md#再現方法) · [再現用ZIP](https://raw.githubusercontent.com/agolkjaoi/no-three-in-line-lean/main/docs/research-notes/shared-157802/ntl_157802_full_replay_20261225.zip)
+
+## 前稿の八層構成
+
 **2026年12月24日の研究稿**　[八層の順序を使った下界案](docs/research-notes/structural-1573/README_JA.md)では、十分大きいすべての $n$ について、$n\times n$ 格子に共線三点を含まない **少なくとも $\lceil1.573008n\rceil$ 点** を置けると主張しています。転置対称性を使って後続の全10,954セルを直接検査しました。従来の角度上界 (A) を仮定せず、[52層版の確率論的帰着](docs/research-notes/layered-15716/layered.pdf)を使います。AIを用いた未査読稿で、Lean証明の対象外です。
 
 [図解PDF](docs/research-notes/structural-1573/structural-1573.pdf) · [英語の証明](docs/research-notes/structural-1573/PROOF.md) · [検算手順](docs/research-notes/structural-1573/README_JA.md#検算) · [補償の下界の計算](docs/research-notes/structural-1573/METHOD_JA.md)

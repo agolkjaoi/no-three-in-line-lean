@@ -1,0 +1,152 @@
+Assemble corrected forest
+mass 4039731200025609/2560000000000000
+S changes [(3, 138, 1145276361020, 1145226361020), (138, 3, 1145276361020, 1145226361020)]
+possibly affected 865
+{'same': 22979, 'new': 865, 'restored': 105} missing 0 []
+Proposed forest ff6349b8e15cebcf04f13a17703e93cbef6b807f10369c696cd8ee36adbc5670 requires full replay
+2026-12-25T01:09:23+09:00
+Build audit kernels from source with signed overflow detection
+independent integer agreement 60 cases 13380 coarse bins
+rank bound on closed box
+512 4 986878490026233451811351459735922441/986960440108933827097359224410000000 0.9999169672062121
+1536 4 68838656153335484311738546609482961/68857705123879104216094829610000000 0.9997233574585539
+ancestor recovery 1500 paths
+codes 34 midpoint comparisons 96 parent failed / child certified 0
+exact comparisons: triangles 60 bands 1680 replaced bins 1505
+floating checks on interiors, all 21 roles: 70392 directions, largest component excess 0
+NumPy scalar and native integer inputs agree
+split exact coefficient identity verified on synthetic inputs
+2026-12-25T01:09:48+09:00
+Replay ALL leaves with the corrected table
+shard 9 return 0 AUDITED RANGE parent 23889 of 23949 path - saved_read 160624 new 0 checked_leaves 120518 unresolved 0 sec 2108.362
+shard 0 return 0 AUDITED RANGE parent 23880 of 23949 path - saved_read 173260 new 0 checked_leaves 129995 unresolved 0 sec 2127.694
+shard 4 return 0 AUDITED RANGE parent 23884 of 23949 path - saved_read 171632 new 0 checked_leaves 128774 unresolved 0 sec 2178.904
+shard 3 return 0 AUDITED RANGE parent 23883 of 23949 path - saved_read 165548 new 0 checked_leaves 124211 unresolved 0 sec 2200.039
+shard 8 return 0 AUDITED RANGE parent 23888 of 23949 path - saved_read 167916 new 0 checked_leaves 125987 unresolved 0 sec 2204.862
+shard 1 return 0 AUDITED RANGE parent 23881 of 23949 path - saved_read 170556 new 0 checked_leaves 127967 unresolved 0 sec 2208.593
+shard 7 return 0 AUDITED RANGE parent 23887 of 23949 path - saved_read 169416 new 0 checked_leaves 127112 unresolved 0 sec 2251.577
+shard 5 return 0 AUDITED RANGE parent 23885 of 23949 path - saved_read 171804 new 0 checked_leaves 128903 unresolved 0 sec 2315.21
+shard 6 return 0 AUDITED RANGE parent 23886 of 23949 path - saved_read 179000 new 0 checked_leaves 134300 unresolved 0 sec 2365.788
+shard 2 return 0 AUDITED RANGE parent 23882 of 23949 path - saved_read 178548 new 0 checked_leaves 133961 unresolved 0 sec 2369.04
+shard 11 return 0 AUDITED RANGE parent 23891 of 23949 path - saved_read 157124 new 0 checked_leaves 117893 unresolved 0 sec 1916.956
+shard 12 return 0 AUDITED RANGE parent 23892 of 23949 path - saved_read 164152 new 0 checked_leaves 123164 unresolved 0 sec 1963.583
+shard 10 return 0 AUDITED RANGE parent 23890 of 23949 path - saved_read 162312 new 0 checked_leaves 121784 unresolved 0 sec 2059.02
+shard 13 return 0 AUDITED RANGE parent 23893 of 23949 path - saved_read 169500 new 0 checked_leaves 127175 unresolved 0 sec 2050.229
+shard 17 return 0 AUDITED RANGE parent 23897 of 23949 path - saved_read 165504 new 0 checked_leaves 124178 unresolved 0 sec 2140.007
+shard 15 return 0 AUDITED RANGE parent 23895 of 23949 path - saved_read 181280 new 0 checked_leaves 136010 unresolved 0 sec 2263.623
+shard 19 return 0 AUDITED RANGE parent 23899 of 23949 path - saved_read 163920 new 0 checked_leaves 122990 unresolved 0 sec 2124.24
+shard 18 return 0 AUDITED RANGE parent 23898 of 23949 path - saved_read 170060 new 0 checked_leaves 127595 unresolved 0 sec 2136.671
+shard 16 return 0 AUDITED RANGE parent 23896 of 23949 path - saved_read 181752 new 0 checked_leaves 136364 unresolved 0 sec 2296.042
+shard 14 return 0 AUDITED RANGE parent 23894 of 23949 path - saved_read 196076 new 0 checked_leaves 147107 unresolved 0 sec 2448.612
+shard 21 return 0 AUDITED RANGE parent 23901 of 23949 path - saved_read 161688 new 0 checked_leaves 121316 unresolved 0 sec 1968.067
+shard 22 return 0 AUDITED RANGE parent 23902 of 23949 path - saved_read 158288 new 0 checked_leaves 118766 unresolved 0 sec 1962.189
+shard 20 return 0 AUDITED RANGE parent 23900 of 23949 path - saved_read 168788 new 0 checked_leaves 126641 unresolved 0 sec 2086.392
+shard 23 return 0 AUDITED RANGE parent 23903 of 23949 path - saved_read 163352 new 0 checked_leaves 122564 unresolved 0 sec 2027.061
+shard 24 return 0 AUDITED RANGE parent 23904 of 23949 path - saved_read 168316 new 0 checked_leaves 126287 unresolved 0 sec 2069.257
+shard 25 return 0 AUDITED RANGE parent 23905 of 23949 path - saved_read 168084 new 0 checked_leaves 126113 unresolved 0 sec 2133.189
+shard 29 return 0 AUDITED RANGE parent 23909 of 23949 path - saved_read 161988 new 0 checked_leaves 121541 unresolved 0 sec 2017.021
+shard 28 return 0 AUDITED RANGE parent 23908 of 23949 path - saved_read 168736 new 0 checked_leaves 126602 unresolved 0 sec 2129.682
+shard 26 return 0 AUDITED RANGE parent 23906 of 23949 path - saved_read 172832 new 0 checked_leaves 129674 unresolved 0 sec 2227.057
+shard 27 return 0 AUDITED RANGE parent 23907 of 23949 path - saved_read 170716 new 0 checked_leaves 128087 unresolved 0 sec 2249.285
+shard 30 return 0 AUDITED RANGE parent 23910 of 23949 path - saved_read 161960 new 0 checked_leaves 121520 unresolved 0 sec 2044.133
+shard 31 return 0 AUDITED RANGE parent 23911 of 23949 path - saved_read 161140 new 0 checked_leaves 120905 unresolved 0 sec 2042.593
+shard 32 return 0 AUDITED RANGE parent 23912 of 23949 path - saved_read 175592 new 0 checked_leaves 131744 unresolved 0 sec 2251.241
+shard 33 return 0 AUDITED RANGE parent 23913 of 23949 path - saved_read 166388 new 0 checked_leaves 124841 unresolved 0 sec 2143.162
+shard 35 return 0 AUDITED RANGE parent 23915 of 23949 path - saved_read 164224 new 0 checked_leaves 123218 unresolved 0 sec 2298.249
+shard 37 return 0 AUDITED RANGE parent 23917 of 23949 path - saved_read 169728 new 0 checked_leaves 127346 unresolved 0 sec 2230.401
+shard 36 return 0 AUDITED RANGE parent 23916 of 23949 path - saved_read 171624 new 0 checked_leaves 128768 unresolved 0 sec 2276.205
+shard 34 return 0 AUDITED RANGE parent 23914 of 23949 path - saved_read 165212 new 0 checked_leaves 123959 unresolved 0 sec 2438.025
+shard 39 return 0 AUDITED RANGE parent 23919 of 23949 path - saved_read 168152 new 0 checked_leaves 126164 unresolved 0 sec 2320.625
+shard 38 return 0 AUDITED RANGE parent 23918 of 23949 path - saved_read 175512 new 0 checked_leaves 131684 unresolved 0 sec 2515.637
+shard 41 return 0 AUDITED RANGE parent 23921 of 23949 path - saved_read 166860 new 0 checked_leaves 125195 unresolved 0 sec 2180.165
+shard 43 return 0 AUDITED RANGE parent 23923 of 23949 path - saved_read 158524 new 0 checked_leaves 118943 unresolved 0 sec 1983.463
+shard 42 return 0 AUDITED RANGE parent 23922 of 23949 path - saved_read 167780 new 0 checked_leaves 125885 unresolved 0 sec 2092.832
+shard 40 return 0 AUDITED RANGE parent 23920 of 23949 path - saved_read 176324 new 0 checked_leaves 132293 unresolved 0 sec 2363.424
+shard 44 return 0 AUDITED RANGE parent 23924 of 23949 path - saved_read 163660 new 0 checked_leaves 122795 unresolved 0 sec 2063.001
+shard 45 return 0 AUDITED RANGE parent 23925 of 23949 path - saved_read 173424 new 0 checked_leaves 130118 unresolved 0 sec 2324.835
+shard 47 return 0 AUDITED RANGE parent 23927 of 23949 path - saved_read 171848 new 0 checked_leaves 128936 unresolved 0 sec 2288.318
+shard 48 return 0 AUDITED RANGE parent 23928 of 23949 path - saved_read 171440 new 0 checked_leaves 128630 unresolved 0 sec 2222.378
+shard 46 return 0 AUDITED RANGE parent 23926 of 23949 path - saved_read 174036 new 0 checked_leaves 130577 unresolved 0 sec 2504.528
+shard 49 return 0 AUDITED RANGE parent 23929 of 23949 path - saved_read 169324 new 0 checked_leaves 127043 unresolved 0 sec 2235.681
+shard 50 return 0 AUDITED RANGE parent 23930 of 23949 path - saved_read 178304 new 0 checked_leaves 133778 unresolved 0 sec 2377.966
+shard 51 return 0 AUDITED RANGE parent 23931 of 23949 path - saved_read 176132 new 0 checked_leaves 132149 unresolved 0 sec 2330.691
+shard 52 return 0 AUDITED RANGE parent 23932 of 23949 path - saved_read 179492 new 0 checked_leaves 134669 unresolved 0 sec 2397.807
+shard 53 return 0 AUDITED RANGE parent 23933 of 23949 path - saved_read 174356 new 0 checked_leaves 130817 unresolved 0 sec 2471.695
+shard 54 return 0 AUDITED RANGE parent 23934 of 23949 path - saved_read 172116 new 0 checked_leaves 129137 unresolved 0 sec 2422.299
+shard 55 return 0 AUDITED RANGE parent 23935 of 23949 path - saved_read 170380 new 0 checked_leaves 127835 unresolved 0 sec 2319.695
+shard 56 return 0 AUDITED RANGE parent 23936 of 23949 path - saved_read 172324 new 0 checked_leaves 129293 unresolved 0 sec 2425.542
+shard 58 return 0 AUDITED RANGE parent 23938 of 23949 path - saved_read 172328 new 0 checked_leaves 129296 unresolved 0 sec 2239.616
+shard 59 return 0 AUDITED RANGE parent 23939 of 23949 path - saved_read 175224 new 0 checked_leaves 131468 unresolved 0 sec 2227.714
+shard 57 return 0 AUDITED RANGE parent 23937 of 23949 path - saved_read 170572 new 0 checked_leaves 127979 unresolved 0 sec 2427.056
+shard 60 return 0 AUDITED RANGE parent 23940 of 23949 path - saved_read 170568 new 0 checked_leaves 127976 unresolved 0 sec 2182.582
+shard 62 return 0 AUDITED RANGE parent 23942 of 23949 path - saved_read 162356 new 0 checked_leaves 121817 unresolved 0 sec 2197.538
+shard 63 return 0 AUDITED RANGE parent 23943 of 23949 path - saved_read 160384 new 0 checked_leaves 120338 unresolved 0 sec 2079.756
+shard 61 return 0 AUDITED RANGE parent 23941 of 23949 path - saved_read 168260 new 0 checked_leaves 126245 unresolved 0 sec 2457.725
+shard 64 return 0 AUDITED RANGE parent 23944 of 23949 path - saved_read 162372 new 0 checked_leaves 121829 unresolved 0 sec 2059.55
+shard 65 return 0 AUDITED RANGE parent 23945 of 23949 path - saved_read 161232 new 0 checked_leaves 120974 unresolved 0 sec 2119.971
+shard 66 return 0 AUDITED RANGE parent 23946 of 23949 path - saved_read 151444 new 0 checked_leaves 113633 unresolved 0 sec 2058.314
+shard 67 return 0 AUDITED RANGE parent 23947 of 23949 path - saved_read 155944 new 0 checked_leaves 117008 unresolved 0 sec 2125.201
+shard 68 return 0 AUDITED RANGE parent 23948 of 23949 path - saved_read 162688 new 0 checked_leaves 122066 unresolved 0 sec 2153.633
+shard 69 return 0 AUDITED RANGE parent 23829 of 23949 path - saved_read 168651 new 0 checked_leaves 126538 unresolved 0 sec 2405.377
+shard 70 return 0 AUDITED RANGE parent 23830 of 23949 path - saved_read 164959 new 0 checked_leaves 123769 unresolved 0 sec 2281.767
+shard 73 return 0 AUDITED RANGE parent 23833 of 23949 path - saved_read 164439 new 0 checked_leaves 123379 unresolved 0 sec 2163.167
+shard 74 return 0 AUDITED RANGE parent 23834 of 23949 path - saved_read 160623 new 0 checked_leaves 120517 unresolved 0 sec 2010.983
+shard 71 return 0 AUDITED RANGE parent 23831 of 23949 path - saved_read 165587 new 0 checked_leaves 124240 unresolved 0 sec 2415.968
+shard 75 return 0 AUDITED RANGE parent 23835 of 23949 path - saved_read 159147 new 0 checked_leaves 119410 unresolved 0 sec 1912.791
+shard 72 return 0 AUDITED RANGE parent 23832 of 23949 path - saved_read 169063 new 0 checked_leaves 126847 unresolved 0 sec 2540.406
+shard 76 return 0 AUDITED RANGE parent 23836 of 23949 path - saved_read 165547 new 0 checked_leaves 124210 unresolved 0 sec 2012.68
+shard 78 return 0 AUDITED RANGE parent 23838 of 23949 path - saved_read 167631 new 0 checked_leaves 125773 unresolved 0 sec 2011.115
+shard 77 return 0 AUDITED RANGE parent 23837 of 23949 path - saved_read 165535 new 0 checked_leaves 124201 unresolved 0 sec 2071.363
+shard 79 return 0 AUDITED RANGE parent 23839 of 23949 path - saved_read 169103 new 0 checked_leaves 126877 unresolved 0 sec 2048.835
+shard 80 return 0 AUDITED RANGE parent 23840 of 23949 path - saved_read 172675 new 0 checked_leaves 129556 unresolved 0 sec 2055.886
+shard 81 return 0 AUDITED RANGE parent 23841 of 23949 path - saved_read 162891 new 0 checked_leaves 122218 unresolved 0 sec 2007.238
+shard 83 return 0 AUDITED RANGE parent 23843 of 23949 path - saved_read 165027 new 0 checked_leaves 123820 unresolved 0 sec 2099.113
+shard 82 return 0 AUDITED RANGE parent 23842 of 23949 path - saved_read 167827 new 0 checked_leaves 125920 unresolved 0 sec 2143.581
+shard 85 return 0 AUDITED RANGE parent 23845 of 23949 path - saved_read 164467 new 0 checked_leaves 123400 unresolved 0 sec 2005.514
+shard 84 return 0 AUDITED RANGE parent 23844 of 23949 path - saved_read 169027 new 0 checked_leaves 126820 unresolved 0 sec 2094.954
+shard 86 return 0 AUDITED RANGE parent 23846 of 23949 path - saved_read 167411 new 0 checked_leaves 125608 unresolved 0 sec 2048.219
+shard 88 return 0 AUDITED RANGE parent 23848 of 23949 path - saved_read 169399 new 0 checked_leaves 127099 unresolved 0 sec 2038.722
+shard 87 return 0 AUDITED RANGE parent 23847 of 23949 path - saved_read 166167 new 0 checked_leaves 124675 unresolved 0 sec 2093.934
+shard 89 return 0 AUDITED RANGE parent 23849 of 23949 path - saved_read 173615 new 0 checked_leaves 130261 unresolved 0 sec 2104.913
+shard 90 return 0 AUDITED RANGE parent 23850 of 23949 path - saved_read 162771 new 0 checked_leaves 122128 unresolved 0 sec 2094.786
+shard 91 return 0 AUDITED RANGE parent 23851 of 23949 path - saved_read 169211 new 0 checked_leaves 126958 unresolved 0 sec 2105.936
+shard 93 return 0 AUDITED RANGE parent 23853 of 23949 path - saved_read 161483 new 0 checked_leaves 121162 unresolved 0 sec 1955.828
+shard 94 return 0 AUDITED RANGE parent 23854 of 23949 path - saved_read 157795 new 0 checked_leaves 118396 unresolved 0 sec 2023.79
+shard 95 return 0 AUDITED RANGE parent 23855 of 23949 path - saved_read 155719 new 0 checked_leaves 116839 unresolved 0 sec 1975.986
+shard 92 return 0 AUDITED RANGE parent 23852 of 23949 path - saved_read 169567 new 0 checked_leaves 127225 unresolved 0 sec 2084.445
+shard 96 return 0 AUDITED RANGE parent 23856 of 23949 path - saved_read 153779 new 0 checked_leaves 115384 unresolved 0 sec 1937.612
+shard 97 return 0 AUDITED RANGE parent 23857 of 23949 path - saved_read 156591 new 0 checked_leaves 117493 unresolved 0 sec 2026.849
+shard 98 return 0 AUDITED RANGE parent 23858 of 23949 path - saved_read 164187 new 0 checked_leaves 123190 unresolved 0 sec 2283.845
+shard 99 return 0 AUDITED RANGE parent 23859 of 23949 path - saved_read 167707 new 0 checked_leaves 125830 unresolved 0 sec 2222.772
+shard 100 return 0 AUDITED RANGE parent 23860 of 23949 path - saved_read 172435 new 0 checked_leaves 129376 unresolved 0 sec 2174.203
+shard 101 return 0 AUDITED RANGE parent 23861 of 23949 path - saved_read 170191 new 0 checked_leaves 127693 unresolved 0 sec 2100.718
+shard 105 return 0 AUDITED RANGE parent 23865 of 23949 path - saved_read 168535 new 0 checked_leaves 126451 unresolved 0 sec 1992.68
+shard 104 return 0 AUDITED RANGE parent 23864 of 23949 path - saved_read 174027 new 0 checked_leaves 130570 unresolved 0 sec 2098.021
+shard 103 return 0 AUDITED RANGE parent 23863 of 23949 path - saved_read 170311 new 0 checked_leaves 127783 unresolved 0 sec 2152.3
+shard 102 return 0 AUDITED RANGE parent 23862 of 23949 path - saved_read 173975 new 0 checked_leaves 130531 unresolved 0 sec 2248.949
+shard 106 return 0 AUDITED RANGE parent 23866 of 23949 path - saved_read 167771 new 0 checked_leaves 125878 unresolved 0 sec 2179.265
+shard 107 return 0 AUDITED RANGE parent 23867 of 23949 path - saved_read 164479 new 0 checked_leaves 123409 unresolved 0 sec 2247.478
+shard 108 return 0 AUDITED RANGE parent 23868 of 23949 path - saved_read 158699 new 0 checked_leaves 119074 unresolved 0 sec 2128.999
+shard 109 return 0 AUDITED RANGE parent 23869 of 23949 path - saved_read 151999 new 0 checked_leaves 114049 unresolved 0 sec 2015.17
+shard 111 return 0 AUDITED RANGE parent 23871 of 23949 path - saved_read 163119 new 0 checked_leaves 122389 unresolved 0 sec 2030.543
+shard 110 return 0 AUDITED RANGE parent 23870 of 23949 path - saved_read 159583 new 0 checked_leaves 119737 unresolved 0 sec 2159.957
+shard 112 return 0 AUDITED RANGE parent 23872 of 23949 path - saved_read 168271 new 0 checked_leaves 126253 unresolved 0 sec 2045.17
+shard 113 return 0 AUDITED RANGE parent 23873 of 23949 path - saved_read 163039 new 0 checked_leaves 122329 unresolved 0 sec 2047.275
+shard 115 return 0 AUDITED RANGE parent 23875 of 23949 path - saved_read 166259 new 0 checked_leaves 124744 unresolved 0 sec 2082.497
+shard 116 return 0 AUDITED RANGE parent 23876 of 23949 path - saved_read 163075 new 0 checked_leaves 122356 unresolved 0 sec 1979.272
+shard 114 return 0 AUDITED RANGE parent 23874 of 23949 path - saved_read 166895 new 0 checked_leaves 125221 unresolved 0 sec 2117.454
+shard 117 return 0 AUDITED RANGE parent 23877 of 23949 path - saved_read 161843 new 0 checked_leaves 121432 unresolved 0 sec 1946.67
+shard 119 return 0 AUDITED RANGE parent 23879 of 23949 path - saved_read 169623 new 0 checked_leaves 127267 unresolved 0 sec 1792.71
+shard 118 return 0 AUDITED RANGE parent 23878 of 23949 path - saved_read 167407 new 0 checked_leaves 125605 unresolved 0 sec 1958.643
+{'audited': 120} range 0 23949
+AUDITED ALL SHARDS FOR RANGE 0 23949
+source and table hash ff6349b8e15cebcf04f13a17703e93cbef6b807f10369c696cd8ee36adbc5670
+roots 23949 nodes 20091137 splits 5016797 leaves 15074340
+depths [(0, 195), (1, 1235), (2, 12380), (3, 87066), (4, 2871122), (5, 9859335), (6, 1813174), (7, 399739), (8, 29206), (9, 888)]
+codes [('A', 1430), ('B', 12380), ('C', 87066), ('D', 222357), ('E', 263787), ('F', 33758), ('G', 8756), ('H', 26), ('S', 5016797), ('a', 3151243), ('b', 2192668), ('c', 1629054), ('d', 43397), ('e', 17370), ('f', 335), ('i', 5855876), ('j', 194902), ('q', 1118691), ('r', 108694), ('s', 123139), ('t', 8977), ('u', 434)]
+worst replayed bound MAXIMUM 24674011002121200708606682746080449059029/24674011002723345677433980610250000000000 0.999999999975596 (2023, (57, 53, 1), '01330', b'i')
+PASS replay logs and topology
+2026-12-25T08:29:14+09:00
+Complete
+2026-12-25T08:29:14+09:00
+Exit code 0
