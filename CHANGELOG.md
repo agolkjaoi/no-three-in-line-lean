@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-26 — English edition of the 1.57802 draft
+
+The [English paper](docs/research-notes/shared-157802/shared-157802.pdf) brings together the construction, the filtering argument, the compensated sweep and the geometric estimates. The [reading guide](docs/research-notes/shared-157802/README.md#reading-guide) links the English audit, counterexample and background notes. This edition preserves the original certificate, numerical claim and review status. [English is required for future research contributions](CONTRIBUTING.md#language-of-research-contributions). Japanese translations are optional.
+
 ## 2026-12-25 — Proposed 1.57802 bound with shared moduli and two clocks
 
 Added the [conditional derivation](docs/research-notes/shared-157802/PROOF.md), [counterexample to the first table](docs/research-notes/shared-157802/source/original/witness/note_ja.md) and [corrected table with the complete replay package](docs/research-notes/shared-157802/README.md#reproduce-the-checks). The correction preserves the mass. The full replay passed on all 15,074,340 terminal triangles. The probability argument remains unrefereed. The Lean code is unchanged.

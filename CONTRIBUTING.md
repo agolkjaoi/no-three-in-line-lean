@@ -2,6 +2,10 @@
 
 Start with the [paper and its verification package](docs/paper/README.md) or the [Lean progress page](docs/FORMALIZATION_481.md). The archived 481-phase route still needs its continuum angular certificate. For the 715-phase route, one bounded contribution is to extend the lattice pair-sum estimate to the supplement’s sieve density of $30397/50000$. The older 15,348-phase route has a separate 3,242-module audit. [715-phase hypotheses](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters) · [Snapshot audit](STATUS.md)
 
+## Language of research contributions
+
+Include an English version of every new or revised research note, proof, audit and set of reproduction instructions. Readers should be able to check the claim in English, including the supporting lemmas, assumptions and limitations. Link the English text from the relevant overview. Japanese versions are optional. If an archived input includes essential material in another language, add an English companion and keep the archived bytes intact.
+
 ## A bounded first contribution
 
 Run `python scripts/verify_snapshot.py`. For the paper, [reproduce reverse rank 205](docs/REPRODUCING.md#reproduce-reverse-rank-205) or follow the [arithmetic checks and full finite replay](docs/REPRODUCING.md#the-481-phase-paper). A fresh replay checks all 481 phases in a new directory; preserve its source, input and executable hashes and its complete coverage report.

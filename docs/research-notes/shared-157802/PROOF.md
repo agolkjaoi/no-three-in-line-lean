@@ -1,6 +1,6 @@
 # From a two-clock schedule to the proposed bound
 
-[Overview and reproduction](README.md) · [Probability lemma, Japanese](source/theory/shared_ja.md) · [Replay record](source/review/replay.log)
+[Overview and reproduction](README.md) · [English paper](shared-157802.pdf) · [Filtering proof](FILTER_LEMMA.md) · [Geometric estimates](ENCLOSURES.md) · [Replay record](source/review/replay.log)
 
 This note spells out the implication being claimed and the finite checks supporting its hypotheses. It is an AI-generated, unrefereed argument. The probability lemma remains a mathematical dependency.
 
@@ -8,14 +8,14 @@ This note spells out the implication being claimed and the finite checks support
 
 Write $F(n)$ for the maximum size of a no-three-in-line subset of the square grid of side $n$. Consider a bounded nonnegative density $g$ on the unit square, a finite polygonal partition, and a piecewise affine order with no constant clock on a positive-area piece. Each role $i$ has a modulus group $C_i$ with exponent $a_{C_i}$ and a width exponent $w_i$. Different roles may share a modulus and have different widths.
 
-The [consolidated filtering argument in Japanese](FILTER_LEMMA_JA.md) derives the mass, line and risk bounds for the present exponents and states precisely which sweep result it invokes. The [dependency table](AUDIT_JA.md) lists the earlier restrictions that cannot be used here. The [parameter checks](independent/README.md) test the current input. They do not justify the asymptotic estimates.
+The [consolidated filtering argument](FILTER_LEMMA.md) derives the mass, line and risk bounds for the present exponents and states precisely which sweep result it invokes. The [dependency table](AUDIT.md) lists the earlier restrictions that cannot be used here. The [parameter checks](independent/README.md) test the current input. They do not justify the asymptotic estimates.
 
-The proposed reduction in [Sections 1–6 of the shared-modulus note](source/theory/shared_ja.md) assumes $0<w_i\le a_{C_i}$ and $\max_i(a_{C_i}+w_i)<1$. Its two geometric tests require uniform slack.
+The proposed reduction in [Sections 1–6 of the shared-modulus note](source/theory/shared.md) assumes $0<w_i\le a_{C_i}$ and $\max_i(a_{C_i}+w_i)<1$. Its two geometric tests require uniform slack.
 
 1. Every line in a primitive integer direction $d$ has load $\int g(z+sd)\,ds<2$, with $g$ extended by zero.
 2. The angular cost below, with the exponent charge included, is uniformly less than one over the positive-density pieces.
 
-Under these hypotheses the reduction gives $\liminf F(n)/n\ge\int g$. Its argument filters sites using random quadratic forms and narrow bands, discards exceptional lines and pivots, and applies the [compensated sweep](../layered-15716/layered.pdf) with site exponents $1-a_{C_i}-w_i$. In particular the largest modulus exponent here is 0.436260144642. Applying an earlier restriction of $a_c<1/3$ would leave a gap. The relevant extension uses the four-point estimate in Section 3 and the reciprocal-width cutoff in Section 5. The [grouped estimates](source/theory/cluster_ja.md), [layer estimates](source/theory/layers_ja.md) and [sweep source](source/theory/layered.tex) give the other dependencies. These claims are outside the scope of the numerical verifier.
+Under these hypotheses the reduction gives $\liminf F(n)/n\ge\int g$. Its argument filters sites using random quadratic forms and narrow bands, discards exceptional lines and pivots, and applies the [compensated sweep](../layered-15716/layered.pdf) with site exponents $1-a_{C_i}-w_i$. In particular the largest modulus exponent here is 0.436260144642. Applying an earlier restriction of $a_c<1/3$ would leave a gap. The relevant extension uses the four-point estimate in Section 3 and the reciprocal-width cutoff in Section 5. The [grouped estimates](source/theory/cluster.md), [layer estimates](source/theory/layers.md) and [sweep source](source/theory/layered.tex) give the other dependencies. These claims are outside the scope of the numerical verifier.
 
 ## 2. Input and order
 
@@ -57,7 +57,7 @@ $$
 
 Each chart uses the dominant coordinate as parameter. Its squared speed cancels the angular Jacobian. The quadratic form sums ordered pairs.
 
-The [chord code](source/fullcheck/support.cpp) splits the earlier region at the clock threshold and role boundaries. Half-plane constraints bound the two ends of a signed chord. Within each slope bin the solver chooses bounding faces and constructs envelopes that interpolate in pivot barycentric coordinates and slope. Whole cells also use the [signed hinge sums](source/fullcheck/hinge.h). A floating-point comparison may propose faces, but validity checks and the resulting directed bounds use integers. In the direct method, products of the envelopes are integrated over slope and the six quadratic Bernstein coefficients on the pivot triangle bound the result. The archive contains the detailed derivations under original/notes/, including the bulk and face estimates.
+The [chord code](source/fullcheck/support.cpp) splits the earlier region at the clock threshold and role boundaries. Half-plane constraints bound the two ends of a signed chord. Within each slope bin the solver chooses bounding faces and constructs envelopes that interpolate in pivot barycentric coordinates and slope. Whole cells also use the [signed hinge sums](source/fullcheck/hinge.h). A floating-point comparison may propose faces, but validity checks and the resulting directed bounds use integers. In the direct method, products of the envelopes are integrated over slope and the six quadratic Bernstein coefficients on the pivot triangle bound the result. The [enclosure argument](ENCLOSURES.md) explains the bounds for whole cells and polygon faces, including how the implementation rounds them. The original notes are archived under `original/notes/`.
 
 ### Shared computation for late roles
 
@@ -83,11 +83,11 @@ The [integer implementation](source/fullcheck/price.cpp) rounds coefficients upw
 
 The smallest width is $5\cdot10^{-8}$, so every discount is at least $5\cdot10^{-8}/3$. Hence $J^\top AJ\le(\sum_i J_i)^2$. For a horizontal slope interval $[l/f,r/f]$, enclose the pivot in $[X_0,X_1]\times[Y_0,Y_1]$. At column $i$, let $B$ be the four products of endpoints of $[l,r]$ and $[i-X_1,i+1-X_0]$. Every possible height is between $Y_0+\min B/f$ and $Y_1+\max B/f$. The other chart exchanges coordinates.
 
-In each column take the largest density among intersecting cells that could precede the pivot. The sum of these maxima divided by 160 bounds the total chord. The [axis routine](source/fullcheck/axis.cpp) may substitute the square of this uniform bound for the entire contribution of a small slope interval. It makes the same decision at all three vertices and uses no further discount on that interval. This preserves the affine majorant. See the [rounding argument](source/review/axis_proof_ja.md) and [Python integer comparison](source/fullcheck/verify_axis.py).
+In each column take the largest density among intersecting cells that could precede the pivot. The sum of these maxima divided by 160 bounds the total chord. The [axis routine](source/fullcheck/axis.cpp) may substitute the square of this uniform bound for the entire contribution of a small slope interval. It makes the same decision at all three vertices and uses no further discount on that interval. This preserves the affine majorant. See the [rounding argument](AXIS_PROOF.md) and [Python integer comparison](source/fullcheck/verify_axis.py).
 
 ## 4. Repair and replay
 
-The original clock fails on a closed square of half-width $10^{-8}$ about $(137.999999,2.865)$ in cell coordinates. Intersecting the admissible signed radius intervals at both slope endpoints gives a common subinterval for the whole bin. The [lower-sum calculation](source/original/witness/note_ja.md) on 2,097,152 bins per chart gives $H_0>1.0001634404$ throughout that square even with the cushion removed. Uniform scaling to mass 1.578 still gives $H_0>1.00013808$ there.
+The original clock fails on a closed square of half-width $10^{-8}$ about $(137.999999,2.865)$ in cell coordinates. Intersecting the admissible signed radius intervals at both slope endpoints gives a common subinterval for the whole bin. The [lower-sum calculation](ORIGINAL_WITNESS.md) on 2,097,152 bins per chart gives $H_0>1.0001634404$ throughout that square even with the cushion removed. Uniform scaling to mass 1.578 still gives $H_0>1.00013808$ there.
 
 Change only $S(138,3)$ and $S(3,138)$ from 1.145276361020 to 1.145226361020. Density and line loads are unchanged. The revised search reconsidered every root whose clock range could overlap a modified triangle. It supplied new subdivisions for those 865 roots and 105 other roots that the original run had left unfinished. Only tree structure and evaluation choices were reused for the other 22,979 roots.
 

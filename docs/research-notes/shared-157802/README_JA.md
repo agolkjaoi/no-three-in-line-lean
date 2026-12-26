@@ -1,6 +1,6 @@
 # 法を共有し、二つの時計を使う no-three-in-line 問題の下界案
 
-[English](README.md) · [証明の流れと検査方法（英語）](PROOF.md) · [確率補題（日本語）](source/theory/shared_ja.md) · [全件再検算ログ](source/review/replay.log) · [再現用ZIP](https://raw.githubusercontent.com/agolkjaoi/no-three-in-line-lean/main/docs/research-notes/shared-157802/ntl_157802_full_replay_20261225.zip)
+[English](README.md) · [英語論文（PDF）](shared-157802.pdf) · [選別補題の英訳](FILTER_LEMMA.md) · [証明の流れと検査方法（英語）](PROOF.md) · [確率補題（日本語）](source/theory/shared_ja.md) · [全件再検算ログ](source/review/replay.log) · [再現用ZIP](https://raw.githubusercontent.com/agolkjaoi/no-three-in-line-lean/main/docs/research-notes/shared-157802/ntl_157802_full_replay_20261225.zip)
 
 **2026年12月25日、AIを用いた未査読稿。** $n\times n$ の正方格子から共線三点を含まないように選べる最大点数を $F(n)$ とします。法を共有する場合の確率補題とその前提が正しければ、修正した表から
 

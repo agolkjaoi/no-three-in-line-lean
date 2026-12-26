@@ -1,6 +1,6 @@
 # Cross-checks for the corrected 1.57802 input
 
-[Main draft](../README.md) · [Derivation](../PROOF.md) · [監査の範囲と注意点](../AUDIT_JA.md) · [選別の証明稿](../FILTER_LEMMA_JA.md)
+[Main draft](../README.md) · [Derivation](../PROOF.md) · [Scope of the audit](../AUDIT.md) · [Filtering proof](../FILTER_LEMMA.md)
 
 The checks use the [original replay archive](../ntl_157802_full_replay_20261225.zip) at commit [a815f70](https://github.com/agolkjaoi/no-three-in-line-lean/commit/a815f70c4ceaf2ed561749606714ecdf5acbcf37). Claude wrote a second chord evaluator after reading the first implementation. Claude also suggested the original near-axis estimate. Codex adapted the checks for this repository, matched the score to the draft, added exact parameter checks and ran the tests below. The work is AI-assisted and unrefereed.
 
