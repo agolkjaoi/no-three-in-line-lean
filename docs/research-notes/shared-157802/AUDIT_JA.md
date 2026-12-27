@@ -1,8 +1,10 @@
 # 1.57802稿の監査と追試
 
-[概要](README_JA.md) · [確率補題を通して読む](FILTER_LEMMA_JA.md) · [検査コードと再現手順](independent/README.md)
+[概要](README_JA.md) · [English](AUDIT.md) · [確率補題を通して読む](FILTER_LEMMA_JA.md) · [検査コードと再現手順](independent/README.md)
 
 **2026年12月25日。** 対象は [a815f70 の修正版](https://github.com/agolkjaoi/no-three-in-line-lean/tree/a815f70c4ceaf2ed561749606714ecdf5acbcf37/docs/research-notes/shared-157802)。Claudeによる監査をもとに、Codexが原稿とコードを照合し、追試を加えて編集した。監査では主張を撤回すべき反例は報告されなかった。Claudeは近軸評価の原案にも関わり、別実装を書く前に公開検証器を読んでいる。人間による独立査読と今回の構成のLean検証は未了である。
+
+**12月27日追記。** [Lean の条件付き定理](lean/NTL157/NodeTarget.lean)は、下記の確率補題を仮定せず、修正表の幾何証明書から係数 1.57802 の下界を導く。[証明書を Lean 内で構成する作業](lean/CELLS.md#6-reproduction-and-scope)が残っている。
 
 ## 1. どの証明を読めばよいか
 
@@ -13,12 +15,12 @@
 | 元の議論 | 今回の扱い |
 |---|---|
 | [格子への離散化](source/theory/layered.tex#L65-L87) | 原始方向の和と係数 $3/\pi^2$ を使う。先行役割対ごとに高さを切る。 |
-| [旧判定と素数の選択](source/theory/layered.tex#L88-L133) | [新しい指数と確率空間](source/theory/shared_ja.md#L5-L39)に差し替える。素数と異方的形式の両方をランダムに選ぶ。 |
+| [旧判定と素数の選択](source/theory/layered.tex#L88-L133) | [新しい指数と確率空間（第1・2節）](source/theory/shared_ja.md#1結論)に差し替える。素数と異方的形式の両方をランダムに選ぶ。 |
 | [低い方向の分散](source/theory/layered.tex#L136-L148) | $e_*$ を用い、$\kappa<1-e_*$ とする。 |
-| [高い方向の旧上界](source/theory/layered.tex#L150-L156)と[法をまとめた旧条件](source/theory/cluster_ja.md#L27-L39) | $n^a/h$ が消えることに頼れない。[四点評価と重い線の除去](source/theory/shared_ja.md#L41-L120)を使い、剪定前のリスクを切り詰めてから分散を取る。 |
-| [原始剰余の上界と条件付き倍率](source/theory/layered.tex#L158-L193) | $T=n^{\max(w_x,w_y)}$ とし、$g\le n^\xi,\ b\le Tn^\xi$ で使う。$b>Tn^\xi$ は[形式の二次モーメント](source/theory/shared_ja.md#L122-L167)を使う。 |
-| [違う法を含む三点](source/theory/layered.tex#L199-L246) | 法が同じでも幅は異なる。[幅に応じた小係数の計数と二通りの Parseval 評価](source/theory/cluster_ja.md#L43-L57)を使う。 |
-| [三点が同じ法](source/theory/cluster_ja.md#L59-L74) | [基点残差に関する平均 (M9)](source/theory/layers_ja.md#L133-L170)を使う。旧稿全体の指数制限や旧剰余評価 (M6) は使わない。 |
+| [高い方向の旧上界](source/theory/layered.tex#L150-L156)と[法をまとめた旧条件](source/theory/cluster_ja.md#構成と大方向の平均) | $n^a/h$ が消えることに頼れない。[四点評価と重い線の除去（第3・4節）](source/theory/shared_ja.md#3同じ方向の四点)を使い、剪定前のリスクを切り詰めてから分散を取る。 |
+| [原始剰余の上界と条件付き倍率](source/theory/layered.tex#L158-L193) | $T=n^{\max(w_x,w_y)}$ とし、$g\le n^\xi,\ b\le Tn^\xi$ で使う。$b>Tn^\xi$ は[形式の二次モーメント](source/theory/shared_ja.md#5幅の逆数で方向評価を切り替える)を使う。 |
+| [違う法を含む三点](source/theory/layered.tex#L199-L246) | 法が同じでも幅は異なる。[幅に応じた小係数の計数と二通りの Parseval 評価](source/theory/cluster_ja.md#法番号が一致しない三点)を使う。 |
+| [三点が同じ法](source/theory/cluster_ja.md#三点が同一の法番号の場合) | [基点残差に関する平均 (M9)](source/theory/layers_ja.md#5大きい係数と狭い基点区間での平均)を使う。旧稿全体の指数制限や旧剰余評価 (M6) は使わない。 |
 | [従来の剪定と抽選](source/theory/layered.tex#L248-L340) | $\theta$ に $\kappa-a$ を使う旧剪定を外す。抽選には $\alpha_v=1-a_{C_v}-w_v$ と $\chi<\min(\theta,s,(1-e_*)/4)$ を渡す。 |
 | [旧52層表の計算](source/theory/layered.tex#L342) | 今回の入力には使わない。修正版で直接全域を検査した。 |
 

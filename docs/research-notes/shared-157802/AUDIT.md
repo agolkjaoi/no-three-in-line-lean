@@ -4,6 +4,8 @@
 
 **25 December 2026.** This audit concerns the [corrected version at a815f70](https://github.com/agolkjaoi/no-three-in-line-lean/tree/a815f70c4ceaf2ed561749606714ecdf5acbcf37/docs/research-notes/shared-157802). Using Claude's audit, Codex compared the manuscript with the code, ran further checks and edited the report. The audit reported no counterexample that would warrant withdrawing the claim. Claude also helped develop the near-axis estimate and read the published verifier before writing the second implementation. Independent human review and Lean verification of this construction remain open.
 
+**Update on 27 December.** The [conditional Lean theorem](lean/NTL157/NodeTarget.lean) derives the rounded bound 1.57802 from geometric certificates for the corrected table without assuming the probability lemma reviewed here. [Constructing those certificates](lean/CELLS.md#6-reproduction-and-scope) remains open in Lean.
+
 ## 1. Which arguments apply
 
 The [filtering proof](FILTER_LEMMA.md) goes from the geometric hypotheses to the array of site masses used by the compensated sweep. The sweep itself uses the [Sweep lemma in layered.tex](source/theory/layered.tex#L253-L340). The [derivation](PROOF.md#2-input-and-order) specifies the density and both clocks.

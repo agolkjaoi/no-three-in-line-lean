@@ -4,6 +4,8 @@
 
 The [overview](README.md) and [Japanese overview](README_JA.md) now lead with the corrected 1.57802 draft. The [comparison table](STATUS.md#comparison-of-the-proposed-bounds) separates mathematical assumptions, recorded computations and Lean results. The [reproduction guide](docs/REPRODUCING.md) separates current checks from the archived distribution. See the [history](HISTORY.md) for earlier constructions and [open problems](OPEN_PROBLEMS.md) for review and formalization tasks. This documentation update leaves the claims, source code and verification packages unchanged.
 
+Both overviews now give the 1975 bound for context and clarify that the conditional Lean theorem does not assume the draft’s probability lemma. The [November records](HISTORY.md#november-2026-english-manuscript) are in the history. The [contribution guide](CONTRIBUTING.md#first-tasks-for-157802) opens with tasks for 1.57802 and the [Japanese audit](docs/research-notes/shared-157802/AUDIT_JA.md) links to the relevant sections of the archived notes.
+
 ## 2026-12-27 — Partial Lean formalization for the corrected 1.57802 design
 
 Added a [standalone Lean project](docs/research-notes/shared-157802/lean/README.md), an [English proof of the reduction](docs/research-notes/shared-157802/lean/paper/PROOF.md), finite tests and an [audit](docs/research-notes/shared-157802/lean/AUDIT.json). The [conditional theorem](docs/research-notes/shared-157802/lean/NTL157/NodeTarget.lean) reaches the rounded target given geometric cell certificates. Verifying those witnesses for the full table in Lean remains open. The numerical claim, external replay and earlier Lake targets are unchanged.

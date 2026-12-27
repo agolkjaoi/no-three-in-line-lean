@@ -2,7 +2,7 @@
 
 [英語論文（PDF）](docs/research-notes/shared-157802/shared-157802.pdf) · [検算手順](docs/research-notes/shared-157802/README_JA.md#再現方法) · [検証状況](STATUS.md) · [残る課題](OPEN_PROBLEMS.md) · [English](README.md)
 
-$n\times n$ の整数格子から、どの3点も一直線上に並ばないように、何点を選べるでしょうか。
+$n\times n$ の整数格子から、どの3点も一直線上に並ばないように、何点を選べるでしょうか。1975年に [Hall、Jackson、Sudbery、Wild](https://www.sciencedirect.com/science/article/pii/0097316575900436) が $(3/2-o(1))n$ という下界を証明しました。
 
 [最新の研究稿](docs/research-notes/shared-157802/README_JA.md)では、[法を共有する場合の確率補題](docs/research-notes/shared-157802/FILTER_LEMMA_JA.md)とその前提となる議論が成り立てば、**十分大きいすべての $n$ で少なくとも $\lceil 1.57802n\rceil$ 点**を選べると主張しています。AIで作成した未査読の原稿で、第三者による検証が必要です。
 
@@ -11,7 +11,7 @@ $n\times n$ の整数格子から、どの3点も一直線上に並ばないよ�
 | 2026年12月27日時点 | 結果 |
 |---|---|
 | [数値検証](docs/research-notes/shared-157802/source/review/replay.log) | [元の表に反例](docs/research-notes/shared-157802/ORIGINAL_WITNESS.md)が見つかり、時計の値を2か所修正しました。修正後の表では、外部プログラムで末端三角形15,074,340個の上界をすべて再計算し、全件が検査に合格しました。 |
-| [Lean の定理](docs/research-notes/shared-157802/lean/NTL157/NodeTarget.lean) | **修正後の表に対する幾何証明書を仮定して**、上記の点数の下界を証明しました。[その証明書を Lean 内で構成する作業](OPEN_PROBLEMS.md#construct-the-missing-lean-witnesses)が残っています。 |
+| [Lean の定理](docs/research-notes/shared-157802/lean/NTL157/NodeTarget.lean) | 研究稿の確率補題を仮定せず、**修正表の幾何証明書だけを仮定して**上記の下界を証明しました。[その証明書を Lean 内で構成する作業](OPEN_PROBLEMS.md#construct-the-missing-lean-witnesses)が残っています。 |
 
 ## 目的別の案内
 
