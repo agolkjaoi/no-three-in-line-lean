@@ -1,8 +1,8 @@
 # Continuing the work
 
-For the corrected 1.57802 bound, [build the standalone Lean project](docs/research-notes/shared-157802/lean/README.md#reproduction). One useful first contribution is to prove an [axis strip bound](docs/research-notes/shared-157802/lean/CELLS.md#4-a-tighter-strip-bound-at-an-axis) for a specific recorded triangle directly from the table. Identify its root, path, slope interval and eligible role. Show how the result supplies a premise of the [cell certificate](docs/research-notes/shared-157802/lean/NTL157/NodeTarget.lean). The root Lake build and the historical snapshot verifier cover different work.
+For the corrected 1.57802 design, choose an [open problem](OPEN_PROBLEMS.md) and follow the [reproduction guide](docs/REPRODUCING.md). You can review the probability argument, check the geometric verifier or work on the standalone Lean proof. The [first Lean task](OPEN_PROBLEMS.md#first-task-for-a-lean-contributor) gives a specific triangle, role and slope interval.
 
-Start with the [paper and its verification package](docs/paper/README.md) or the [Lean progress page](docs/FORMALIZATION_481.md). The archived 481-phase route still needs its continuum angular certificate. For the 715-phase route, one bounded contribution is to extend the lattice pair-sum estimate to the supplement’s sieve density of $30397/50000$. The older 15,348-phase route has a separate 3,242-module audit. [715-phase hypotheses](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters) · [Snapshot audit](STATUS.md)
+For earlier constructions, see the [paper and verification package](docs/paper/README.md) or the [Lean progress page](docs/FORMALIZATION_481.md). The archived 481-phase route still needs its continuum angular certificate. For the 715-phase route, one bounded contribution is to extend the lattice pair-sum estimate to the supplement’s sieve density of $30397/50000$. The older 15,348-phase route has a separate 3,242-module audit. [715-phase hypotheses](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters) · [Snapshot audit](STATUS.md#historical-lean-numerical-coverage)
 
 ## Language of research contributions
 
@@ -10,7 +10,7 @@ Include an English version of every new or revised research note, proof, audit a
 
 ## A bounded first contribution
 
-Run `python scripts/verify_snapshot.py`. For the paper, [reproduce reverse rank 205](docs/REPRODUCING.md#reproduce-reverse-rank-205) or follow the [arithmetic checks and full finite replay](docs/REPRODUCING.md#the-481-phase-paper). A fresh replay checks all 481 phases in a new directory; preserve its source, input and executable hashes and its complete coverage report.
+For the 481-phase paper, [reproduce reverse rank 205](docs/REPRODUCING.md#reproduce-reverse-rank-205) or follow the [arithmetic checks and full finite replay](docs/REPRODUCING.md#the-481-phase-paper). A fresh replay checks all 481 phases in a new directory. Preserve the source, input and executable hashes and the complete coverage report. To check the historical distribution itself, use the [pinned snapshot and its verifier](docs/REPRODUCING.md#historical-snapshot).
 
 For work on Lean, build `NoThreeLine.Target`, `NoThreeLine.AffineBranch` and `NoThreeLine.Concrete` with the pinned toolchain. Record the operating system, compiler version, mathlib commit, exact command and result. A fresh-machine reproduction of either part is useful without extending a proof.
 
