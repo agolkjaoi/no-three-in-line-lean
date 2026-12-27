@@ -49,7 +49,7 @@ A cell can be included as a whole if it precedes every relevant pivot and the ro
 In the first chart, for $`t\ne0`$, the cell chord length in cell units is
 
 ```math
-\operatorname{sgn}(t)\sum_p \epsilon_p
+\mathrm{sgn}(t)\sum_p \epsilon_p
        [p_x-X+(Y-p_y)/t]_+,\qquad [x]_+=\max(0,x).
 \tag{2}
 ```

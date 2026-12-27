@@ -178,7 +178,7 @@ $`l\cdot r^{[2]}\ne0`$ なら整数の大きさは $`n`$ の固定べき以下�
 基点の通過の下で、素数と形式、 $`W(z),\Theta`$ を固定する。基点を除く直線の固定部分の質量を、選別前に $`B^0`$、直後に $`B'`$ とする。 $`h\le n^\kappa`$ なら
 
 ```math
-\mathbb E B'=B^0,\qquad \operatorname{Var}B'\ll n^{e_*-1} L/h. \tag{4}
+\mathbb E B'=B^0,\qquad \mathrm{Var}\,B'\ll n^{e_*-1} L/h. \tag{4}
 ```
 
 実際、一役割の正規化した通過指示関数は幅 $`t=R_x/p_{C_x}`$ の周期区間密度 $`f_t(u)=\mathbf 1_{\{\|u\|_{\mathbb R/\mathbb Z}\le t\}}/(2t)`$ の平行移動で、Fourier係数は $`O((1+t|l|)^{-1})`$。変位を $`giD,gbD`$ と書く。 $`D`$ は原始、 $`g>0`$、 $`0<|i|\le b`$、 $`i\ne b`$、 $`(i,b)=1`$ で、遠い点側を正とし等距離の向きは一意に定める。 $`D\cdot V/p_{C_x}`$ が法1で一様なので、二つの倍率の共分散の絶対値は
@@ -195,7 +195,7 @@ $`l\cdot r^{[2]}\ne0`$ なら整数の大きさは $`n`$ の固定べき以下�
 高い方向では、剪定前の一方向の先行対リスク $`X_D`$ を $`Y_D=\min(X_D,Cn^{-2\theta})`$ に切り詰める。第4節から $`C`$ を十分大きくすれば剪定後の寄与は $`Y_D`$ 以下である。上記の条件付き情報を $`\mathcal F`$ とすると、 $`Y_D`$ は無向方向間で対独立なので
 
 ```math
-\operatorname{Var}\left(\sum_D Y_D\mid\mathcal F\right)
+\mathrm{Var}\left(\sum_D Y_D\mid\mathcal F\right)
 \le C n^{-2\theta}\sum_D\mathbb E[X_D\mid\mathcal F].
 ```
 
@@ -298,7 +298,7 @@ $`0<\xi<\eta`$、 $`2\xi<1-e_*`$ とする。例外を除く $`g>n^\xi`$ の費�
 
 ```math
 \mathbb E S'=M_{ibg}\overline F,\qquad
-\operatorname{Var}S'\ll(bg)^{-4}(1+pT/b)(1/p+1/H).
+\mathrm{Var}\,S'\ll(bg)^{-4}(1+pT/b)(1/p+1/H).
 ```
 
 $`H>n^\kappa`$、 $`T/b < n^{-\xi}`$、 $`pT/(bH)=gpT/n\ll n^{\xi+e_*-1}`$ なので最後の積は $`o(1)`$。奇素数体で先頭係数が非零かつ判別式が非平方となる確率は $`(p-1)^2/(2p^2)`$。異方的形式に条件付け直しても、元の平均からの平均絶対偏差は $`o(1)/(bg)^2`$ である。和は $`o(L)`$。この枝では元の寄与に戻せば足りる。 $`\lambda\le\max(w_x,w_y)`$ なので、次節で落としたい小さい $`b`$ はこの枝に現れない。

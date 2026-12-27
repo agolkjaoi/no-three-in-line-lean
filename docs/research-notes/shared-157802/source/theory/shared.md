@@ -192,7 +192,7 @@ The errors sum to $`o(L)`$ in expectation.
 
 ```math
  \mathbb ES=M_{ibg}\overline F,\qquad
- \operatorname{Var}S\ll
+ \mathrm{Var}\,S\ll
  \frac1{(bg)^4}\left(1+\frac{pT}b\right)
                    \left(\frac1p+\frac1H\right).
 ```

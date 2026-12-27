@@ -102,7 +102,8 @@ def display_math(lines):
         lines[0] = r"\begin{gathered}" + lines[0]
         lines[1] = lines[1].rstrip().removesuffix(r"\quad") + r"\\"
         lines[3] += r"\end{gathered}"
-    return "\n".join(lines)
+    # Restore the printed operators and their TeX spacing from the GitHub notation.
+    return re.sub(r"\\mathrm\{(Var|sgn)\}(?:\\,)?", r"\\operatorname{\1}", "\n".join(lines))
 
 
 def section(title, file):

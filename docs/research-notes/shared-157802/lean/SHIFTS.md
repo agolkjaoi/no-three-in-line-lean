@@ -42,7 +42,7 @@ Q\mid u,v,\quad |u|,|v|\le QA,\quad
 The [rule tests](NTL157/ShiftRule.lean) use $`Q>0`$ and allow any of four proofs.
 
 * If $`2r\ge M`$, take $`u=v=k=0`$.
-* If $`X=Y=x=y=0`$, choose $`R\in\mathbb N`$ with $`BM\le QAR`$, $`QV\le2Br`$ and $`RT\le V`$. Outside $`|z| < R`$, use $`u=-\operatorname{sgn}(z)Q\lfloor B[j]_M/(Q|z|)\rfloor`$, $`v=k=0`$. At most $`2R`$ ticks can fail, a fraction at most $`1/T`$. See [OverlapSame](NTL157/OverlapSame.lean).
+* If $`X=Y=x=y=0`$, choose $`R\in\mathbb N`$ with $`BM\le QAR`$, $`QV\le2Br`$ and $`RT\le V`$. Outside $`|z| < R`$, use $`u=-\mathrm{sgn}(z)Q\lfloor B[j]_M/(Q|z|)\rfloor`$, $`v=k=0`$. At most $`2R`$ ticks can fail, a fraction at most $`1/T`$. See [OverlapSame](NTL157/OverlapSame.lean).
 * For the two remaining tests assume $`A\le M`$, $`Q\ne0\bmod M`$, and $`2r\le M`$. If one of $`x,y`$ is nonzero modulo $`M`$ and $`MT\le A(2r)`$, the [fixed-tick bound](NTL157/Frequency.lean) gives failure at most $`1/T`$.
 * For $`x\ne y\bmod M`$, put $`H=2r>0`$. Require $`QA\le Br`$, $`T\le A`$, $`MT\le A^2H`$, and $`BM(\lfloor\log_2(2A)\rfloor+2)T\le A^2V`$. The bound is $`15/T`$ by the argument below.
 

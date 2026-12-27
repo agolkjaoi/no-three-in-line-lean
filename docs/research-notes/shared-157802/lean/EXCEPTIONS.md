@@ -19,7 +19,7 @@ There is no independent input for the multiplicities of earlier pairs, the list 
 
 Fix a pivot $`x`$ in the ordered support of a [grid design](NTL157/GridDesign.lean). On a high primitive line through $`x`$, take two different earlier sites. Write their nonzero signed step numbers as $`j_1,j_2`$ in the primitive orientation, which has positive second coordinate or points right on a horizontal line. Put the more distant point second. In an equal-distance tie the second step is positive. Let
 ```math
-g=\operatorname{sgn}(j_2)\gcd(|j_1|,|j_2|),\quad
+g=\mathrm{sgn}(j_2)\gcd(|j_1|,|j_2|),\quad
 i=j_1/g,\quad b=j_2/g,\quad W=g\,d
 ```
 for primitive direction $`d`$. The sites are $`x+iW`$ and $`x+bW`$. The code $`c=(b,i,W)`$ satisfies

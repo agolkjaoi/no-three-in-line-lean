@@ -130,7 +130,7 @@ At most $`3j+1`$ factors now cost at most $`Dj^2`$ in the discount exponent. Wit
 
 For a filtered grid field, [RetireGridRisk](NTL157/RetireGridRisk.lean) identifies $`R_v`$ **exactly** with `orderedRisk` by signed area and zero extension. This is the full sum of initial witness weights before exclusions. The penalty rate $`B_v`$ also uses the threshold, depth and discount. On each surviving site the actual initial mass and a valid bound for $`R_v`$ are
 ```math
-m_v=b_v^{\rm base}P_{\operatorname{role}(v)}/2,\qquad
+m_v=b_v^{\rm base}P_{\mathrm{role}(v)}/2,\qquad
 M_v=A_v^{\rm low}+B_v^{\rm high}+3T_v .
 ```
 The superscripts distinguish design inputs from the line loads and rates in this note. Both quantities are available before drawing the filter. For a degree bound $`D_z\le d_z`$ it suffices that

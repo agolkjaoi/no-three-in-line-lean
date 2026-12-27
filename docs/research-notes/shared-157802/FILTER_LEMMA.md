@@ -178,7 +178,7 @@ Since the number of roles is fixed, the total load of each high line after pruni
 Conditional on the pivot passing, fix the primes, the forms and $`W(z),\Theta`$. On a fixed portion of a line through the pivot, excluding the pivot itself, write $`B^0`$ for the original mass and $`B'`$ for the mass immediately after filtering. For $`h\le n^\kappa`$ we have
 
 ```math
-\mathbb E B'=B^0,\qquad \operatorname{Var}B'\ll n^{e_*-1} L/h. \tag{4}
+\mathbb E B'=B^0,\qquad \mathrm{Var}\,B'\ll n^{e_*-1} L/h. \tag{4}
 ```
 
 Indeed, within a single role the normalized pass indicator is a translate of the periodic interval density $`f_t(u)=\mathbf 1_{\{\|u\|_{\mathbb R/\mathbb Z}\le t\}}/(2t)`$ with half-width $`t=R_x/p_{C_x}`$. Its Fourier coefficients are $`O((1+t|l|)^{-1})`$. Write two displacements as $`giD,gbD`$, where $`D`$ is primitive, $`g>0`$, $`0<|i|\le b`$, $`i\ne b`$ and $`(i,b)=1`$. Orient $`D`$ toward the farther site, with a fixed convention for equal distances. Since $`D\cdot V/p_{C_x}`$ is uniform modulo one, the absolute covariance of the two multipliers satisfies the bound
@@ -195,7 +195,7 @@ Remove all sites of a low line if its mass immediately after filtering exceeds i
 For each high direction truncate the earlier-pair risk $`X_D`$ before pruning to $`Y_D=\min(X_D,Cn^{-2\theta})`$. By Section 4 we may choose $`C`$ large enough that the contribution after pruning is at most $`Y_D`$. Write $`\mathcal F`$ for the conditioning information above. Given $`\mathcal F`$, the variables $`Y_D`$ for distinct unoriented directions are pairwise independent. Thus
 
 ```math
-\operatorname{Var}\left(\sum_D Y_D\mid\mathcal F\right)
+\mathrm{Var}\left(\sum_D Y_D\mid\mathcal F\right)
 \le C n^{-2\theta}\sum_D\mathbb E[X_D\mid\mathcal F].
 ```
 
@@ -298,7 +298,7 @@ An invertible change of variables and scalar multiplication turn an anisotropic 
 
 ```math
 \mathbb E S'=M_{ibg}\overline F,\qquad
-\operatorname{Var}S'\ll(bg)^{-4}(1+pT/b)(1/p+1/H).
+\mathrm{Var}\,S'\ll(bg)^{-4}(1+pT/b)(1/p+1/H).
 ```
 
 Since $`H>n^\kappa`$, $`T/b < n^{-\xi}`$ and $`pT/(bH)=gpT/n\ll n^{\xi+e_*-1}`$, the product of the last two factors is $`o(1)`$. Over the odd prime field the probability that the leading coefficient is nonzero and the discriminant is a nonsquare is $`(p-1)^2/(2p^2)`$. Even after conditioning again on anisotropy, the mean absolute deviation from the original mean is $`o(1)/(bg)^2`$. Summing gives $`o(L)`$. In this range it suffices to recover the original contribution as an upper bound up to that error. Since $`\lambda\le\max(w_x,w_y)`$, this range contains none of the small $`b`$ to be discarded in the next section.

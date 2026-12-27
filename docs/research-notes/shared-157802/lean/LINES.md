@@ -82,10 +82,10 @@ Let $`G_D`$ be the original predecessor load, $`P_D`$ its distinct-pair mass and
 With at most $`2N_h`$ nonzero offsets, the sum of the $`D_D`$ is at most $`16C^2H/n`$. Hence, if the original low risk is at most $`A_x`$, the total increase at a pivot passing the low test is at most half of
 
 ```math
-\operatorname{lowCost}(x)=2A_x/U+(1+1/U)16 C^2 H/n+(1+U)/(4U^2).
+\mathrm{lowCost}(x)=2A_x/U+(1+1/U)16 C^2 H/n+(1+U)/(4U^2).
 ```
 
-The numerical hypothesis is $`\operatorname{lowCost}(x)\le2T_x`$. This proof uses the baseline risk directly and avoids a separate harmonic estimate on $`\sum G_D^2`$. See [LowDiag](NTL157/LowDiag.lean) and [LowRisk](NTL157/LowRisk.lean).
+The numerical hypothesis is $`\mathrm{lowCost}(x)\le2T_x`$. This proof uses the baseline risk directly and avoids a separate harmonic estimate on $`\sum G_D^2`$. See [LowDiag](NTL157/LowDiag.lean) and [LowRisk](NTL157/LowRisk.lean).
 
 The other error is at most $`1/(2U)`$ in absolute value on each low line. The pivot weight itself is at most $`CP_r/(2n)\le 1/(2U)`$ because $`CW\le U^{15}`$. This proves the whole-line bound at any surviving pivot. For a line based at an empty site, either its final load vanishes or one can reanchor it at a positive site. Subtraction of offsets preserves the line exactly.
 
@@ -112,12 +112,12 @@ See [HighFamily](NTL157/HighFamily.lean), [Covered](NTL157/Covered.lean) and [Ou
 [Incident](NTL157/Incident.lean) charges first the low alarm and then the part of the high alarm still unpaid. Averaging over passing residuals leaves the upper bound
 
 ```math
-\operatorname{lineCost}=
+\mathrm{lineCost}=
 \frac{132\cdot512 q^2 C^2 W+
 (16\cdot1179648/3)(Y+1)+4096Z}{U}.
 ```
 
-The hypothesis $`\operatorname{lineCost}\le\epsilon/6`$ gives the alarm field of `Plan.Bounds`. The deterministic low-risk and high-load fields follow from the same tests. [Lines](NTL157/Lines.lean) and [LineTransfer](NTL157/LineTransfer.lean) assemble all three facts without any independence between the two alarms.
+The hypothesis $`\mathrm{lineCost}\le\epsilon/6`$ gives the alarm field of `Plan.Bounds`. The deterministic low-risk and high-load fields follow from the same tests. [Lines](NTL157/Lines.lean) and [LineTransfer](NTL157/LineTransfer.lean) assemble all three facts without any independence between the two alarms.
 
 ## 5. The remaining mean input and selection
 

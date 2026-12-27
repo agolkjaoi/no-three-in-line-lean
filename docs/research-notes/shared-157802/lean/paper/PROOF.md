@@ -280,7 +280,7 @@ All vector norms and vector distances in Part D use the maximum of the absolute 
 
 **One variance estimate.** Fix a primitive direction $`D`$ of height $`h`$, a role $`x`$ and $`P_x=p_{C_x}/R_x=1/t_x`$. Freeze all draws except $`V`$ in (F). Take any subset of the offsets $`jaD`$, $`0<|j|\le N`$, with $`a`$ a positive integer and $`aNh\le n`$. Apply the role test there. Each pass has probability $`2/P_x`$ by (A1). The argument also works for tests $`jU+A_j\in I_{2t_x}`$ modulo one, where $`U`$ is uniform on the $`M`$-grid, $`Gp_{C_x} A_j`$ is integral, and each pass has probability $`4/P_x`$. For any fixed weights $`0\le u_j\le1`$ let $`Z`$ sum the weights of passes. Then
 ```math
-\operatorname{Var}_V Z\ll NL/P_x. \tag{V}
+\mathrm{Var}_V\,Z\ll NL/P_x. \tag{V}
 ```
 Indeed orient a pair as $`gi,gb`$ in units of $`aD`$, reversing $`D`$ if needed, where $`g>0`$, $`0<|i|\le b`$, $`i\ne b`$, $`\gcd(i,b)=1`$. With common variable $`[agD\cdot V/p_{C_x}]_M/M`$ the normalized tests have coefficients $`i,b`$ (use $`gU`$ with the matching sign in the second version). All fixed shifts have denominator dividing $`Gp_{C_x}`$. By (B) with tick modulus $`Gp_{C_x}`$ and (W1) the covariance divided by the product of the individual means is at most $`P_x/(2b)+O(n^3/M)\ll P_x/b`$. This is an upper bound only, which suffices with nonnegative weights. For the indicators it gives covariance at most $`O(1/(bP_x))`$. At each $`b`$ there are $`O(b)`$ choices of $`i`$ and at most $`N/b`$ of $`g`$. Summing and adding the individual variances proves (V). Both the stride and the subset must be fixed before drawing $`V`$.
 
@@ -420,13 +420,13 @@ The sum agrees with the desired one on $`\mathcal A`$. For each $`W`$ the sum of
 
 Only parallel pairs contribute to the variance. Bound by the product terms, multiply the preceding sum by $`f(Q_c(W))`$, and average. As there are $`O(H_0^2)`$ vectors this gives
 ```math
-\operatorname{Var} S\ll n^{-4} H_0^2\nu(H_0K+H_0^2\nu/p)
+\mathrm{Var}\,S\ll n^{-4} H_0^2\nu(H_0K+H_0^2\nu/p)
 =b^{-4}(\nu^2/p+K\nu/H_0).
 ```
 Since $`\mathbb ES=\nu\sum w_W`$, under the actual draw
 ```math
 \mathbb E\left[\left(S-\overline F\sum w_W\right)_+\mid\mathcal A\right]
-\le\tfrac92\,\mathbb E|S-\mathbb ES|\le\tfrac92\sqrt{\operatorname{Var}S}.
+\le\tfrac92\,\mathbb E|S-\mathbb ES|\le\tfrac92\sqrt{\mathrm{Var}\,S}.
 ```
 This conditions only the error. The phase mean of $`\nu`$ and hence that of $`\sqrt\nu`$ are bounded. Thus the expected positive excess is $`O(b^{-2}(p^{-1/2}+\sqrt{K/H_0}))`$. Whenever a high line occurs, $`K/H_0=b/n+pT/(2n)\ll n^{-\kappa}+n^{e_*-1}`$. Summing over at most $`2b`$ indices per $`b`$ costs $`o(1)`$ in total. We have recovered the same phase comparison as (1), without requiring independence across index pairs.
 
@@ -477,7 +477,7 @@ At fixed phases the mean is exactly $`2\delta A^2`$ by (A1), since $`M\delta`$ i
 ```math
 \Pr_{\rm phases}(2|S|\le M)
 \le 2\Pr_{\rm phases,j}(Z(j)=0)
-\le 2\,\operatorname{Var}(Z)/(\mathbb EZ)^2 .
+\le 2\,\mathrm{Var}(Z)/(\mathbb EZ)^2 .
 ```
 
 The frequency of a candidate is $`a(c_0-C_x)-b(c_0-C_y)`$. At fixed $`s_v`$, two different frequencies yield independent indicators. Indeed the rows acting on $`(j,\Theta)`$ are $`(1,Q_s\,\mathrm{frequency})`$ and the nonzero determinant has magnitude $`O_q(Q_s A) < M`$. Both shifted windows have exactly the prescribed count. Their conditional means are constant, so only equal frequencies contribute to the variance.
@@ -490,7 +490,7 @@ If $`\lambda < d/2`$ we have $`C_x\ne C_y`$. An equal-frequency nonzero differen
 ```
 for a fixed $`r'`$ independent of the draws. In the pivot window there are $`O(1+Q_s|k'|R_v)`$ intervals of length at most $`4\delta/(Q_s|k'|)`$. Counting ticks and using $`Q_s A\ll G\delta`$ bounds the probability by $`O(\delta(1+1/(|k'|R_v)))`$. For either candidate alone the conditional probability over $`j`$ is still $`2\delta`$. Multiply these bounds. Summing the diagonal and then $`0<|k'|<2A`$ for each candidate gives
 ```math
-\frac{\operatorname{Var}Z}{(\mathbb EZ)^2}
+\frac{\mathrm{Var}\,Z}{(\mathbb EZ)^2}
 \ll\frac1{A^2\delta}+\frac1A+\frac{\log(2A)}{A^2R_v}
 =O(L^{-15}),
 ```
