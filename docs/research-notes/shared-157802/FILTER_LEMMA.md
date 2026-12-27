@@ -20,9 +20,9 @@ Write $`v`$ for the role of the pivot and $`x,y`$ for the roles of two earlier p
 ```math
 \lambda_{v;xy}=
 \begin{cases}
-\max(d/2,\min(w_v,d)) & C_x=C_y=C_v,\\
-d/2 & C_x=C_y\ne C_v,\\
-\max(d/3,\min(w_v,d)/2) & C_x\ne C_y
+\max(d/2,\min(w_v,d)) & C_x=C_y=C_v,
+\\ d/2 & C_x=C_y\ne C_v,
+\\ \max(d/3,\min(w_v,d)/2) & C_x\ne C_y
 \end{cases}
 ```
 
