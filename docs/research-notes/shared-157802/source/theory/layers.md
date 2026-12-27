@@ -24,7 +24,7 @@ The processing order need not follow the layer numbers. Denote the layer of the 
 
 ```math
  d=\min(\delta_x,\delta_y),\qquad
- \lambda_{v;xy}=\max\{\min(\delta_v,d),\ d/2\}. \tag{M1}
+ \lambda_{v;xy}=\max\{\min(\delta_v,d),\ d/2\}. \qquad\text{(M1)}
 ```
 
 Here $`v,x,y`$ are layer labels. If either predecessor is unrestricted, the discount is zero.
@@ -35,7 +35,7 @@ Let $`R_z^0`$ be the sum of the products of the original masses over pairs of pr
 
 ```math
  R_z(m)\le R_z^0-
- \sum_{x,y}R^{xy,0}_{z,\,h>n^{1-s_{v;xy}}}+o(L) . \tag{M2}
+ \sum_{x,y}R^{xy,0}_{z,\,h>n^{1-s_{v;xy}}}+o(L) . \qquad\text{(M2)}
 ```
 
 Here $`h`$ is the height of the primitive direction, its maximum absolute coordinate. If the original line masses have fixed slack below 2, so do the new line masses. Also, for some fixed $`\kappa>0`$, we have $`A_\ell=O(h(\ell)^{-1}+n^{-\kappa})`$, where $`A_\ell`$ is the sum of the new masses on line $`\ell`$.
@@ -44,7 +44,7 @@ The angular integral of Section 1 of the original draft gives the same discount 
 
 ```math
  \frac3{\pi^2}\int \sum_{x,y}(1-\lambda_{v;xy})J_xJ_y\,dt
- \ <\ \alpha_v \tag{M3}
+ \ <\ \alpha_v \qquad\text{(M3)}
 ```
 
 holds with uniform slack, then $`\liminf F(n)/n\ge\int f`$, where $`F(n)`$ is the largest size of a set with no three collinear points on the $`n\times n`$ grid. Sum over ordered pairs of layer labels. For distinct layers, combining both orders in (M2) gives the cross term in the expansion of a square. The formula for a band of heights follows by polarization from the formula for a square. To ignore ties in the integral, impose the original discretization assumptions, in particular that the clock is constant on no region of positive area. Strict slack lets us reduce each positive $`\lambda`$ slightly to $`s`$.
@@ -66,7 +66,7 @@ Split the directions at height $`H=n^{1/2}`$. In a low direction, let $`C^0,C'`$
 
 ```math
  \mathbb{E}[C'\mid u]=C^0,\qquad
- \mathbb{E}[|C'-C^0|^2\mid u]\le C n^{e-1}h^{-1}\log n. \tag{M4}
+ \mathbb{E}[|C'-C^0|^2\mid u]\le C n^{e-1}h^{-1}\log n. \qquad\text{(M4)}
 ```
 
 Indeed, the phases on the line are $`u+jW+c_j`$, where $`1\le |j|\le N=\lfloor n/h\rfloor`$, $`W`$ is uniform on the circle and $`c_j`$ are fixed shifts. Each multiplier has variance $`O(n^e)`$. Write two distinct indices as $`gi,gb`$, reversing both signs if necessary. If either term is unrestricted, the covariance is zero. Otherwise, the Fourier coefficient bound $`|\widehat f_t(k)|\le C(1+t|k|)^{-1}`$ bounds the absolute covariance by
@@ -88,7 +88,7 @@ If just one predecessor is restricted, its multiplier has conditional mean one. 
 
 ```math
  M_{ibg}\le C/(bg)^2,\qquad
- \sum_g M_{ibg}\le C/b^2. \tag{M5}
+ \sum_g M_{ibg}\le C/b^2. \qquad\text{(M5)}
 ```
 
 Indeed, there are $`O(Y^2)`$ possible $`D`$, each with weight $`O(n^{-2})`$.
@@ -97,7 +97,7 @@ Put $`\sigma=g^2Q(D)\bmod p`$. If $`p\nmid g`$ then $`\sigma\ne0`$, and the weig
 
 ```math
  M_{ibg}(\sigma)=\frac{M_{ibg}+O(\omega_n/(bg)^2)}{p-1},\qquad
- \omega_n=p^2/H=o(1). \tag{M6}
+ \omega_n=p^2/H=o(1). \qquad\text{(M6)}
 ```
 
 Pulling the predecessor conditions back to the $`D`$-plane gives a bounded number of polygons with bounded numbers of sides. In each part of area $`S`$, the count of primitive points in a given nonzero vector residue class is
@@ -137,7 +137,7 @@ For the remaining coefficients, bound the error in (M6) from above and include $
 Indeed, fixing $`Y'`$ and averaging uniformly over $`\sigma`$ gives a uniform choice of $`X`$ among $`bp`$ roots spaced $`1/(bp)`$ apart. Given $`pX,pY'`$, the choices among the $`p`$ lifts in each coordinate are independent and uniform. Averaging the interval multipliers over these lifts gives $`f_{R_x},f_{R_y}`$ respectively. Thus the contribution to the conditional mean is at most
 
 ```math
- \frac p{p-1}\left(M_{ibg}+C\omega_n/(bg)^2\right)D_{ib}(s). \tag{M7}
+ \frac p{p-1}\left(M_{ibg}+C\omega_n/(bg)^2\right)D_{ib}(s). \qquad\text{(M7)}
 ```
 
 Equivalently, $`D_{ib}(s)`$ is the periodized convolution of the uniform intervals with half-widths $`bR_x,|i|R_y`$, evaluated at $`(b-i)s`$. In fact its Fourier expansion is
@@ -156,7 +156,7 @@ with $`\widehat f_R(0)=1`$. The coefficients are absolutely summable. Finite Fou
 For a restricted pivot, $`s`$ is uniform on $`[-R_v,R_v]`$. Otherwise $`s`$ is uniform on the circle, and we put $`R_v=1/2`$ for convenience. Let $`k=b-i>0`$. When the pivot is restricted, a necessary condition for $`X,Y'`$ both to pass outside the exceptional cases is
 
 ```math
- bR_x+|i|R_y+kR_v\ge1 . \tag{M8}
+ bR_x+|i|R_y+kR_v\ge1 . \qquad\text{(M8)}
 ```
 
 This follows from $`\sigma\ne0`$ and the three-phase identity. For an unrestricted pivot we do not use this condition and have $`\mathbb E_s D_{ib}(s)=1`$. For a restricted pivot, when (M8) fails the original contribution vanishes. When (M8) holds, the mean of $`D_{ib}`$ in (M7) is $`O(1)`$. Indeed, convolve the two uniform intervals above with a third of half-width $`kR_v`$ and evaluate the density at zero. The largest half-width is at least $`1/3`$, so the periodized density of that interval is at most $`1+3/2`$. This proves that the total conditional mean averaged over the allowed $`u`$ is $`O(L)`$.
@@ -183,7 +183,7 @@ On each interval, Möbius inversion expresses the restriction $`(i,b)=1`$ as a s
 
 ```math
  \mathbb E_s\left|\sum_{i\in\mathcal P}(D_{ib}(s)-1)\right|
- \le C_\zeta(\log n)^2\left(\frac{1}{bR_*}+\frac1{R_v}\right)+o(1). \tag{M9}
+ \le C_\zeta(\log n)^2\left(\frac{1}{bR_*}+\frac1{R_v}\right)+o(1). \qquad\text{(M9)}
 ```
 
 For each frequency $`l\ne0`$, the sum of the phases on any subinterval of a progression with common difference $`q`$ satisfies

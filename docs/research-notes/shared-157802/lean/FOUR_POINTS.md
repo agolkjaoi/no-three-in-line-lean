@@ -31,13 +31,13 @@ Write $`L_j=\lfloor\log_2 j\rfloor+2`$ for positive integers $`j`$. With $`C=117
 
 ```math
 \frac{16C}{3}\left(\frac{W}{U}+\frac{L_{4n}}{U^9}\right)
-+\frac{4096 Z L_n}{U^{13}}. \tag{1}
++\frac{4096 Z L_n}{U^{13}}. \qquad\text{(1)}
 ```
 
 Consequently a sufficient condition for probability at most $`\delta>0`$ is
 
 ```math
-U\ge \big((16C/3)(W+1)+4096 Z\big)/\delta. \tag{2}
+U\ge \big((16C/3)(W+1)+4096 Z\big)/\delta. \qquad\text{(2)}
 ```
 
 This cutoff is for **one part of the deletion probability**. It gives no starting board size for the final no-three-in-line claim.

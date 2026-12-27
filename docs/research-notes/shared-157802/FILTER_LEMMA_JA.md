@@ -103,7 +103,7 @@ r_c=\frac{c^2}{2(q+1)^3+1},\qquad \Theta_c=c\Theta+r_c,\qquad R_x=n^{-w_x}.
 
 ```math
 \mathbb E[Z(Z-1)(Z-2)\mid z\ {\rm passes}]
-\ll n^{o(1)}\left(\frac{N^3}{P_0^3}+\frac{N^2}{P_0^2}\right). \tag{1}
+\ll n^{o(1)}\left(\frac{N^3}{P_0^3}+\frac{N^2}{P_0^2}\right). \qquad\text{(1)}
 ```
 
 **格子の計数。** 順序つき三変位を $`g r_1,g r_2,g r_3`$ 歩とし、 $`g>0`$ は最大公約数、 $`r`$ は原始整数ベクトルで成分は相異なる非零整数とする。 $`B\le\|r\|_\infty<2B`$ に二倍分割する。 $`r^{[2]}=(r_1^2,r_2^2,r_3^2)`$ と置く。 $`r^\perp`$ の整数格子の最短非零長を $`\ell`$、さらに $`r^{[2]}`$ にも直交する最短非零長を $`M`$ とする。
@@ -120,7 +120,7 @@ O((1+T_0/\ell)(1+T_0\ell/B))
 一方 $`M\le H`$ の $`r`$ は $`O(H^3)`$ 個。非零整数法線 $`l`$ を固定すると $`l\cdot r=l\cdot r^{[2]}=0`$ の射影解は高々二つである。法線の全成分が非零なら一変数を消去した斉次二次式に非零の交差項が残り、零成分があれば非零かつ相異なる成分を持つ解はない。各射影解の原始代表は符号を除き一つ。以上を二倍分割して足し、 $`M>B`$ は一括して
 
 ```math
-\sum_r\ell^{-1}\ll B^{5/2},\qquad \sum_r M^{-1}\ll B^2 . \tag{2}
+\sum_r\ell^{-1}\ll B^{5/2},\qquad \sum_r M^{-1}\ll B^2 . \qquad\text{(2)}
 ```
 
 **三変位の通過。** 基点の式を引いて一次項を傾きに吸収する。三点が通るためには
@@ -134,7 +134,7 @@ O((1+T_0/\ell)(1+T_0\ell/B))
 固定した $`p`$ で、この必要条件の確率を $`P_0^3`$ 倍した値を $`F_p`$ とする。 $`\sigma`$ を固定すると整数近似ベクトル $`s'`$ の外積 $`r\times s'`$ は $`r^\perp`$ 内のある半径 $`O(B/P_0)`$ の球に入る。同一外積の候補は $`r`$ の整数倍だけ異なり、 $`0\le u<1`$ に対応するのは $`O(1)`$ 個。各候補の許す長さは $`O(1/(BP_0))`$ であり、球内の計数から
 
 ```math
-F_p\ll 1+P_0/\ell+P_0^2/B . \tag{3}
+F_p\ll 1+P_0/\ell+P_0^2/B . \qquad\text{(3)}
 ```
 
 まず $`p\nmid g`$ かつ $`r,r^{[2]}`$ が法 $`p`$ で一次独立とする。 $`pu=t+\alpha`$ と分けると $`0\le\alpha<1`$、 $`0\le t < p`$ に対し
@@ -178,7 +178,7 @@ $`l\cdot r^{[2]}\ne0`$ なら整数の大きさは $`n`$ の固定べき以下�
 基点の通過の下で、素数と形式、 $`W(z),\Theta`$ を固定する。基点を除く直線の固定部分の質量を、選別前に $`B^0`$、直後に $`B'`$ とする。 $`h\le n^\kappa`$ なら
 
 ```math
-\mathbb E B'=B^0,\qquad \mathrm{Var}\,B'\ll n^{e_*-1} L/h. \tag{4}
+\mathbb E B'=B^0,\qquad \mathrm{Var}\,B'\ll n^{e_*-1} L/h. \qquad\text{(4)}
 ```
 
 実際、一役割の正規化した通過指示関数は幅 $`t=R_x/p_{C_x}`$ の周期区間密度 $`f_t(u)=\mathbf 1_{\{\|u\|_{\mathbb R/\mathbb Z}\le t\}}/(2t)`$ の平行移動で、Fourier係数は $`O((1+t|l|)^{-1})`$。変位を $`giD,gbD`$ と書く。 $`D`$ は原始、 $`g>0`$、 $`0<|i|\le b`$、 $`i\ne b`$、 $`(i,b)=1`$ で、遠い点側を正とし等距離の向きは一意に定める。 $`D\cdot V/p_{C_x}`$ が法1で一様なので、二つの倍率の共分散の絶対値は
@@ -207,7 +207,7 @@ $`l\cdot r^{[2]}\ne0`$ なら整数の大きさは $`n`$ の固定べき以下�
 
 ```math
 M_{ibg}=\sum_D m_D\ll(bg)^{-2},\qquad
-\sum_g M_{ibg}\ll b^{-2}. \tag{5}
+\sum_g M_{ibg}\ll b^{-2}. \qquad\text{(5)}
 ```
 
 不適格な方向では重みを零とする。指標 $`i,b,g`$ に関する和は、まず役割対を固定して扱う。 $`R_*=\max(R_x,R_y)=n^{-d}`$ と置き、半幅 $`bR_x,|i|R_y`$ の一様分布の和を法1に落とした密度を $`\mathcal D_{ib}`$ と書く。これは平均1、台は $`\|w\|_{\mathbb R/\mathbb Z}\le bR_x+|i|R_y`$ である。周期化した区間密度の上界より
@@ -222,7 +222,7 @@ $`C_x\ne C_y`$ で $`p_{C_x}\nmid gi,\ p_{C_y}\nmid gb`$ とする。 $`D\cdot V
 
 ```math
 \mathcal D_{ib}(w),\qquad
-w=kW(z)-b\Theta_{C_x}+i\Theta_{C_y}\pmod1 . \tag{6}
+w=kW(z)-b\Theta_{C_x}+i\Theta_{C_y}\pmod1 . \qquad\text{(6)}
 ```
 
 実際、二つの周期関数の積を積分すれば Fourier 周波数 $`(bl,-il)`$ だけが残る。
@@ -261,7 +261,7 @@ $`p\nmid ibk`$ なら全剰余を平均したとき根は $`bp`$ 個の等間隔
 
 ```math
 \overline F=p^{-1}\sum_\sigma F(\sigma)
-=\mathcal D_{ib}\big(k(W(z)-\Theta_c)\big)\le1+\frac T{2b}. \tag{7}
+=\mathcal D_{ib}\big(k(W(z)-\Theta_c)\big)\le1+\frac T{2b}. \qquad\text{(7)}
 ```
 
 $`p\mid gibk`$ の項は最初の上界で処理する。 $`p\mid g`$ なら (5) の $`g`$ の和で $`p^{-2}`$ を得る。 $`p\mid ibk`$ なら $`b\ge p/2`$、各 $`b`$ で該当する $`i`$ は $`O(1+b/p+b\mathbf1_{p\mid b})`$ 個。従って費用は $`O(1+(1+L)/p+T/p)=O(1)`$ である。ここで $`w_x,w_y\le a_c`$ を使った。
@@ -269,7 +269,7 @@ $`p\mid gibk`$ の項は最初の上界で処理する。 $`p\mid g`$ なら (5)
 **零剰余を加える前の処理。** 以後 $`p\nmid gibk`$ とする。 $`C_v=c`$ で
 
 ```math
-bR_x+|i|R_y+kR_v<1 \tag{8}
+bR_x+|i|R_y+kR_v<1 \qquad\text{(8)}
 ```
 
 なら、三点の残差の線形結合が絶対値1未満のまま非零剰余 $`ibk\sigma`$ に合同になることはない。異方性から実際の $`\sigma`$ は非零であり、この項は先に捨てる。初めから零剰余も含む (7) に置換するとこの消滅を失う。
@@ -283,7 +283,7 @@ $`0<\xi<\eta`$、 $`2\xi<1-e_*`$ とする。例外を除く $`g>n^\xi`$ の費�
 **$`b\le T n^\xi`$。** $`H/p\gg n^{1-e_*-2\xi}`$。各非零剰余 $`\sigma`$ の方向の元の重み和は
 
 ```math
-\le \frac{M_{ibg}+\omega_n/(bg)^2}{p-1},\qquad \omega_n=o(1), \tag{9}
+\le \frac{M_{ibg}+\omega_n/(bg)^2}{p-1},\qquad \omega_n=o(1), \qquad\text{(9)}
 ```
 
 と一様に抑えられる。実際、 $`D`$ の平面で重みが一定の部分は直径 $`O(H)`$ の有界個数の多角形に分かれる。面積 $`S`$ の一片で固定した非零ベクトル剰余の原始点を上から数える。 $`\sqrt L`$ 以下の素数だけで共通因子を除き、積が $`n^{o(1)}`$ で $`p`$ と互いに素であることを使う。包含排除と格子幅 $`pl`$ の境界誤差 $`O(1+H/(pl))`$ より上界は
@@ -355,7 +355,7 @@ $`b,g`$ を固定する。方向 $`D`$ ごとに $`z+giD`$ の役割、先行条
 ```math
 \mathbb E_{s_v}\left|\sum_{i\in\mathcal P}
    (\mathcal D_{ib}((b-i)s_v)-1)\right|
-\ll_\zeta L^2\left(\frac1{bR_*}+\frac1{R_v}\right)+o(1). \tag{10}
+\ll_\zeta L^2\left(\frac1{bR_*}+\frac1{R_v}\right)+o(1). \qquad\text{(10)}
 ```
 
 これを示す。公差 $`q'`$ の任意の部分列で、周波数 $`l\ne0`$ の指数和の絶対値は定数倍を除き

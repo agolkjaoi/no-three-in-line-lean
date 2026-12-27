@@ -24,7 +24,7 @@ Fix $`\delta>0`$ on the board and write $`p_\delta(t)=\min(1,\max(0,1+t/\delta))
 ```math
 \sum_x b_x\left(
  \mathbb E\,p_\delta\big((R_x-C_x)-(G_x-B_x)\big)
- + 15m_x/T_x\right)\le\frac{\tau^2}{12}n. \tag{1}
+ + 15m_x/T_x\right)\le\frac{\tau^2}{12}n. \qquad\text{(1)}
 ```
 Indeed on $`C_x\le B_x`$, a violation $`R_x>G_x`$ makes the clipped quantity one. Otherwise a failed rule pays one. This comparison is pointwise and needs no independence of $`R_x`$ and $`C_x`$. The outer average uses the original finite window and all external data. The map extracting the uniform phase from the external data is an explicit product equivalence.
 
@@ -37,7 +37,7 @@ Use prime $`M`$, a positive integer base $`B`$, and period $`BM`$. The signed pi
 A rule has two integer phases $`P=X+z+Bx[\theta]_M`$ and $`P'=Y+z+By[\theta]_M`$. Here $`x,y`$ are frequency coefficients, local to this section. Success means that for every column $`j\bmod M`$ some $`u,v,k\in\mathbb Z`$ satisfy
 ```math
 Q\mid u,v,\quad |u|,|v|\le QA,\quad
-|uP-vP'+B[j]_M-BMk|\le2Br. \tag{2}
+|uP-vP'+B[j]_M-BMk|\le2Br. \qquad\text{(2)}
 ```
 The [rule tests](NTL157/ShiftRule.lean) use $`Q>0`$ and allow any of four proofs.
 

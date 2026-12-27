@@ -9,7 +9,7 @@ English edition of the unrefereed probability note of 24 December 2026. Sections
 Use the [continuum criterion](layered.tex) and the [discount table for grouped layers](cluster.md). Write $`v`$ for the region of the pivot and $`x,y`$ for two predecessor regions. There are finitely many regions, fixed as $`n`$ grows. Region $`x`$ uses modulus label $`C_x`$. The prime for label $`c`$ has exponent $`a_c`$, and the filter in region $`x`$ has half-width $`n^{-w_x}`$. We require
 
 ```math
- 0 < w_x\le a_{C_x},\qquad e_*:=\max_x(a_{C_x}+w_x)<1.                 \tag{1}
+ 0 < w_x\le a_{C_x},\qquad e_*:=\max_x(a_{C_x}+w_x)<1.                 \qquad\text{(1)}
 ```
 
 Regions sharing a modulus may differ in width and processing time. This removes the earlier restriction $`\max a_c<1/3`$. When the width and modulus exponents coincide, the condition is $`a_c<1/2`$, in agreement with the earlier four-point extension.
@@ -54,7 +54,7 @@ For this calculation apply the filter of a single region to the entire grid. In 
 
 ```math
  \mathbb E[Z(Z-1)(Z-2)\mid z\text{ passes}]
- \ll n^{o(1)}\left(\frac{N^3}{P_0^3}+\frac{N^2}{P_0^2}\right).           \tag{2}
+ \ll n^{o(1)}\left(\frac{N^3}{P_0^3}+\frac{N^2}{P_0^2}\right).           \qquad\text{(2)}
 ```
 
 ### Lattice estimates
@@ -64,7 +64,7 @@ Write the three displacements in steps as $`g r_1,g r_2,g r_3`$. Here $`g>0`$ is
 The planar lattice has covolume $`\|r\|_2\asymp B`$. Indeed, adjoining an integer solution of $`r\cdot u=1`$ to a basis gives a basis of $`\mathbb Z^3`$. Lattice rows parallel to a shortest vector have spacing $`\asymp B/\lambda`$. Reduce the parallel component of the second basis vector to at most $`\lambda/2`$ in absolute value to see that $`\lambda\ll\sqrt B`$. Thus the number of points in any ball of radius $`T`$ is
 
 ```math
- O(1+T/\lambda+T^2/B).                                        \tag{3}
+ O(1+T/\lambda+T^2/B).                                        \qquad\text{(3)}
 ```
 
 For a ball centered at zero with the origin excluded, the constant term can be dropped.
@@ -73,7 +73,7 @@ There are $`O(B^2H^2)`$ vectors $`r`$ with $`\lambda\le H\ll\sqrt B`$. For a fix
 
 ```math
  \sum_r\lambda^{-1}\ll B^{5/2},\qquad
- \sum_r M^{-1}\ll B^2 .                                       \tag{4}
+ \sum_r M^{-1}\ll B^2 .                                       \qquad\text{(4)}
 ```
 
 In the second sum we bound the terms with $`M>B`$ together.
@@ -84,7 +84,7 @@ Subtract the pivot condition and absorb the linear term into the slope. A necess
 
 ```math
  \left\|r_i u-g^2r_i^2\sigma/p\right\|_{\mathbb T}\ll1/P_0
- \quad (i=1,2,3)                                               \tag{5}
+ \quad (i=1,2,3)                                               \qquad\text{(5)}
 ```
 
 Here $`u`$ is uniform on the unit circle and $`\sigma=Q_c(D)`$ is uniform on $`\mathbb F_p^\times`$ by anisotropy and invariance under nonzero scalar multiplication. These variables are independent. The independent uniform intercept $`U`$ keeps $`u`$ uniform even conditional on the pivot passing.
@@ -92,7 +92,7 @@ Here $`u`$ is uniform on the unit circle and $`\sigma=Q_c(D)`$ is uniform on $`\
 Let $`F_p`$ be $`P_0^3`$ times the probability of (5). For every $`p`$,
 
 ```math
- F_p\ll1+P_0/\lambda+P_0^2/B.                                 \tag{6}
+ F_p\ll1+P_0/\lambda+P_0^2/B.                                 \qquad\text{(6)}
 ```
 
 Indeed, for fixed $`\sigma`$ and $`0\le u<1`$ consider the integer vectors $`s`$ satisfying $`\|ur-(g^2\sigma/p)r^{[2]}-s\|_\infty\ll1/P_0`$. Then $`r\times s`$ lies in a ball of radius $`O(B/P_0)`$ about a fixed center. Vectors $`s`$ with the same cross product differ by integer multiples of $`r`$, giving $`O(1)`$ choices. Each $`s`$ allows an interval of length $`O(1/(BP_0))`$ for $`u`$. Apply (3).
@@ -118,7 +118,7 @@ If $`l\cdot r^{[2]}\ne0`$, the integer is bounded by a fixed power of $`n`$ in a
  \ll n^{o(1)}\frac{XY^2}B
  \left\{\frac1X\left(\frac B{Y\lambda}+\frac B{Y^2}\right)
        +\frac B{YM}\right\}
- =n^{o(1)}O(1+Y/\lambda+P_0/M).                              \tag{7}
+ =n^{o(1)}O(1+Y/\lambda+P_0/M).                              \qquad\text{(7)}
 ```
 
 Equations (4) and $`Y^2\le P_0`$ bound the sum over $`r`$ by $`n^{o(1)}O(B^3+P_0B^2)`$.
@@ -170,7 +170,7 @@ The equally spaced roots and the average modulo $`p`$ give
  0\le F(\sigma)\le1+\frac{p}{2bR_x}\le1+\frac{pT}{2b},\qquad
  \overline F:=\frac1p\sum_{\sigma\bmod p}F(\sigma)
  =\mathcal D_{ib}(k(W(z)-\Theta_c))
- \le1+\frac{T}{2b}.                                            \tag{8}
+ \le1+\frac{T}{2b}.                                            \qquad\text{(8)}
 ```
 
 Here $`\mathcal D_{ib}`$ is the periodic convolution of interval densities with half-widths $`bR_x,|i|R_y`$. The first bound still holds when $`p\mid gibk`$. We have $`\sum_{p\mid g}g^{-2}=O(p^{-2})`$. If $`p\mid ibk`$, then $`b\ge p/2`$ with $`O(1+b/p+b\mathbf1_{p\mid b})`$ choices for $`i`$. Thus the total contribution is $`O(1+(1+L)/p+T/p)=O(1)`$.

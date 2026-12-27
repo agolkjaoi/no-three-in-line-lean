@@ -23,7 +23,7 @@ The inequality is strict. This is a probability for a conditional mean. It is ev
 **Weighted criterion.** With the preceding data on every sufficiently large board it suffices to prove
 ```math
 \sum_{x\in S}b_x\ge(\mu-\tau/2)n,\qquad
-\sum_{x\in S}b_x q_x\le \frac{\tau^2}{12}n. \tag{1}
+\sum_{x\in S}b_x q_x\le \frac{\tau^2}{12}n. \qquad\text{(1)}
 ```
 In particular a mass of $`\mu n+o(n)`$ and a total charge $`o(n)`$ would suffice. The coefficient in the second test is only $`1/(3\cdot10^{24})`$. This criterion trades a small fixed tolerance for the freedom to average. It gives no useful numerical board cutoff. An alternative [pointwise criterion](NTL157/ScaleFinish.lean) uses mass at least $`(\mu-\tau)n`$ and every $`q_x\le\tau/6`$.
 

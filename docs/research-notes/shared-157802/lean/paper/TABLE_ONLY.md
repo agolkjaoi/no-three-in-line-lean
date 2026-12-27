@@ -19,7 +19,7 @@ Use these **instead of** the exponent choices in Part A. Keep $`\epsilon=\min(\t
 
 Use D3 up through the probability $`O(1/(p^2 BY))`$ for fixed $`(r,l)`$, where $`B=\|r\|_\infty`$ is an **exact integer height**, $`l=r\times s'`$ has three nonzero components modulo $`p`$, and $`K=4B/Y`$ bounds its height. The following weaker substitute for (4) suffices for the expected number of triples,
 ```math
-O\left(\frac{N^3}{P^3}(p/Y+L)\right). \tag{4'}
+O\left(\frac{N^3}{P^3}(p/Y+L)\right). \qquad\text{(4')}
 ```
 
 Permute coordinates in the relations so $`r_3=\pm B`$, $`l=(a,b,c)`$ and $`1\le |a|\le|b|=h`$. There are only a bounded number of choices of permutation and sign. With $`d'=\gcd(|a|,|b|)`$ use

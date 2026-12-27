@@ -30,7 +30,7 @@ v_1\equiv z+M(c^2-x^2)+B\big(i[D\cdot\Lambda]_M+(c-x)[\theta]_M\big)\pmod G.
 Use $`b,y`$ for the second. The projections remove the whole quadratic terms and the integer part of the intercept. Subtracting $`i`$ times the second congruence from $`b`$ times the first cancels the slope. Therefore a nonzero product of the two original masses implies
 
 ```math
-|w-Gt|\le 2bW\quad\text{for some integer }t. \tag{1}
+|w-Gt|\le 2bW\quad\text{for some integer }t. \qquad\text{(1)}
 ```
 
 [ShortResidual](NTL157/ShortResidual.lean) proves this at the actual pivot draw for aligned label sites. It requires no coprimality of the two slopes after inserting the label primes.
@@ -50,7 +50,7 @@ cancels the linear terms. For a surviving index, $`D\ne0\bmod p`$ and $`p\nmid i
 Mark a sample bad for the label triple if any of its short pairs has $`m\ne0`$ and
 
 ```math
-|Bm[\theta]_M+kz-Mt|\le2JW\quad\text{for some integer }t. \tag{2}
+|Bm[\theta]_M+kz-Mt|\le2JW\quad\text{for some integer }t. \qquad\text{(2)}
 ```
 
 Reduction of (1) modulo $`M`$ gives (2) directly. This loses a fixed constant in the width and removes the offset $`Ma`$. Since $`|m|\le16J`$, the coefficient $`Bm`$ is invertible modulo $`M`$. For fixed $`z`$ and one affine rule with radius $`R`$, each signed residual in $`[-R,R]`$ determines at most one phase. Thus $`s`$ rules cover at most $`s(2R+1)`$ phases, even if their windows overlap. See [ShortCount](NTL157/ShortCount.lean).
@@ -72,13 +72,13 @@ For the second row only $`1\le k\le2J`$ matters. In the last row the first bound
 Fix a prime $`p>2`$ and any set $`I\subset[-H,H]^2\cap\mathbb Z^2`$ with $`H\ge1`$ and no zero residue vector. Give its points weights $`0\le w_j\le U`$. Here $`U`$ denotes an individual weight bound. Write $`0\le f\le K`$ on $`\mathbb F_p`$, $`g(0)=0`$, $`g(t)=f(t)`$ for $`t\ne0`$, $`\tau=\mathbb E f`$ and $`\nu=\mathbb E g`$. All field averages here are uniform. Take $`\epsilon\ge0`$ satisfying
 
 ```math
-1\le p\epsilon^2,\qquad K\le H\epsilon^2. \tag{3}
+1\le p\epsilon^2,\qquad K\le H\epsilon^2. \qquad\text{(3)}
 ```
 
 For a nonzero residue $`v`$ and **every** form $`Q`$ we claim
 
 ```math
-\sum_{j\in I:\det(j,v)=0}g(Q(j))\le18H^2\epsilon^2(1+\nu). \tag{4}
+\sum_{j\in I:\det(j,v)=0}g(Q(j))\le18H^2\epsilon^2(1+\nu). \qquad\text{(4)}
 ```
 
 * For $`H < p`$, fixing the appropriate coordinate determines the other modulo $`p`$. There are at most $`2(2H+1)`$ representatives on the parallel class. This gives at most $`6HK`$. See [PartnerSmall](NTL157/PartnerSmall.lean).
@@ -89,7 +89,7 @@ Now restrict $`Q`$ to the uniform anisotropic draw. The [conditional second mome
 ```math
 \mathbb E_{Q\ {\rm anisotropic}}
 \left(\sum_j w_j f(Q(j))-\tau\sum_j w_j\right)_+
-\le 27 U H^2\epsilon(1+\tau). \tag{5}
+\le 27 U H^2\epsilon(1+\tau). \qquad\text{(5)}
 ```
 
 The coefficient 27 comes from $`27^2=(9/2)\cdot18\cdot9`$. The reset at zero is only an aid to the unconditional variance calculation. The threshold in (5) retains the ordinary field mean.
@@ -117,7 +117,7 @@ In the [original sample](NTL157/PartnerSite.lean), write $`E\simeq\mathbb Z/M\ti
 Different coefficient groups may use different form factorizations of $`F`$. Suppose there are at most $`Ab`$ groups at denominator $`1\le b\le N`$, with $`U(Hb)^2\le C_0`$. Then the [sum of all the positive excesses](NTL157/PartnerBundle.lean) has expectation at most
 
 ```math
-D_{\rm form}=324 A C_0\epsilon (\lfloor\log_2 N\rfloor+2). \tag{6}
+D_{\rm form}=324 A C_0\epsilon (\lfloor\log_2 N\rfloor+2). \qquad\text{(6)}
 ```
 
 This follows by summing $`324 C_0\epsilon/b^2`$ with the indicated multiplicity and using the [harmonic estimate](NTL157/PartnerSum.lean). There is no independence assumption between the summands.

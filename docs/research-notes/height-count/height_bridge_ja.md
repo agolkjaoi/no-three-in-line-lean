@@ -24,7 +24,7 @@ $`v=(1,t),(1,-t),(t,1),(-t,1)`$、 $`0\le t\le1`$ とし、射影密度を $`I_\
 以下を仮定する。
 ```math
  0<\alpha<1,\quad p=J'_+(c),\quad \Delta=1-\alpha(1+p)>0,\qquad
- \liminf_n \frac{\log Z_\alpha}{nL}\ge c-\alpha J(c).                  \tag{1}
+ \liminf_n \frac{\log Z_\alpha}{nL}\ge c-\alpha J(c).                  \qquad\text{(1)}
 ```
 最後の式が添付稿の主要入力である。 $`S`$ をこれらの配置から一様に選ぶ。 $`\alpha<\beta\le1`$ とし、 $`V_{\alpha,\beta}(T)`$ を $`T`$ のうち $`n^\alpha < h\le n^\beta`$ の直線に載る共線三点組の個数とする。一本に $`r`$ 点あれば $`\binom r3`$ 個と数える。
 
@@ -34,11 +34,11 @@ $`v=(1,t),(1,-t),(t,1),(-t,1)`$、 $`0\le t\le1`$ とし、射影密度を $`I_\
 ```
 に対して、ある $`\rho>0`$ があり、十分大きい $`n`$ で
 ```math
- \Pr\big\{\exists T\subseteq S,\ |T|\ge b_n,\ V_{\alpha,\beta}(T)\le DnL\big\}\le n^{-\rho n}.    \tag{2}
+ \Pr\big\{\exists T\subseteq S,\ |T|\ge b_n,\ V_{\alpha,\beta}(T)\le DnL\big\}\le n^{-\rho n}.    \qquad\text{(2)}
 ```
 特に $`D=0`$ では、左辺の対数を $`nL`$ で割った上極限は
 ```math
- \le -\min\left(\beta-\alpha,\frac{\Delta}{1+p}\right) J(b).           \tag{3}
+ \le -\min\left(\beta-\alpha,\frac{\Delta}{1+p}\right) J(b).           \qquad\text{(3)}
 ```
 $`b>0`$ は任意なので、高さ $`n^\beta`$ まで合法な最大部分集合の点数を $`n`$ で割った値は確率で0に収束する。 $`\beta=1`$ は全方向を含む。
 
@@ -53,7 +53,7 @@ $`b>0`$ は任意なので、高さ $`n^\beta`$ まで合法な最大部分集�
 
 空でない $`\mathcal F_R`$ 上の一様分布で、全マスを固定順に読み、採用指示を $`X_i`$、それまでの履歴による条件付き採用確率を $`q_i`$ とする。 $`u_i=\log_+(nq_i)/L`$ とし、 $`q_i=0`$ なら0とする。二値エントロピーの連鎖則と $`-(1-q)\log(1-q)\le q`$ より
 ```math
- \log|\mathcal F_R|\le kL-L\mathbb E\sum_i q_i u_i+O(n).              \tag{4}
+ \log|\mathcal F_R|\le kL-L\mathbb E\sum_i q_i u_i+O(n).              \qquad\text{(4)}
 ```
 $`nq<1`$ で切り捨てた項は一マスあたり $`q\log(1/(nq))\le 1/(en)`$。
 
@@ -79,7 +79,7 @@ $`r_{ig}=q_iG_{ig},\ Y_{ig}=X_iG_{ig},\ \tau_g=1-e^{-\lambda_g}`$ と置く。�
 ```math
  L\mathbb E\sum_i F_i q_i u_i+tDnL+O(n)
  \ge\sum_g \tau_g\,\mathbb E\sum_{\ell\in g}
-   \sum_{i < j < v\ \mathrm{on}\ \ell} I_{i\ell}Y_{ig} r_{jg}r_{vg}.        \tag{5}
+   \sum_{i < j < v\ \mathrm{on}\ \ell} I_{i\ell}Y_{ig} r_{jg}r_{vg}.        \qquad\text{(5)}
 ```
 
 実際、終点 $`v`$ を固定し、 $`j < v`$ で直線 $`jv=\ell`$ が帯 $`g`$ に属する項に対し
@@ -108,7 +108,7 @@ $`r_i\le b_*:=n^{-(\alpha+e+\eta)}`$、 $`b_*n^d\le n^{-\eta}`$。
 $`z_n=n^{-1}\mathbb E\sum_i r_i\to z`$ とする。示すべき評価は
 ```math
  \liminf_n\frac1{nL}\mathbb E\sum_{\ell}\sum_{i < j < v\ \mathrm{on}\ \ell}
-         I_{i\ell}Y_i r_jr_v \ge (d-s)J(z).                          \tag{6}
+         I_{i\ell}Y_i r_jr_v \ge (d-s)J(z).                          \qquad\text{(6)}
 ```
 
 ### 4.1　直線上の接線
@@ -167,7 +167,7 @@ $`\nu_n=n^{-1}\sum_i\mathbb E r_i\,\delta_{p_i}`$ とする。 $`p_i`$ は各格
 ```math
  \limsup \frac{\log|\mathcal F|}{nL}
  \le c-(1-\alpha-e-\eta)y-\alpha J(c-y)
-       -(1-e^{-t})e J((b-y)_+)+tD .                                \tag{7}
+       -(1-e^{-t})e J((b-y)_+)+tD .                                \qquad\text{(7)}
 ```
 ここでは左辺の上極限を実現する部分列の中で上の極限を取った。 $`y`$ は帯0の下端 $`\xi`$ に依存しない。
 
@@ -179,7 +179,7 @@ $`J`$ の凸性と $`0 < b\le c`$ により
 ```math
  c-\alpha J(c)
   -\big[\Delta-e-\eta-(1-e^{-t})e p\big]y
-  -(1-e^{-t})eJ(b)+tD                                                \tag{8}
+  -(1-e^{-t})eJ(b)+tD                                                \qquad\text{(8)}
 ```
 以下である。ここまでの**個数上界は (1) の計数下界を使っていない**。
 

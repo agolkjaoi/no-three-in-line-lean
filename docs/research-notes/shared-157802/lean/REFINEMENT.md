@@ -31,7 +31,7 @@ For a nonnegative function $`f`$ and $`0\le\beta\le1`$ write
 ```
 For any interval $`I\subset[0,1]`$, allowing arbitrary endpoints, singletons and the empty set,
 ```math
- QP_\beta({\bf1}_I)\le \beta L |I|+3+\log K.\tag{1}
+ QP_\beta({\bf1}_I)\le \beta L |I|+3+\log K.\qquad\text{(1)}
 ```
 Indeed $`Q\le\sum_{k=1}^K k^{-2}`$. Multiplying $`(j,h)`$ by $`k`$ gives distinct pairs $`(kj,kh)`$ since the gcd recovers $`k`$. Thus the left side is at most the unrestricted sum up to $`K\lfloor n^\beta\rfloor`$. At denominator $`m`$ there are at most $`m|I|+1`$ admissible numerators. Sum the two terms using $`\sum_{m\le X}1/m\le1+\log X`$, $`\sum_{m\ge1}m^{-2}\le2`$ and $`|I|\le1`$. For a singleton this still pays for a rational slope of small denominator.
 
@@ -52,7 +52,7 @@ Expanding $`F_i F_j`$ gives at most $`4n^2`$ intersection indicators with coeffi
 ```math
  QP_\beta(F_i F_j)
  \le\beta L\,\mathcal A(F_iF_j)+4(3+\log K)
- \le\beta L\,\mathcal A(\ell_i\ell_j)+4(3+\log K).\tag{2}
+ \le\beta L\,\mathcal A(\ell_i\ell_j)+4(3+\log K).\qquad\text{(2)}
 ```
 The constant is independent of the number and lengths of the refined bins. Primitive rational slopes at endpoints were already charged in (1).
 

@@ -35,7 +35,7 @@ Let $`z_a`$, $`0\le a\le2`$, be the vertices of one pivot triangle and let $`z=\
 
 ```math
 J(z,u_j(t))\ \le\ \sum_{a=0}^2 \alpha_a\bigl((1-s)L_{a0}+sL_{a1}\bigr)
-\tag{1}
+\qquad\text{(1)}
 ```
 
 componentwise for all pivots under consideration and almost every slope. The same construction applies to a scalar total chord. Sampling the actual values at the six endpoints would not establish (1). Sections 2 and 3 derive the bounds before integrating them.
@@ -51,7 +51,7 @@ In the first chart, for $`t\ne0`$, the cell chord length in cell units is
 ```math
 \mathrm{sgn}(t)\sum_p \epsilon_p
        [p_x-X+(Y-p_y)/t]_+,\qquad [x]_+=\max(0,x).
-\tag{2}
+\qquad\text{(2)}
 ```
 
 The signs $`\epsilon_p`$ are $`(-,+,+,-)`$ in the order southwest, southeast, northwest, northeast. To obtain (2), intersect the interval of $`r`$ satisfying the horizontal cell bounds with the one satisfying the vertical bounds. For intervals $`[a,b],[c,d]`$ their intersection length is $`[b-c]_+-[a-c]_+-[b-d]_++[a-d]_+`$. Negative $`t`$ reverses the second interval's endpoints. Exchange coordinates for the other chart.
@@ -200,7 +200,7 @@ Take any nonzero $`h\ge0`$. Since $`A`$ has positive entries, $`h^\top Ah>0`$. I
 
 ```math
 J^\top A J\le(c^\top J)^2,\qquad c=\frac{Ah}{\sqrt{h^\top Ah}}>0.
-\tag{3}
+\qquad\text{(3)}
 ```
 
 The difference between the right and left sides is $`-y^\top Ay`$. It vanishes if the role proportions match $`h`$. The choice of $`h`$ affects tightness only.
@@ -225,7 +225,7 @@ For $`\eta=\min_{i\in E}\widehat c_i`$, a child triangle $`P'\subseteq P`$ and a
 ```math
 c^\top J\le \eta U+R_P,\qquad
 R_P=\sum_{i\in E}(\widehat c_i-\eta)L_i .
-\tag{4}
+\qquad\text{(4)}
 ```
 
 All coefficients in (4) are nonnegative. Only seven integers per coarse bin need to be stored, namely $`R\eta`$ and the six endpoint values of the residual in units of $`1/(R\cdot10^6)`$. All late roles use the same $`S`$ for $`U`$, but their prices and residuals are role-specific. Equation (4) bounds a linear form before squaring. It is an alternative to the decomposition with $`m`$ in Section 4, so no bin receives two discounts.
@@ -240,7 +240,7 @@ For vertex $`a`$ of the child write $`p_a,q_a`$ for the resulting two values in 
 H_v(z)\le\sum_{a=0}^2\alpha_a U_a,\qquad
 U_a=2w_v+\frac{1}{\pi^2}\sum_{\text{charts},I'}|I'|
     (p_a^2+p_aq_a+q_a^2).
-\tag{5}
+\qquad\text{(5)}
 ```
 
 The [near-axis substitution](AXIS_PROOF.md) can replace a whole bin with a common constant bound at all three vertices. This preserves (5).

@@ -27,7 +27,7 @@ Each role $`x`$ has a label $`C_x\in\{1,\ldots,q\}`$, modulus exponent $`a_{C_x}
 
 Require within each label
 ```math
-\max_{C_x=c} w_x\le2\min_{C_x=c} w_x. \tag{W}
+\max_{C_x=c} w_x\le2\min_{C_x=c} w_x. \qquad\text{(W)}
 ```
 
 Write $`\mu`$ for the sum of piece areas times densities. The line and slope hypotheses are these two finite bounds with slack $`\gamma>0`$.
@@ -74,7 +74,7 @@ If the mean bound holds, the conditional variance of the sum is at most $`a M_z`
 ```math
 m_v\le Cn^{-\alpha_v},\quad A_\ell\le2-\epsilon,\quad
 A_\ell\le C(h^{-1}+n^{-\chi}),\quad R_v\le(\alpha_v-2\epsilon)L ,
-\tag{S}
+\qquad\text{(S)}
 ```
 where $`v`$ now indexes a site, $`A_\ell`$ is its line's load and $`R_v`$ denotes risk in this array. Hence $`F(n)\ge(1-\sigma_n)\sum_v m_v`$ on **every** outcome, uniformly with $`\sigma_n\le\exp(-\Omega(L^{1/3}))`$. Average the inequality. Since the expected final mass at $`z`$ is exactly $`u_z`$ times its conditional survival probability,
 ```math
@@ -99,7 +99,7 @@ Here $`J_x`$ is the earlier role-$`x`$ chord in signed radius $`r`$ along $`z+r 
 
 ```math
 \sum_{u,x,y}\beta_{xy}g_n(G)
-\le 2Q(\alpha_v-\gamma)+C/n . \tag{M}
+\le 2Q(\alpha_v-\gamma)+C/n . \qquad\text{(M)}
 ```
 
 The mesh constant is uniform over boards and pivots. This is one finite inequality per pivot, with no gcd restriction. Below we give a way to certify it for all $`n`$ at once.
@@ -111,7 +111,7 @@ An interval of length $`b`$ contains $`b/d+O(1)`$ points of a mesh of step $`d`$
 **Compare two meshes.** For any positive integers $`h,n`$,
 
 ```math
-|g_h(G)-g_n(G)|\le C_0(1/h+1/n). \tag{2}
+|g_h(G)-g_n(G)|\le C_0(1/h+1/n). \qquad\text{(2)}
 ```
 
 For either role replace the chord at any slope by
@@ -182,18 +182,18 @@ D_N(r,s;w)=\frac N{4rs}\#\{(x,y)\in\mathbb Z^2\cap(I_r\times I_s):x-y\equiv w\pm
 Fix the coordinate in the shorter interval and count in the other. Each count differs from its interval length divided by $`N`$ by at most one. Thus
 ```math
 |D_N-1|\le \frac{N}{2\max(r,s)},\qquad
-D_N>0\ \Longrightarrow\ \|w/N\|\le(r+s)/N. \tag{W1}
+D_N>0\ \Longrightarrow\ \|w/N\|\le(r+s)/N. \qquad\text{(W1)}
 ```
 The value is exactly one if either length is divisible by $`N`$. Splitting congruence classes gives, for every positive integer $`p`$,
 ```math
-\frac1p\sum_{j=0}^{p-1}D_{pN}(r,s;w+jN)=D_N(r,s;w). \tag{C}
+\frac1p\sum_{j=0}^{p-1}D_{pN}(r,s;w+jN)=D_N(r,s;w). \qquad\text{(C)}
 ```
 In particular, for $`G=B_0 M`$, shifting $`w`$ by $`B_0cj`$ and averaging modulo $`M`$ gives one for a unit $`c`$ if $`B_0\mid 2r`$. Also, if $`w`$ changes by $`e`$ ticks modulo $`N`$, moving $`x`$ by $`e`$ or $`y`$ by $`-e`$ injects every old pair into the new count provided the corresponding radius increases by at least $`|e|`$ and the other does not shrink. Only the ratio of the new area to the old is lost in normalization.
 
 **Two tests.** Let $`M\mid N`$, $`a\ne0`$, $`b>0`$, $`\gcd(a,b)=1`$. Use the two phases $`aj/M+A,bj/M+B`$ modulo one and half-widths $`0 < t,u<1/2`$. Suppose $`NbA,NaB,r=Nbt,s=N|a|u`$ are integers. Put $`w=N(bA-aB)`$ and $`H=|a|bN/M`$. Then
 ```math
 \frac{\Pr_j(\text{both pass})}{4tu}
-\le D_N(r,s;w)+\frac{2+2(r+s+H)/N}{2Mtu}. \tag{B}
+\le D_N(r,s;w)+\frac{2+2(r+s+H)/N}{2Mtu}. \qquad\text{(B)}
 ```
 
 For each passing $`0\le j < M`$ let $`m,l`$ be the unique integers placing the residuals in the two half-open windows. For every $`0\le h < H`$ assign the integer pair
@@ -260,7 +260,7 @@ At every displacement $`d`$ and every label $`c`$, the residual is now
 ```math
 s_v+\xi_c+r_{c_0}-r_c+
 \phi_{p_c}\big(d\cdot V+(c_0-c)\Theta\big)
--\big(Q_c(z+d)-Q_c(z)\big)\pmod {p_c}. \tag{F}
+-\big(Q_c(z+d)-Q_c(z)\big)\pmod {p_c}. \qquad\text{(F)}
 ```
 
 **Proof.** For fixed forms, $`V,\Theta`$ and $`s_v`$, the pivot equation specifies $`U+J_{c_0}`$ uniquely modulo $`p_{c_0}`$, hence both its fractional and integer parts. For every $`c`$,
@@ -280,7 +280,7 @@ All vector norms and vector distances in Part D use the maximum of the absolute 
 
 **One variance estimate.** Fix a primitive direction $`D`$ of height $`h`$, a role $`x`$ and $`P_x=p_{C_x}/R_x=1/t_x`$. Freeze all draws except $`V`$ in (F). Take any subset of the offsets $`jaD`$, $`0<|j|\le N`$, with $`a`$ a positive integer and $`aNh\le n`$. Apply the role test there. Each pass has probability $`2/P_x`$ by (A1). The argument also works for tests $`jU+A_j\in I_{2t_x}`$ modulo one, where $`U`$ is uniform on the $`M`$-grid, $`Gp_{C_x} A_j`$ is integral, and each pass has probability $`4/P_x`$. For any fixed weights $`0\le u_j\le1`$ let $`Z`$ sum the weights of passes. Then
 ```math
-\mathrm{Var}_V\,Z\ll NL/P_x. \tag{V}
+\mathrm{Var}_V\,Z\ll NL/P_x. \qquad\text{(V)}
 ```
 Indeed orient a pair as $`gi,gb`$ in units of $`aD`$, reversing $`D`$ if needed, where $`g>0`$, $`0<|i|\le b`$, $`i\ne b`$, $`\gcd(i,b)=1`$. With common variable $`[agD\cdot V/p_{C_x}]_M/M`$ the normalized tests have coefficients $`i,b`$ (use $`gU`$ with the matching sign in the second version). All fixed shifts have denominator dividing $`Gp_{C_x}`$. By (B) with tick modulus $`Gp_{C_x}`$ and (W1) the covariance divided by the product of the individual means is at most $`P_x/(2b)+O(n^3/M)\ll P_x/b`$. This is an upper bound only, which suffices with nonnegative weights. For the indicators it gives covariance at most $`O(1/(bP_x))`$. At each $`b`$ there are $`O(b)`$ choices of $`i`$ and at most $`N/b`$ of $`g`$. Summing and adding the individual variances proves (V). Both the stride and the subset must be fixed before drawing $`V`$.
 
@@ -297,7 +297,7 @@ These tests on the **full signed range** do not depend on the chosen base site o
 \ll \sum_{h\le n/(pm)} h\frac{nL}{hpPm^2}
 \ll \frac{n^2 L}{p^2 P m^3}
 \ll n^{3\theta-1} Y^2 L
-\ll n^{3\theta-1+e_*}L. \tag{R}
+\ll n^{3\theta-1+e_*}L. \qquad\text{(R)}
 ```
 The last step uses $`2w_v\le e_*`$. This application of the same variance bound permits us to count only four distinct residues below.
 
@@ -307,7 +307,7 @@ Otherwise marking the pivot requires more than $`4m`$ passes in its role, with a
 
 In a segment containing the pivot, of length at most $`N\le n`$ in primitive steps, extend the pivot test to every position. The expected number of these triples given pivot passage is
 ```math
-O(N^3/P^3+N^2/P^2). \tag{4}
+O(N^3/P^3+N^2/P^2). \qquad\text{(4)}
 ```
 Write the three signed displacements as $`g r`$ where $`g>0`$, $`r\in\mathbb Z^3`$ is primitive and $`B=\|r\|_\infty\le H=N/g`$. Then $`p\nmid g`$ and the $`r_j`$ are nonzero and distinct modulo $`p`$. Write $`r^{[2]}=(r_j^2)_j`$.
 
@@ -369,7 +369,7 @@ Its determinant is $`-m/(p_xp_y)`$, nonzero since $`0<|m|\ll_q n < M`$. Thus the
 For all other indices freeze $`\Theta`$ too. With
 $`u=[(W\cdot V)/(p_xp_y)]_M/M`$, the normalized phases are $`ip_y u+A,bp_x u+A'`$ for fixed shifts. The coefficients are coprime. The combination $`bp_x A-ip_y A'`$ equals $`m\vartheta+r+ks_v`$ modulo one by (F). Use (B) with modulus $`G`$, coefficients $`ip_y,bp_x`$ and widths $`t_x,t_y`$. The shifts satisfy $`Gp_x A,Gp_y A'\in\mathbb Z`$, so the scaled offsets in (B) are integers. The conditional mean is at most
 ```math
-\mathcal D_{ib}(m\vartheta+r+ks_v)+O(n^4/M). \tag{1}
+\mathcal D_{ib}(m\vartheta+r+ks_v)+O(n^4/M). \qquad\text{(1)}
 ```
 Indeed the coefficients are $`O(n^2)`$ and both inverse normalized widths are $`O(n)`$.
 
@@ -448,7 +448,7 @@ Let $`D_0`$ be the largest integer with $`Q_s=D_0!\le L`$. Then $`D_0\to\infty`$
 * For **each** $`j\bmod M`$ there are integers $`u,v'`$ with
 ```math
 Q_s\mid u,v',\qquad |u|,|v'|\le E,\qquad
-\|uP_x-v'P_y+j/M\|\le E\rho . \tag{D}
+\|uP_x-v'P_y+j/M\|\le E\rho . \qquad\text{(D)}
 ```
 
 #### Small coefficients
@@ -509,7 +509,7 @@ It remains to treat $`B_*\le b\le B,\ B/L\le|i|\le b,\ i\ne b`$. Restore omitted
 For any such domain write $`\Omega`$ for its integer pairs. We prove, uniformly in the domain,
 ```math
 \sum_{(b,i)\in\Omega,\ (b,i)=1} H_{ib}
-\le \#\{(b,i)\in\Omega:(b,i)=1\}+o(B^2). \tag{Shift}
+\le \#\{(b,i)\in\Omega:(b,i)=1\}+o(B^2). \qquad\text{(Shift)}
 ```
 
 For a shift $`j/M`$, use (D) once for the entire domain. Translate each primitive pair to $`(b',i')=(b+u,i+v')`$. The images are distinct, lie within distance $`E`$ of $`\Omega`$, and satisfy $`\gcd(b',i',Q_s)=1`$. Write $`w'=G(b'P_x-i'P_y+j/M)`$. By the injection in C,
@@ -578,7 +578,7 @@ Require all $`a_v>0`$. Then the maximum size $`F`$ of a subset meeting each line
 \boxed{\displaystyle
 F\ge (1-\sigma)\sum_v m_v,\qquad
 \sigma=e^{Dtk^2}(H+r^k)+N e^{Dk^2}(U/t)^k .}
-\tag{E1}
+\qquad\text{(E1)}
 ```
 
 ### Proof
@@ -609,7 +609,7 @@ For $`A_\ell>1/4`$ we have $`F_\ell(2-S_\ell)=2-\#\text{successes on }\ell`$ by 
 
 ```math
 Q_{vw}\le3t,\qquad
-\sum_{i\in\ell}p_i\le K((1+\eta)A_\ell+3t)\le2K. \tag{E2}
+\sum_{i\in\ell}p_i\le K((1+\eta)A_\ell+3t)\le2K. \qquad\text{(E2)}
 ```
 
 **One score.** Count the successes so far and add $`m_v Z_v`$ over all sites never yet tried, including skipped sites even after their turn. Call the result $`G`$. Its local average is unchanged. Each future multiplier has average one, a freeze preserves the site's value, and at the trial itself the removed amount $`p_i`$ is the average of $`X_i`$. At a skip there is no change. We now subtract penalties to cover all positive terms left on skipped sites.
@@ -631,7 +631,7 @@ Since $`p_i < b<1/2`$, each negative log discount is at most $`4p_i\binom{s}{2}`
 ```
 Thus use the penalty
 ```math
-P_{v,\mathcal E}=\frac{m_v e^J}{a^k}\sum_{\rm lists}\Phi . \tag{E3}
+P_{v,\mathcal E}=\frac{m_v e^J}{a^k}\sum_{\rm lists}\Phi . \qquad\text{(E3)}
 ```
 Its initial value is at most $`m_v e^J(M/a)^k`$. At the end it covers $`m_v Z_v`$ on $`\mathcal E`$, since each retained discount product is at least $`e^{-J}`$. The bounds below specify the families and the constants independent of the outcomes.
 
@@ -662,7 +662,7 @@ u=2Cn^{-\delta},\qquad b=n^{-\epsilon/2},\qquad t=\frac{\eta}{4Dk}.
 
 The geometric input for the sweep reduces to counting lines through a site. Here $`N\le n^2`$ and
 ```math
-d_s\ll s^{-2}\qquad(u\le s\le 2). \tag{I}
+d_s\ll s^{-2}\qquad(u\le s\le 2). \qquad\text{(I)}
 ```
 For the grid, $`A_\ell>s`$ forces height below $`2C/s`$ because $`Cn^{-\chi}\le u/2`$. The number of integer directions in this box is $`O(s^{-2})`$, proving (I). The same count controls the sum below.
 
