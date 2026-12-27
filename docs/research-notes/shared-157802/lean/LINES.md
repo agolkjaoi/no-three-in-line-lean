@@ -25,12 +25,12 @@ Under `Design.Margins ε` and `Design.Estimates μ ε` with $`\epsilon>0`$, ther
 * Every tested line of height at most $`H`$ carries at most its original load plus $`1/U`$. At greater height the whole load is at most $`h_*`$.
 * For each $`x`$ with $`f_x>0`$,
 
-  ```math
-  \sum_{\substack{z\prec y\prec x\\y,z\in S\\ \det(y-x,z-x)=0}} f_y f_z
-  \le A_x+B_x+3T_x .
-  ```
+```math
+\sum_{\substack{z\prec y\prec x\\y,z\in S\\ \det(y-x,z-x)=0}} f_y f_z
+\le A_x+B_x+3T_x .
+```
 
-  The sum charges each unordered pair once. It is taken on the same field that obeys the complete line bounds.
+The sum charges each unordered pair once. It is taken on the same field that obeys the complete line bounds.
 
 The next sections state the hypotheses and derive these conclusions. For the two longer counting lemmas see [the cyclic variance proof](REDUCTIONS.md) and [the four-point proof](FOUR_POINTS.md).
 
