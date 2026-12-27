@@ -9,11 +9,13 @@
 For every sufficiently large $`n`$, supply the data of [PatchInputs](NTL157/PatchTarget.lean). There are three groups of hypotheses.
 
 * **The original board.** [Board](NTL157/RangeTarget.lean) extends [Ready](NTL157/LabelReady.lean) with $`\log n\ge10^{100}`$, mass at least $`(\mu-\tau/2)n`$ and the following inequality at every supported pivot $`x`$. Use the two risks on **original** masses $`w_y`$ of predecessors, with the same ordering and low/high split as the design.
+
   ```math
   R_{\rm low}(x)+R_{\rm high}^{\rm cut}(x)
       \le(\alpha_x-3\gamma/4)\log n,\qquad
   \gamma=\frac1{2\cdot10^9},\qquad \tau=\frac1{500000000000}.
   ```
+
   The high term includes only primitive heights $`h\le n/(B_t+1)`$ for ordered role pair $`t`$, as explained in Section 4. Here $`\mu`$ is `tableMass`. The assumptions in `Ready` still include [the layout and low line loads](NTL157/ScaleProfile.lean), the labels, moduli, phase and quadratic draw from [LIFTS.md](LIFTS.md). The bound on $`\log n`$ is an internal cutoff for one estimate. It does not give an effective board threshold for the full argument.
 * **A single partition.** [Patches.Exact](NTL157/RayPatches.lean) identifies the support as the disjoint union of $`u`$ intersections of affine half-planes in integer grid coordinates. Each piece has one role, one site mass and a list of affine keys. A grid point in a piece precedes $`x`$ precisely when its keys precede the supplied deadline of $`x`$ in strict lexicographic order. Use equal list lengths for ordinary lexicographic comparison. The formal predicate returns false on exhausting either list without a strict comparison.
 * **Arithmetic by role.** Supply [Motion.PerRole](NTL157/RunRoles.lean) for the same $`u`$. This is one [Motion.Valid](NTL157/RunMotion.lean) test per occupied pivot role, each with at most $`21^2`$ ordered predecessor role pairs. The radius at a pivot of role $`v`$ equals $`B_0 p_v k_v`$ with $`B_0=2001`$. The label, radius and hence every such test are unchanged on replacing the pivot by any other site of that role. This reduction to at most $`21^3`$ triples concerns the shift and short arithmetic only. The unfiltered risk inequality above still concerns every pivot.
@@ -43,12 +45,14 @@ Here $`B_t`$ is the last middle denominator. $`D`$ controls the thin range and i
 1. Use one [short triple](NTL157/CanonicalShort.lean) per $`t`$ for $`b\le J_t`$. Its width is the larger of $`2001p_jk_j`$ at the two roles. `ShortTests` consists of the three integer comparisons for modulus, separation and strict deletion, and the [cap](NTL157/ShortRate.lean) divided by $`M`$ at most $`\tau^2/(432\cdot441)`$. The proof chooses the common-label test when all three labels agree. The same labels give the required equal primes by `Ready.periods`. Every such code is covered, and the summed allowance is at most $`\tau^2/432`$.
 2. Omit $`b>J_t`$ if $`b\le B_t`$ or $`D|i|\le L_W`$. Section 5 pays for these codes. The thin test includes equality. A middle code also passing the thin test is charged only once.
 3. For the rest, take the far interval $`[l_f,h_f]`$ on the positive ray and the near interval $`[l_e,h_e]`$ on the chosen sign. With $`H=\lfloor L_W/D\rfloor+1`$, intersect
+
    ```math
    \begin{aligned}
    \max(H,J_t+1,B_t+1,l_f)&\le b\le\min(L_W,h_f),
    \\ \max(H,l_e)&\le |i|\le\min(L_W,h_e)
    \end{aligned}
    ```
+
    with $`|i|\le b`$ and the coprimality test. The extra $`b\ge H`$ follows from $`|i|\ge H`$. Restore the sign after clipping.
 
 [ShiftRect](NTL157/ShiftRect.lean) and [RunSlice](NTL157/RunSlice.lean) prove the membership equivalence. [RunActual](NTL157/RunActual.lean) proves that each resulting code is actual, has the prescribed roles and weight, and determines its two intervals and sign. [RunFind](NTL157/RunFind.lean) gives the converse for every long code. Retain only nonempty rectangles after clipping and sieving. Thus there are at most $`K=2u^2`$ tiles per displacement, with no factor for the number of phases or the number of directions in a rule test.

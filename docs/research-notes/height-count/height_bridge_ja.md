@@ -117,7 +117,7 @@ $`z_n=n^{-1}\mathbb E\sum_i r_i\to z`$ とする。示すべき評価は
 $`m_\ell=\sum_i r_i,\ S_i=\sum_{j < i}r_j,\ U_i=m_\ell-S_i-r_i,\ a_i=(T_\ell-S_i)_+`$
 とする。線の添字は適宜省く。平方完成により
 ```math
- \sum_{i < j < v}r_jr_v\ \text{（$i$ 固定）}
+ \sum_{i < j < v}r_jr_v\ \text{（}i\text{ 固定）}
  \ge (U_i^2-b_*U_i)/2
  \ge a_iU_i-(a_i+b_*/2)^2/2 .
 ```
