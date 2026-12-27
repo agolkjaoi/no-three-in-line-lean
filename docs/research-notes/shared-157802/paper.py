@@ -102,8 +102,10 @@ def display_math(lines):
         lines[0] = r"\begin{gathered}" + lines[0]
         lines[1] = lines[1].rstrip().removesuffix(r"\quad") + r"\\"
         lines[3] += r"\end{gathered}"
-    # Restore the printed operators and their TeX spacing from the GitHub notation.
-    return re.sub(r"\\mathrm\{(Var|sgn)\}(?:\\,)?", r"\\operatorname{\1}", "\n".join(lines))
+    # GitHub can stack tagged equations vertically. In print, restore the
+    # equation tags and the operators with their usual TeX spacing.
+    tex = re.sub(r"\\qquad\\text\{\(([A-Za-z0-9']+)\)\}\Z", r"\\tag{\1}", "\n".join(lines))
+    return re.sub(r"\\mathrm\{(Var|sgn)\}(?:\\,)?", r"\\operatorname{\1}", tex)
 
 
 def section(title, file):

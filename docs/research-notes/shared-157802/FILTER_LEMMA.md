@@ -103,7 +103,7 @@ For this section write $`x`$ for the pivot's role. Apply the test for this one r
 
 ```math
 \mathbb E[Z(Z-1)(Z-2)\mid z\ {\rm passes}]
-\ll n^{o(1)}\left(\frac{N^3}{P_0^3}+\frac{N^2}{P_0^2}\right). \tag{1}
+\ll n^{o(1)}\left(\frac{N^3}{P_0^3}+\frac{N^2}{P_0^2}\right). \qquad\text{(1)}
 ```
 
 **Lattice counts.** Write the three ordered displacements in units of the primitive step as $`g r_1,g r_2,g r_3`$, where $`g>0`$ is their greatest common divisor and $`r`$ is a primitive integer vector with distinct nonzero entries. Split into dyadic ranges $`B\le\|r\|_\infty<2B`$ and put $`r^{[2]}=(r_1^2,r_2^2,r_3^2)`$. In the integer lattice in $`r^\perp`$, let $`\ell`$ be the length of a shortest nonzero vector and $`M`$ the length of a shortest nonzero vector also orthogonal to $`r^{[2]}`$.
@@ -120,7 +120,7 @@ For a ball centered at the origin with the zero vector excluded, we can omit the
 On the other hand, the number of $`r`$ with $`M\le H`$ is $`O(H^3)`$. For a fixed nonzero integer normal $`l`$, the equations $`l\cdot r=l\cdot r^{[2]}=0`$ have at most two admissible projective solutions. If all components of the normal are nonzero, eliminating one variable leaves a homogeneous quadratic with a nonzero cross term. If any component vanishes, there is no solution with distinct nonzero components. Each projective solution has at most one primitive representative up to sign. Summing these bounds dyadically and treating $`M>B`$ in a single group gives
 
 ```math
-\sum_r\ell^{-1}\ll B^{5/2},\qquad \sum_r M^{-1}\ll B^2 . \tag{2}
+\sum_r\ell^{-1}\ll B^{5/2},\qquad \sum_r M^{-1}\ll B^2 . \qquad\text{(2)}
 ```
 
 **Three displacements passing.** Subtract the pivot equation and absorb the linear term into the slope. A necessary condition for all three sites to pass is
@@ -134,7 +134,7 @@ Here $`u`$ is uniform on the circle and independent of $`\sigma=Q_{C_x}(D)`$, by
 For fixed $`p`$, write $`F_p`$ for the probability of this necessary condition multiplied by $`P_0^3`$. For fixed $`\sigma`$, the cross product $`r\times s'`$ of $`r`$ with the integer approximation vector $`s'`$ lies in a ball of radius $`O(B/P_0)`$ in $`r^\perp`$. Candidates with the same cross product differ by integer multiples of $`r`$, so only $`O(1)`$ of them correspond to $`0\le u<1`$. Each candidate allows an interval of length $`O(1/(BP_0))`$. Counting points in the ball gives
 
 ```math
-F_p\ll 1+P_0/\ell+P_0^2/B . \tag{3}
+F_p\ll 1+P_0/\ell+P_0^2/B . \qquad\text{(3)}
 ```
 
 First suppose $`p\nmid g`$ and $`r,r^{[2]}`$ are linearly independent modulo $`p`$. Writing $`pu=t+\alpha`$ with $`0\le\alpha<1`$ and integer $`0\le t < p`$, we need an integer vector $`s'`$ satisfying
@@ -178,7 +178,7 @@ Since the number of roles is fixed, the total load of each high line after pruni
 Conditional on the pivot passing, fix the primes, the forms and $`W(z),\Theta`$. On a fixed portion of a line through the pivot, excluding the pivot itself, write $`B^0`$ for the original mass and $`B'`$ for the mass immediately after filtering. For $`h\le n^\kappa`$ we have
 
 ```math
-\mathbb E B'=B^0,\qquad \mathrm{Var}\,B'\ll n^{e_*-1} L/h. \tag{4}
+\mathbb E B'=B^0,\qquad \mathrm{Var}\,B'\ll n^{e_*-1} L/h. \qquad\text{(4)}
 ```
 
 Indeed, within a single role the normalized pass indicator is a translate of the periodic interval density $`f_t(u)=\mathbf 1_{\{\|u\|_{\mathbb R/\mathbb Z}\le t\}}/(2t)`$ with half-width $`t=R_x/p_{C_x}`$. Its Fourier coefficients are $`O((1+t|l|)^{-1})`$. Write two displacements as $`giD,gbD`$, where $`D`$ is primitive, $`g>0`$, $`0<|i|\le b`$, $`i\ne b`$ and $`(i,b)=1`$. Orient $`D`$ toward the farther site, with a fixed convention for equal distances. Since $`D\cdot V/p_{C_x}`$ is uniform modulo one, the absolute covariance of the two multipliers satisfies the bound
@@ -207,7 +207,7 @@ Write two sites preceding the pivot $`z`$ as $`z+giD,z+gbD`$ in the order of Sec
 
 ```math
 M_{ibg}=\sum_D m_D\ll(bg)^{-2},\qquad
-\sum_g M_{ibg}\ll b^{-2}. \tag{5}
+\sum_g M_{ibg}\ll b^{-2}. \qquad\text{(5)}
 ```
 
 Set the weight to zero for ineligible directions. When summing over $`i,b,g`$, first fix the role pair. Put $`R_*=\max(R_x,R_y)=n^{-d}`$. Write $`\mathcal D_{ib}`$ for the density modulo one of the sum of two independent uniforms on centered intervals of half-widths $`bR_x,|i|R_y`$. This density has mean one and is supported on $`\|w\|_{\mathbb R/\mathbb Z}\le bR_x+|i|R_y`$. The bound on a periodized interval density gives
@@ -222,7 +222,7 @@ Suppose $`C_x\ne C_y`$ and $`p_{C_x}\nmid gi,\ p_{C_y}\nmid gb`$. Fix the fracti
 
 ```math
 \mathcal D_{ib}(w),\qquad
-w=kW(z)-b\Theta_{C_x}+i\Theta_{C_y}\pmod1 . \tag{6}
+w=kW(z)-b\Theta_{C_x}+i\Theta_{C_y}\pmod1 . \qquad\text{(6)}
 ```
 
 Indeed, integrating the product of the two periodic functions leaves only the Fourier frequency pairs $`(bl,-il)`$.
@@ -261,7 +261,7 @@ If $`p\nmid ibk`$, averaging over all residues yields $`bp`$ equally spaced root
 
 ```math
 \overline F=p^{-1}\sum_\sigma F(\sigma)
-=\mathcal D_{ib}\big(k(W(z)-\Theta_c)\big)\le1+\frac T{2b}. \tag{7}
+=\mathcal D_{ib}\big(k(W(z)-\Theta_c)\big)\le1+\frac T{2b}. \qquad\text{(7)}
 ```
 
 For terms with $`p\mid gibk`$, use the first bound on $`F(\sigma)`$. If $`p\mid g`$, we gain a factor $`p^{-2}`$ in the sum over $`g`$ in (5). If $`p\mid ibk`$, we have $`b\ge p/2`$ and $`O(1+b/p+b\mathbf1_{p\mid b})`$ possible values of $`i`$ for each $`b`$. The cost is therefore $`O(1+(1+L)/p+T/p)=O(1)`$, using $`w_x,w_y\le a_c`$.
@@ -269,7 +269,7 @@ For terms with $`p\mid gibk`$, use the first bound on $`F(\sigma)`$. If $`p\mid 
 **Before adding the zero residue.** From now on suppose $`p\nmid gibk`$. If $`C_v=c`$ and
 
 ```math
-bR_x+|i|R_y+kR_v<1 \tag{8}
+bR_x+|i|R_y+kR_v<1 \qquad\text{(8)}
 ```
 
 then the linear combination of the three residuals has absolute value less than one and cannot be congruent to the nonzero residue $`ibk\sigma`$ modulo $`p`$. Anisotropy guarantees that the actual $`\sigma`$ is nonzero. We discard this term first, since replacing the multiplier by the average (7) including zero would lose this cancellation.
@@ -283,7 +283,7 @@ Take $`0<\xi<\eta`$ with $`2\xi<1-e_*`$. Apart from the exceptions already handl
 **The range $`b\le T n^\xi`$.** We have $`H/p\gg n^{1-e_*-2\xi}`$. For each nonzero residue $`\sigma`$, the original weight summed over directions giving that residue satisfies the uniform bound
 
 ```math
-\le \frac{M_{ibg}+\omega_n/(bg)^2}{p-1},\qquad \omega_n=o(1), \tag{9}
+\le \frac{M_{ibg}+\omega_n/(bg)^2}{p-1},\qquad \omega_n=o(1), \qquad\text{(9)}
 ```
 
 Here is the argument. In the plane of direction vectors $`D`$ the weight is constant on each of a bounded number of polygonal pieces of diameter $`O(H)`$. For a piece of area $`S`$, count primitive points in a fixed nonzero vector residue class modulo $`p`$ from above. Exclude common factors only for primes up to $`\sqrt L`$. Their product is $`n^{o(1)}`$ and coprime to $`p`$. For each divisor $`l`$ of this product, the lattice spacing is $`pl`$ and the boundary error is $`O(1+H/(pl))`$. Inclusion-exclusion gives the upper bound
@@ -355,7 +355,7 @@ Fix $`b,g`$. For each direction $`D`$, the role of $`z+giD`$, its precedence rel
 ```math
 \mathbb E_{s_v}\left|\sum_{i\in\mathcal P}
    (\mathcal D_{ib}((b-i)s_v)-1)\right|
-\ll_\zeta L^2\left(\frac1{bR_*}+\frac1{R_v}\right)+o(1). \tag{10}
+\ll_\zeta L^2\left(\frac1{bR_*}+\frac1{R_v}\right)+o(1). \qquad\text{(10)}
 ```
 
 To prove this, consider an exponential sum of frequency $`l\ne0`$ over any contiguous part of the progression with common difference $`q'`$. Its absolute value is bounded by a constant times
