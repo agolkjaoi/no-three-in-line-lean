@@ -1,6 +1,8 @@
 # 正方格子の no-three-in-line 問題
 
-**2026年12月25日の研究稿**　[法を共有し、二つの時計を使う下界案](docs/research-notes/shared-157802/README_JA.md)では、[法を共有する場合の確率補題](docs/research-notes/shared-157802/source/theory/shared_ja.md)を前提に、十分大きいすべての $n$ について、$n\times n$ 格子に共線三点を含まない **少なくとも $\lceil1.57802n\rceil$ 点** を置けると主張しています。元の表に反例が見つかったため、時計の2か所を修正し、末端三角形15,074,340個の上界を全件再計算しました。AIを用いた未査読稿で、Lean証明の対象外です。
+**2026年12月25日の研究稿**　[法を共有し、二つの時計を使う下界案](docs/research-notes/shared-157802/README_JA.md)では、[法を共有する場合の確率補題](docs/research-notes/shared-157802/source/theory/shared_ja.md)を前提に、十分大きいすべての $n$ について、$n\times n$ 格子に共線三点を含まない **少なくとも $\lceil1.57802n\rceil$ 点** を置けると主張しています。元の表に反例が見つかったため、時計の2か所を修正し、末端三角形15,074,340個の上界を全件再計算しました。AIを用いた未査読稿です。
+
+**2026年12月27日、Lean部分形式化**　[独立したLeanプロジェクト](docs/research-notes/shared-157802/lean/README.md)で、修正表の幾何証明書を仮定すると、十分大きいすべての格子で1.57802の結論が従うことを[証明しました](docs/research-notes/shared-157802/lean/NTL157/NodeTarget.lean)。角度リスクは外部プログラムで全件検査済みです。実データから全証明書をLean内で構成する作業が残っています。
 
 [証明の流れ（英語）](docs/research-notes/shared-157802/PROOF.md) · [全件再検算ログ](docs/research-notes/shared-157802/source/review/replay.log) · [再現方法](docs/research-notes/shared-157802/README_JA.md#再現方法) · [再現用ZIP](https://raw.githubusercontent.com/agolkjaoi/no-three-in-line-lean/main/docs/research-notes/shared-157802/ntl_157802_full_replay_20261225.zip) · [確率補題の統合稿](docs/research-notes/shared-157802/FILTER_LEMMA_JA.md) · [監査と追試](docs/research-notes/shared-157802/AUDIT_JA.md)
 
@@ -35,6 +37,8 @@ LinuxまたはWSLで検証器をビルドし、逆ランク205の542セルを再
 全件再計算では **481フェーズ、正の重みを持つ242,176個の型付きセル**が合格し、受理された481個のCSVが元の記録とバイト単位で一致しました。[論文と検証資料](docs/paper/README.md)から、編集用の原稿、厳密算術チェック、全件再計算手順、実行記録に進めます。
 
 ## Lean形式化
+
+1.57802の[ビルド手順（英語）](docs/research-notes/shared-157802/lean/README.md#reproduction)は独立しています。リポジトリ直下のビルドは以下の旧構成が対象です。
 
 定理1.1を、各セルの投入率が $[0,1]$ の任意の値をとる有限長方形スケジュールについてLeanで証明しました。連続側の線容量と、各点の最終使用時刻での角度リスクを仮定すると、元の停止過程がすべての標本経路で合法な配置を出し、期待点数は $\mathbb E|S_n|/n\to A$ を満たします。これを $1.55045$ に適用するには、そのスケジュールの幾何条件と質量のLean検証が残っています。[定理1.1のLeanソース](NoThreeLine481/ManuscriptReduction.lean) · [証明の構成とコンパイル記録](docs/FORMALIZATION_481.md#theorem-11-for-finite-rectangular-schedules)
 

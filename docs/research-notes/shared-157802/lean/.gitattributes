@@ -1,0 +1,10 @@
+# Lean hashes and the accompanying paper refer to the original bytes.
+*.lean -text
+paper/** -text
+*.npz binary
+*.zip binary
+# Four inputs use CRLF in the saved package.
+AUDIT.json -text whitespace=cr-at-eol
+lake-manifest.json -text whitespace=cr-at-eol
+LICENSE -text whitespace=cr-at-eol
+NTL157/ProxyActive.lean whitespace=cr-at-eol

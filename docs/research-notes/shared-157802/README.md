@@ -10,7 +10,9 @@ $$
 =1.578020000010003515625.
 $$
 
-The strict excess over 1.57802 gives **at least $\lceil 1.57802n\rceil$ points for every sufficiently large $n$** under those assumptions. The finite geometric tests have been replayed in full. The probability argument, the enclosure proofs and their implementations still need independent review. The repository's Lean results do not establish this claim. We give no effective starting size or count of configurations.
+The strict excess over 1.57802 gives **at least $\lceil 1.57802n\rceil$ points for every sufficiently large $n$** under those assumptions. The finite geometric tests have been replayed in full. The probability argument, the enclosure proofs and their implementations still need independent review. We give no effective starting size or count of configurations.
+
+**Lean update · 27 December 2026.** The [standalone project](lean/README.md) gives a separate proof of the transfer using a finite sweep. Its [final implication](lean/NTL157/NodeTarget.lean) gives the rounded 1.57802 conclusion assuming geometric cell certificates. This leaves the [actual cell witnesses and comparisons](lean/CELLS.md#6-reproduction-and-scope) open in Lean. The external replay below is unchanged. The formal target does not assert the longer decimal above.
 
 ## Reading guide
 

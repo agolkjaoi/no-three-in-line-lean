@@ -1,5 +1,7 @@
 # Continuing the work
 
+For the corrected 1.57802 bound, [build the standalone Lean project](docs/research-notes/shared-157802/lean/README.md#reproduction). One useful first contribution is to prove an [axis strip bound](docs/research-notes/shared-157802/lean/CELLS.md#4-a-tighter-strip-bound-at-an-axis) for a specific recorded triangle directly from the table. Identify its root, path, slope interval and eligible role. Show how the result supplies a premise of the [cell certificate](docs/research-notes/shared-157802/lean/NTL157/NodeTarget.lean). The root Lake build and the historical snapshot verifier cover different work.
+
 Start with the [paper and its verification package](docs/paper/README.md) or the [Lean progress page](docs/FORMALIZATION_481.md). The archived 481-phase route still needs its continuum angular certificate. For the 715-phase route, one bounded contribution is to extend the lattice pair-sum estimate to the supplement’s sieve density of $30397/50000$. The older 15,348-phase route has a separate 3,242-module audit. [715-phase hypotheses](docs/FORMALIZATION_481.md#expected-output-for-the-715-phase-parameters) · [Snapshot audit](STATUS.md)
 
 ## Language of research contributions

@@ -1,0 +1,113 @@
+[check_reduction.py]
+Mass 4039731200025609/2560000000000000, e_max 218130072321/250000000000, auxiliary exponents OK
+Non-resonance checked for 268 zero-frequency cases
+Exact primitive decomposition at 80 cutoffs
+Reweighted pivot identity on 58 lifted windows, exact mean 23957/63000
+
+[check_circle.py]
+{'A': 120, 'B': 1472, 'C': 320, 'different': 70, 'shared': 690, 'average': 72, 'discard': 166}
+
+[check_counts.py]
+Shell counts (B, K, orthogonal, twice orthogonal): [(1, 1, 0, 0), (2, 3, 2040, 72), (4, 4, 24672, 144)]
+Exact circle tests for (C): 936 cases. Midpoint counts: {'independent, dot nonzero': 4224, 'exceptional, normal zero': 11456, 'exceptional, normal nonzero': 1552, 'independent, dot zero': 672}
+Direction variance and anisotropic excess: 120 cases, including zero-supported raw functions and repeated residues.
+
+[test_fixed_prime.py]
+Fixed-prime determinant checks {'field normals': 1822, 'exceptional incidences': 12876, 'adjacent pairs': 3355, 'dropped maximum divisible by prime': 1458, 'ordinary incidences': 6840}
+
+[test_filter_edges.py]
+Common witness midpoint counts {'nonzero residue': 4896, 'zero normal': 11456, 'nonzero multiple': 1552}
+
+[test_phase_edges.py]
+Projected integrals {'t zero': 24, 't nonzero': 48}
+Lattice samples 398
+Width triples {'pointwise': 205, 'one phase': 6900, 'direct lattice': 56, 'two phases': 2100}
+
+[check_large.py]
+{'one_phase': 36, 'two_phase': 60, 'rotations': 96, 'progressions': 8}
+
+[check_sweep.py]
+148 leaves, 22 discounted products, high-kill, killed
+58 leaves, 22 discounted products, high-kill, killed, line-stop, retired
+4 leaves, 22 discounted products, high-kill, killed, off-line-stop
+Finite tree and endpoint checks passed.
+
+[test_sweep_edges.py]
+Distinct-site choices passed for 400 legal histories and 6 off-line prefixes.
+
+[check_quadratic.py]
+Pinned candidate verified. Non-singleton width margins: 282290133630 142684321059 61573245873 57316299029
+All 21 pivot roles, 9261 ordered coefficients agree with the prefix sums.
+3 late roles x 3 synthetic rounding examples passed. No geometric replay.
+
+[test_design.py]
+Exact load maxima 39992290621767/20000000000000 319938318399637/160000000000000 219915393769/150000000000
+Clocks on 51200 triangles. Positive roots up to transposition [3603, 20111, 235]
+Common pruning exponent 31869927679/2000000000000
+
+[test_mesh.py]
+Polynomial identity and 79-term rational lower bound verified
+Primitive lifts checked at four cutoff pairs
+Constant, linear and quadratic sums checked on 400 open bins
+
+[test_kernel.py]
+{'T': 5, 'A+C': 384, 'A1': 192, 'singletons': 122, 'B': 864, 'Q': 486, 'Q1': 18630, 'P zero': 12, 'P nonzero': 12}
+
+[test_finite_filter.py]
+Pivot bijections for two labels. Passing intercept tuples 14850
+Translated meshes 48 Direction pairs over F_31 and Z/93 checked
+Mixed full laws 60 including divisibility exceptions 24
+Shared residual pairs 29016 strict exclusions 9672
+
+[test_short.py]
+20 leaves, 428 rooted products, discount, killed, line
+8 leaves, 123 rooted products, discount, killed, retired
+44 leaves, 1494 rooted products, killed, pair, simultaneous, two witnesses
+16 leaves, 1494 rooted products, discount, killed, pair, simultaneous, two witnesses
+25 leaves, 431 rooted products, discount, killed, two witnesses
+
+[test_residue.py]
+Residue tests {'bucket patterns': 8029, 'second-test pivot buckets': 30946, 'ties after first removal': 305, 'stride pairs': 8640, 'unique witnesses': 84720, 'primitive planes': 1140, 'opposite signs': 1074, 'adjacent slopes': 259}
+
+[test_direction.py]
+Direction checks passed for 1456 pairs, 722 forms and 32 variance cases.
+
+[test_dual.py]
+Short-vector ranks and dual checks {2: 769, 'dual': 2326, 3: 1534, 1: 1031, 0: 526}
+Rank-two example with A = 12000. First witness t = 7
+
+[test_shift.py]
+Both signs and radius orders passed. 37476 comparisons, 612 exact grid means.
+
+[check_ntl_lean.py]
+F lower bound minus Q1 = 9.539658236495276e-10 slack >= 7.295974419505424e-10
+D3 bounds on a-w [0.051323337004, 0.08075082885966667, 0.08087091096844444, 0.055332922926962964]
+D3 worst decay exponents [0.017, 0.113, 0.007]
+C integer kernels 576
+C tilted mesh injections 119944
+D5 finite phase examples 2800
+D3 fixed-normal checks 12496
+Optional W only, integer mask identities 9261
+PASS
+
+[test_three.py]
+Polynomial identity verified. S_K exceeds Q1 by more than 1649/891000000000
+Cushioned angular bound implies gamma = 1/2000000000 for alpha >= 1/8
+Two interior nodes integrate degrees 0, 1 and 2 exactly.
+
+[test_ticks.py]
+Integer mesh: 10688 cases, 1716 with both shifts off the N-grid, 10 negative endpoint cases with zero kernel.
+High lines: 902 crowded only away from the pivot class, 636 using distinct triples.
+
+[test_difference.py]
+D5 pivot phases: 2880 majorities including 1171 full covers, 936 non-majorities.
+All 98886 shifts recovered from majority sets on the M-grid.
+
+[test_excess.py]
+Table exponent gap 11535653199/200000000000 at most 1/16, minimum integer discount 150000
+D4 conditional excess: 36 systems, 12 with positive excess.
+
+[test_score.py]
+Deterministic score passed for 4 systems, binary decisions=86, discounts=1, leaves=90, positive nonroot factors zeroed=6, positive skips=25, skip steps=29.
+
+All 25 finite test suites passed. No full angular replay or Lean build.

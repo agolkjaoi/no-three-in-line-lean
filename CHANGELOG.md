@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-27 — Partial Lean formalization for the corrected 1.57802 design
+
+Added a [standalone Lean project](docs/research-notes/shared-157802/lean/README.md), an [English proof of the reduction](docs/research-notes/shared-157802/lean/paper/PROOF.md), finite tests and an [audit](docs/research-notes/shared-157802/lean/AUDIT.json). The [conditional theorem](docs/research-notes/shared-157802/lean/NTL157/NodeTarget.lean) reaches the rounded target given geometric cell certificates. Verifying those witnesses for the full table in Lean remains open. The numerical claim, external replay and earlier Lake targets are unchanged.
+
 ## 2026-12-26 — English edition of the 1.57802 draft
 
 The [English paper](docs/research-notes/shared-157802/shared-157802.pdf) brings together the construction, the filtering argument, the compensated sweep and the geometric estimates. The [reading guide](docs/research-notes/shared-157802/README.md#reading-guide) links the English audit, counterexample and background notes. This edition preserves the original certificate, numerical claim and review status. [English is required for future research contributions](CONTRIBUTING.md#language-of-research-contributions). Japanese translations are optional.
