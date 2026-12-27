@@ -1,8 +1,10 @@
-# English manuscript and reproducible finite computation
+# Earlier manuscripts and reproducible finite computations
+
+For the proposed **1.57802** bound, see the [current research draft](../research-notes/shared-157802/README.md) and [verification status](../../STATUS.md). The unrefereed draft uses a different construction from the ones below. The [separate Lean proof](../research-notes/shared-157802/lean/README.md) assumes geometric certificates for the corrected table.
 
 ## Two-stage corollary for 1.55045
 
-The current coefficient is **1.55045** conditional on Theorem 1.1. A rescaled warped wavefront and a separate final order on 36 cells yield exact mass 1.550453205372615067… with zero unresolved angular boxes. [Proof, inputs and replay commands](triangle-155045/README.md)
+The two-stage construction gives **1.55045** conditional on Theorem 1.1. A rescaled warped wavefront and a separate final order on 36 cells yield exact mass 1.550453205372615067… with zero unresolved angular boxes. [Proof, inputs and replay commands](triangle-155045/README.md)
 
 ## Warped-wavefront corollary
 

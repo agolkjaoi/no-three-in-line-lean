@@ -2,26 +2,25 @@
 
 [Illustrated summary, 3 pages](structural-1573.pdf) · [Proof and verification method](PROOF.md) · [Replay transcript](evidence/replay.txt) · [日本語](README_JA.md)
 
-**AI-generated research draft, 24 December 2026. Unrefereed.** Let $F(n)$ be the maximum number of points on an $n\times n$ integer grid with no three collinear. Using the probabilistic argument in Sections 2–10 of the [correlated thinning paper](../layered-15716/layered.pdf), this note proposes
+**AI-generated research draft, 24 December 2026. Unrefereed.** Let $`F(n)`$ be the maximum number of points on an $`n\times n`$ integer grid with no three collinear. Using the probabilistic argument in Sections 2–10 of the [correlated thinning paper](../layered-15716/layered.pdf), this note proposes
 
-$$
-\liminf_{n\to\infty}\frac{F(n)}n\ \ge\
-\frac{402690119080084075584587}{256000000000000000000000}
+```math
+\liminf_{n\to\infty}\frac{F(n)}n\ \ge\ \frac{402690119080084075584587}{256000000000000000000000}
 =1.573008277656578420\ldots .
-$$
+```
 
-In particular, $F(n)\ge\lceil1.573008n\rceil$ for every sufficiently large $n$. No effective starting size or count of distinct configurations is claimed. The [previous count](../three-orders/README.md) concerns a different construction.
+In particular, $`F(n)\ge\lceil1.573008n\rceil`$ for every sufficiently large $`n`$. No effective starting size or count of distinct configurations is claimed. The [previous count](../three-orders/README.md) concerns a different construction.
 
 ## What changed
 
-The first three layers use different local orders. This permits stronger thinning early in the sweep. The final density adds $0.00002$ in each of eight nested regions. A direct cover checks every later pivot under the new density and clock, removing the need to assume the older ordinary160 angular bound (A). The old clock and the geometry of the sector solver are still used.
+The first three layers use different local orders. This permits stronger thinning early in the sweep. The final density adds $`0.00002`$ in each of eight nested regions. A direct cover checks every later pivot under the new density and clock, removing the need to assume the older ordinary160 angular bound (A). The old clock and the geometry of the sector solver are still used.
 
 [Section 6](PROOF.md#6-what-changing-the-order-buys) gives a controlled comparison. At the same density shape with the same labels and late clock, using increasing coordinate sum in each early layer prevents this eight-label test from reaching 1.572998, even if all eight exponents are retuned.
 
 | Check | Result |
 |---|---:|
-| Maximum primitive line load | $<1.999981$ |
-| Early scores including exponent costs | $<0.999913$, $<0.999901$, $<0.999930$ |
+| Maximum primitive line load | $`<1.999981`$ |
+| Early scores including exponent costs | $`<0.999913`$, $`<0.999901`$, $`<0.999930`$ |
 | Eligible later cells up to transposition | 10,954 of 10,954 |
 | Accepted triangles | 7,523,838 |
 | Unresolved triangles | 0 |
@@ -56,7 +55,7 @@ Alternatively use **--all** for one complete run. The program compiles with sign
 
 - [Input tables](transfer) and [integer preparation](check/prep.py) specify the field. The only part of v160.dat used is the old clock, which agrees with the one in the patched table. The density values come from this note's own table.
 - [fast.cpp.in](check/fast.cpp.in) and [obstruction.cpp.in](check/obstruction.cpp.in) contain the changes to sector.cpp. The replay inserts the indicated one-based inclusive line ranges from the pinned file, then checks both complete hashes before compilation. Read the assembled files in work/check after a default audit.
-- [verified.log](evidence/verified.log) records x, y, unresolved count, maximum accepted score in parts per billion, largest subdivision denominator, upper and discount calls, skipped and accepted triangles, covered area in units of $1/(2\cdot2048^2)$ of a cell, then three time measurements in seconds. [all.in](evidence/all.in) is the target list. The [transcript](evidence/replay.txt) records an audit followed by reruns of all three early layers, the eight comparison witnesses and one late cell. The complete late records come from the preceding full run of the same solver.
+- [verified.log](evidence/verified.log) records x, y, unresolved count, maximum accepted score in parts per billion, largest subdivision denominator, upper and discount calls, skipped and accepted triangles, covered area in units of $`1/(2\cdot2048^2)`$ of a cell, then three time measurements in seconds. [all.in](evidence/all.in) is the target list. The [transcript](evidence/replay.txt) records an audit followed by reruns of all three early layers, the eight comparison witnesses and one late cell. The complete late records come from the preceding full run of the same solver.
 - [paper.py](paper.py) rebuilds the illustrated summary with ReportLab and Pillow. The figures and timing fields play no role in the inequalities.
 
 The geometric enclosures and the probability argument require mathematical review. The [Lean formalization](../../FORMALIZATION_481.md) does not establish this bound.

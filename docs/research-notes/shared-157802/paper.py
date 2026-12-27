@@ -74,6 +74,9 @@ def inline(text):
         start = match.end()
         tok = match.group()
         if tok[0] == "$":
+            # GitHub's $`...`$ form protects TeX from Markdown formatting.
+            if tok.startswith("$`") and tok.endswith("`$"):
+                tok = "$" + tok[2:-2] + "$"
             out.append(tok)
         elif tok[0] == "`":
             out.append(r"{\small\texttt{" + plain(tok[1:-1]) + "}}")
@@ -91,19 +94,38 @@ def inline(text):
     return "".join(out)
 
 
+def display_math(lines):
+    """Keep the four Part II auxiliary bounds on two rows in the PDF."""
+    starts = (r"0<\kappa<", r"0<3\theta<", "0<2s<", r"0<\chi<")
+    if len(lines) == 4 and all(line.replace(" ", "").startswith(start)
+                               for line, start in zip(lines, starts)):
+        lines[0] = r"\begin{gathered}" + lines[0]
+        lines[1] = lines[1].rstrip().removesuffix(r"\quad") + r"\\"
+        lines[3] += r"\end{gathered}"
+    return "\n".join(lines)
+
+
 def section(title, file):
     blocks = (HERE / file).read_text(encoding="utf8").splitlines()
     commands = [r"\division{" + title + "}"]
-    display, items, table = False, False, False
+    display_end = None
+    items, table = False, False
     for line in blocks[3:] + [""]:
         if table and not line.startswith("|"):
             commands.append(r"\bottomrule\end{tabular}\end{center}")
             table = False
-        if line.strip() == "$$":
-            commands.append(r"\end{equation*}" if display else r"\begin{equation*}")
-            display = not display
-        elif display:
-            commands.append(line)
+        marker = line.strip()
+        if display_end is not None:
+            if marker == display_end:
+                commands.append(display_math(equation))
+                commands.append(r"\end{equation*}")
+                display_end = None
+            else:
+                equation.append(line)
+        elif marker in ("$$", "```math", "~~~math"):
+            commands.append(r"\begin{equation*}")
+            equation = []
+            display_end = marker.removesuffix("math")
         elif line.startswith(("- ", "* ")):
             if not items:
                 commands.append(r"\begin{itemize}")
@@ -127,21 +149,13 @@ def section(title, file):
                 commands.append(r"\section{" + inline(line[3:]) + "}")
             elif line.startswith("### "):
                 commands.append(r"\subsection{" + inline(line[4:]) + "}")
-            elif line.startswith("~~~"):
+            elif line.startswith(("~~~", "```")):
                 raise ValueError(line)
             else:
                 commands.append(inline(line))
-    if display:
+    if display_end is not None:
         raise ValueError(file)
-    tex = "\n".join(commands)
-    # Break the four auxiliary inequalities into two pairs in Part II.
-    tex = tex.replace(r"0<\kappa<\min(1-e_*,1-\max\lambda),\quad",
-                      r"\begin{gathered}0<\kappa<\min(1-e_*,1-\max\lambda),\quad")
-    tex = tex.replace(r"0<3\theta<\min(\kappa,1-e_*),\quad",
-                      r"0<3\theta<\min(\kappa,1-e_*),\\")
-    tex = tex.replace(r"0<\chi<\min(\theta,s,(1-e_*)/4)",
-                      r"0<\chi<\min(\theta,s,(1-e_*)/4)\end{gathered}")
-    return tex
+    return "\n".join(commands)
 
 
 def sweep():
